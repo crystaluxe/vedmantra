@@ -33,7 +33,7 @@ export default function PWAInstall() {
     };
   }, []);
 
-  if (!loaded || pathname === "/" || pathname === "/login") return null;
+  if (!loaded || pathname === "/" || pathname === "/login" || pathname === "/test") return null;
 
   if (dismissed || isStandalone) return null;
 

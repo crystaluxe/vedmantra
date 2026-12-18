@@ -14,7 +14,7 @@ const items = [
 export default function SiteNavigation() {
   const pathname = usePathname();
   const liveChat = /^\/chat\/[^/]+/.test(pathname);
-  if (pathname === "/" || pathname === "/login" || pathname.startsWith("/admin") || liveChat) return null;
+  if (pathname === "/" || pathname === "/login" || pathname === "/test" || pathname.startsWith("/admin") || liveChat) return null;
 
   return (
     <>

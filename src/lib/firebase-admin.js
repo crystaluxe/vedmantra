@@ -1,7 +1,7 @@
 import admin from "firebase-admin";
 
 export function getFirebaseAdmin() {
-  if (!admin.apps.length) {
+  if (!admin.apps.some(app=>app?.name==="[DEFAULT]")) {
     admin.initializeApp({
       credential: admin.credential.cert({
         projectId: process.env.FIREBASE_PROJECT_ID,

@@ -25,7 +25,7 @@ export async function beginConsultation(db, { userId, astrologerId }, now = new 
     if (!astrologer || !astrologer.online) return { success: false, error: "Astrologer is unavailable", httpStatus: 400 };
     const user = await tx.user.findUnique({ where: { id: userId }, include: { wallet: true, _count: { select: { chatSessions: true } } } });
     if (!user) return { success: false, error: "User not found", httpStatus: 404 };
-    const existing = await tx.chatSession.findFirst({ where: { userId, astrologerId, status: { in: ["ACTIVE", "QUEUED", "PAUSED_FREE"] } } });
+    const existing = await tx.chatSession.findFirst({ where: { userId, astrologerId, status: { in: ["ACTIVE", "QUEUED", "PAUSED_FREE", "RECHARGING"] } } });
     if (existing) return { success: true, chatSessionId: existing.id, freeMinutesRemaining: existing.freeMinutesRemaining, resumed: true };
     const wallet = user.wallet || await tx.wallet.upsert({ where: { userId }, create: { userId, balance: 0 }, update: {} });
     const freeOfferApplied = eligibleForFreeChat(user);
@@ -41,6 +41,11 @@ export async function beginConsultation(db, { userId, astrologerId }, now = new 
 
 export function billingPlan(chat, balance, price, now = new Date(), resume = false) {
   const result = { success: true, balance, deducted: 0, freeSecondsRemaining: freeSecondsRemaining(chat, now), freeMinutesRemaining: chat.freeMinutesRemaining, showFreeRechargePopup: false };
+  if (chat.status === "RECHARGING") {
+    const until = new Date(chat.rechargeAt).getTime()+300000;
+    if (+now>=until) return {result:{...result,chatEnded:true},update:{status:"ENDED",endedAt:new Date(until)}};
+    return {result:{...result,recharging:true,until}};
+  }
   if (chat.status === "QUEUED") return { result: { ...result, code: "CHAT_QUEUED" } };
   if (chat.status === "PAUSED_FREE") {
     if (resume && balance >= price) return { result, update: { status: "ACTIVE", lastDeductedAt: now } };

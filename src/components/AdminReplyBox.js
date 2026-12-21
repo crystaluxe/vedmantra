@@ -1,4 +1,6 @@
 "use client";
+import LiveNotice from "./LiveNotice";
+import { useRoomLifetime } from "./LiveNotice";
 import { useSiteDialog } from "@/components/DialogProvider";
 
 import { useEffect, useRef, useState } from "react";
@@ -6,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
 export default function AdminReplyBox({ chatId, initialMessages }) {
   const { notify, confirm: confirmDialog } = useSiteDialog();
   const [messages, setMessages] = useState(initialMessages || []);
+  useRoomLifetime();
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
   const [ending, setEnding] = useState(false);
@@ -56,13 +59,14 @@ export default function AdminReplyBox({ chatId, initialMessages }) {
     if (!chatId) return;
 
     try {
-      const res = await fetch(`/api/chat/messages?chatSessionId=${chatId}`, {
+      const res = await fetch(`/admin/api/chat-messages?chatSessionId=${chatId}`, {
         cache: "no-store",
       });
 
       const data = await safeJson(res);
 
       if (data.success) {
+        if (data.discarded) return;
         const newMessages = data.messages || [];
 
         if (
@@ -81,6 +85,7 @@ export default function AdminReplyBox({ chatId, initialMessages }) {
   };
 
   useEffect(() => {
+    if(chatMeta?.liveOnly && chatMeta.status==="ENDED") return;
     fetchMessages();
     fetchMeta();
 
@@ -91,7 +96,7 @@ export default function AdminReplyBox({ chatId, initialMessages }) {
       clearInterval(messageInterval);
       clearInterval(metaInterval);
     };
-  }, [chatId]);
+  }, [chatId,chatMeta?.liveOnly,chatMeta?.status]);
 
   useEffect(() => {
     if (!chatMeta?.startedAt) return;
@@ -166,7 +171,7 @@ export default function AdminReplyBox({ chatId, initialMessages }) {
       sending ||
       !chatId ||
       chatMeta?.status === "ENDED" ||
-      chatMeta?.status === "QUEUED"
+      chatMeta?.status !== "ACTIVE"
     ) {
       return;
     }
@@ -266,7 +271,7 @@ export default function AdminReplyBox({ chatId, initialMessages }) {
     try {
       setEnding(true);
 
-      const res = await fetch("/api/chat/end", {
+      const res = await fetch("/admin/api/chat-end", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -284,7 +289,7 @@ export default function AdminReplyBox({ chatId, initialMessages }) {
       }
 
       await fetchMeta();
-      await notify("This chat has been closed.", { tone: "success", title: "Chat ended" });
+      setMessage("");
     } catch (error) {
       console.error("ADMIN_END_CHAT_ERROR", error);
       await notify("Unable to end chat");
@@ -454,7 +459,9 @@ export default function AdminReplyBox({ chatId, initialMessages }) {
         )}
       </section>
 
+      {chatMeta?.liveOnly && <LiveNotice ended={isChatEnded} hasMessages={!!messages.length} />}
       <footer className="bg-[#F0F2F5] border-t border-[#d9d9d9] p-3 md:p-4">
+        {chatMeta?.status==="RECHARGING" && <p className="text-center py-3 font-bold">Customer recharging · Billing and messages paused</p>}
         {isChatEnded && (
           <div className="mb-3 rounded-2xl bg-red-50 border border-red-100 text-red-600 px-4 py-3 text-sm font-bold text-center">
             This chat has ended. Replies are disabled.
@@ -471,7 +478,7 @@ export default function AdminReplyBox({ chatId, initialMessages }) {
           <input
             type="text"
             value={message}
-            disabled={isChatEnded || isChatQueued}
+            disabled={chatMeta?.status !== "ACTIVE"}
             onChange={(e) => handleTyping(e.target.value)}
             placeholder={
               isChatEnded
@@ -490,7 +497,7 @@ export default function AdminReplyBox({ chatId, initialMessages }) {
 
           <button
             onClick={sendReply}
-            disabled={sending || !message.trim() || isChatEnded || isChatQueued}
+            disabled={sending || !message.trim() || chatMeta?.status !== "ACTIVE"}
             className="shrink-0 w-12 h-12 rounded-full bg-[#25D366] text-white text-lg font-bold flex items-center justify-center shadow-md disabled:opacity-50"
           >
             {sending ? "…" : "➤"}

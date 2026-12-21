@@ -74,7 +74,7 @@ export default function AdminChatsDashboard({ initialChats, selectedChatId }) {
               Notification.permission === "granted"
             ) {
               new Notification("New Vedmantra Message", {
-                body: `${chat.userName}: ${lastMessage.message}`,
+                body: "A customer has replied.",
               });
             }
           }
@@ -177,7 +177,7 @@ export default function AdminChatsDashboard({ initialChats, selectedChatId }) {
                         </p>
 
                         <p className="text-sm text-[#3b4a54] mt-1 truncate">
-                          {chat.lastMessage?.message || "No messages yet"}
+                          {chat.liveOnly ? "Live only · Session details" : chat.lastMessage?.message || "No messages yet"}
                         </p>
 
                         <div className="flex items-center justify-between mt-2">

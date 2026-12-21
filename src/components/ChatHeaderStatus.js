@@ -1,4 +1,5 @@
 "use client";
+import { chatRequest } from "@/lib/chat-request";
 
 import { useEffect, useState } from "react";
 
@@ -10,7 +11,7 @@ export default function ChatHeaderStatus({ chatSessionId, initialStatus }) {
 
     const fetchStatus = async () => {
       try {
-        const res = await fetch(
+        const res = await chatRequest(
           `/api/chat/status?chatSessionId=${chatSessionId}`,
           { cache: "no-store" }
         );
@@ -34,7 +35,7 @@ export default function ChatHeaderStatus({ chatSessionId, initialStatus }) {
   const normalizedStatus = String(status || "").toUpperCase();
   const isQueued = normalizedStatus === "QUEUED";
   const isEnded = normalizedStatus === "ENDED";
-  const isPaused = normalizedStatus === "PAUSED_FREE";
+  const isPaused = normalizedStatus === "PAUSED_FREE" || normalizedStatus==="RECHARGING";
 
   return (
     <div className="flex items-center gap-1.5 mt-0.5">

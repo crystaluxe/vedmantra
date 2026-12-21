@@ -1,4 +1,5 @@
 "use client";
+import { chatRequest } from "@/lib/chat-request";
 
 import { useEffect, useState } from "react";
 
@@ -22,7 +23,7 @@ export default function ChatsPage() {
         return;
       }
 
-      const res = await fetch(`/api/chat/history?userId=${user.id}`, {
+      const res = await chatRequest(`/api/chat/history?userId=${user.id}`, {
         cache: "no-store",
       });
 
@@ -93,7 +94,7 @@ export default function ChatsPage() {
             </h2>
 
             <p className="text-sm text-[#7A5A45] mt-2 leading-6">
-              Start a chat with an astrologer and your history will appear here.
+              Your consultation details will appear here.
             </p>
 
             <a
@@ -134,7 +135,7 @@ export default function ChatsPage() {
                       </div>
 
                       <p className="text-sm text-[#7A5A45] mt-1 leading-6 line-clamp-2">
-                        {lastMessage || "Chat session started"}
+                        {chat.liveOnly ? "Live only · Session #" + chat.id : lastMessage || "Chat session started"}
                       </p>
 
                       <div className="flex items-center justify-between mt-3">
@@ -147,7 +148,7 @@ export default function ChatsPage() {
                         >
                           {chat.status === "ACTIVE"
                             ? "● Active Session"
-                            : "Session Ended"}
+                            : chat.status==="RECHARGING"?"Recharge paused":chat.status==="QUEUED"?"In queue":chat.status==="PAUSED_FREE"?"Paused":"Session ended"}
                         </p>
 
                         <p className="text-xs font-bold text-[#8B4A22]">

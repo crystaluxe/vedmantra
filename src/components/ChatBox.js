@@ -1,4 +1,8 @@
 "use client";
+import { chatRequest } from "@/lib/chat-request";
+import LiveNotice from "./LiveNotice";
+import { useRoomLifetime } from "./LiveNotice";
+import { lowBalance } from "@/lib/live-chat";
 import SiteDialog from "@/components/SiteDialog";
 import { useSiteDialog } from "@/components/DialogProvider";
 
@@ -13,10 +17,12 @@ function isEndedStatus(status) {
 export default function ChatBox({
   chatSessionId,
   initialMessages,
-  initialStatus,
+  initialStatus, initialLiveOnly, rate,
 }) {
   const { notify, confirm: confirmDialog } = useSiteDialog();
+  const [liveOnly,setLiveOnly]=useState(!!initialLiveOnly);
   const [messages, setMessages] = useState(initialMessages || []);
+  useRoomLifetime();
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [walletBalance, setWalletBalance] = useState(0);
@@ -35,6 +41,40 @@ export default function ChatBox({
   const messagesEndRef = useRef(null);
   const lastMessageIdRef = useRef(null);
   const notificationSoundRef = useRef(null);
+
+  const [paid,setPaid]=useState(false);
+  const [warning,setWarning]=useState(false);
+  const [busy,setBusy]=useState(false);
+  const warned=useRef(false);
+  const holding=chatStatus==="RECHARGING";
+  const low=paid && chatStatus==="ACTIVE" && !chatEnded && !chatPaused && lowBalance(walletBalance,rate);
+  useEffect(()=>{
+    if(!low){warned.current=false;setWarning(false);}
+    else if(!warned.current){warned.current=true;setWarning(true);}
+  },[low]);
+
+  const changeHold=async(action)=>{
+    if(busy||chatEnded)return;
+    setBusy(true);
+    try{
+      const response=await chatRequest("/api/chat/deduct",{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({chatSessionId,action})});
+      const data=await safeJson(response);
+      applyBilling(data);
+      if(data.chatEnded)return;
+      if(!data.success)throw new Error();
+      if(data.recharging){
+        setChatStatus("RECHARGING");
+        if(action==="hold"){
+          localStorage.setItem("vm-hold-"+chatSessionId,String(data.until-300000));
+          window.location.assign(`/wallet?chatSessionId=${chatSessionId}&until=${data.until}`);
+        }
+      }else if(data.paused)setChatPaused(true);
+      else setChatStatus("ACTIVE");
+    }catch{
+      await notify("Could not confirm the recharge hold. Check the chat status and retry.");
+    }finally{setBusy(false);fetchStatus();}
+  };
 
   const chatQueued = String(chatStatus || "").toUpperCase() === "QUEUED";
 
@@ -59,6 +99,11 @@ export default function ChatBox({
       return;
     }
 
+    const holdKey="vm-hold-"+chatSessionId;
+    if (holding) {
+      if(!localStorage.getItem(holdKey))localStorage.setItem(holdKey,String(Date.now()));
+      return;
+    }
     if (chatQueued) {
       setSeconds(0);
       return;
@@ -72,6 +117,12 @@ export default function ChatBox({
       localStorage.setItem(key, startedAt);
     }
 
+    const pausedAt=Number(localStorage.getItem(holdKey));
+    if(pausedAt>0){
+      startedAt=new Date(Math.min(Date.now(),Date.parse(startedAt)+Date.now()-pausedAt)).toISOString();
+      localStorage.setItem(key,startedAt);
+      localStorage.removeItem(holdKey);
+    }
     const updateTimer = () => {
       if (chatEnded) return;
 
@@ -147,7 +198,7 @@ export default function ChatBox({
     if (!chatSessionId) return;
 
     try {
-      const res = await fetch(
+      const res = await chatRequest(
         `/api/chat/messages?chatSessionId=${chatSessionId}`,
         { cache: "no-store" }
       );
@@ -155,6 +206,7 @@ export default function ChatBox({
       const data = await safeJson(res);
 
       if (data.success) {
+        if (data.discarded) return;
         const newMessages = data.messages || [];
         const latestMessage =
           newMessages.length > 0 ? newMessages[newMessages.length - 1] : null;
@@ -194,7 +246,7 @@ export default function ChatBox({
     if (!chatSessionId) return;
 
     try {
-      const res = await fetch(
+      const res = await chatRequest(
         `/api/chat/status?chatSessionId=${chatSessionId}`,
         { cache: "no-store" }
       );
@@ -203,7 +255,10 @@ export default function ChatBox({
 
       if (!data.success || !data.chat?.status) return;
 
+      if(data.chat.liveOnly)setLiveOnly(true);
       const nextStatus = data.chat.status;
+      setPaid(nextStatus==="ACTIVE" && data.chat.freeMinutesRemaining===0);
+      if(nextStatus==="ACTIVE")setChatPaused(false);
       setFreeSeconds(data.chat.freeSecondsRemaining || 0);
       if (data.chat.showFreeRechargePopup) {
         setChatPaused(true);
@@ -255,7 +310,7 @@ export default function ChatBox({
 
   const resumeConsultation = async () => {
     try {
-    const res = await fetch("/api/chat/deduct", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chatSessionId: Number(chatSessionId), resume: true }) });
+    const res = await chatRequest("/api/chat/deduct", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chatSessionId: Number(chatSessionId), resume: true }) });
     const data = await safeJson(res);
     applyBilling(data);
     if (data.success && !data.paused && !data.chatEnded) {
@@ -269,9 +324,14 @@ export default function ChatBox({
   };
 
   useEffect(() => {
+    if (chatEnded && liveOnly) return;
     fetchMessages();
     fetchWallet();
-    if (!resumeRequested.current && new URLSearchParams(window.location.search).get("resume") === "1") {
+    if (!resumeRequested.current && new URLSearchParams(window.location.search).get("return") === "1") {
+      resumeRequested.current=true;
+      window.history.replaceState(null,"",window.location.pathname);
+      changeHold("resume");
+    } else if (!resumeRequested.current && new URLSearchParams(window.location.search).get("resume") === "1") {
       resumeRequested.current = true;
       resumeConsultation().then(fetchStatus);
     } else {
@@ -286,7 +346,7 @@ export default function ChatBox({
       if (!chatSessionId || chatEnded || chatPaused || chatQueued) return;
 
       try {
-        const res = await fetch("/api/chat/deduct", {
+        const res = await chatRequest("/api/chat/deduct", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ chatSessionId: Number(chatSessionId) }),
@@ -306,11 +366,11 @@ export default function ChatBox({
       clearInterval(statusInterval);
       clearInterval(deductionInterval);
     };
-  }, [chatSessionId, chatEnded, chatPaused, chatQueued, soundEnabled]);
+  }, [chatSessionId, chatEnded, chatPaused, chatQueued, soundEnabled, liveOnly]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+  }, [messages.length]);
 
   const postMessageToServer = async (payload) => {
     const endpoints = ["/api/chat/message", "/api/chat/messages"];
@@ -318,7 +378,7 @@ export default function ChatBox({
 
     for (const endpoint of endpoints) {
       try {
-        const res = await fetch(endpoint, {
+        const res = await chatRequest(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
@@ -349,7 +409,7 @@ export default function ChatBox({
       sending ||
       !chatSessionId ||
       chatEnded ||
-      chatPaused ||
+      holding || busy || chatPaused ||
       chatQueued
     ) {
       return;
@@ -397,14 +457,14 @@ export default function ChatBox({
     if (endingChat || !chatSessionId || chatEnded) return;
 
     const confirmed = await confirmDialog(
-      "Are you sure you want to end this consultation?"
+      liveOnly ? "End this consultation? Billing will stop. Read delivered messages before you leave this screen." : "End this consultation?"
     );
     if (!confirmed) return;
 
     try {
       setEndingChat(true);
 
-      const res = await fetch("/api/chat/end", {
+      const res = await chatRequest("/api/chat/end", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ chatSessionId: Number(chatSessionId) }),
@@ -418,8 +478,7 @@ export default function ChatBox({
       }
 
       setChatEnded(true);
-      await notify("You can revisit this consultation in My Chats.", { tone: "success", title: "Consultation complete" });
-      window.location.href = "/";
+      setInput("");
     } catch (error) {
       console.error("END_CHAT_ERROR", error);
       await notify("Unable to end chat");
@@ -446,7 +505,7 @@ export default function ChatBox({
                 }`}
               ></span>
               <span className="text-[11px] font-bold text-[#5D4031]">
-                {chatPaused
+                {holding ? "Paused" : chatPaused
                   ? "Recharge"
                   : chatEnded
                   ? "Ended"
@@ -458,6 +517,7 @@ export default function ChatBox({
               </span>
             </div>
 
+            {!chatEnded && <span className="text-xs font-bold">₹{walletBalance}</span>}
             {deductedAmount && !chatEnded && (
               <span className="text-[11px] font-bold text-[#8B1E14]">
                 ₹{deductedAmount} deducted
@@ -594,18 +654,28 @@ export default function ChatBox({
       </section>
 
       <SiteDialog open={showRechargePopup && !chatEnded} title="Please recharge to continue" message="Your first 5 free minutes are complete. Add wallet balance to continue this consultation." onDismiss={() => setShowRechargePopup(false)}>
-        <p className="mb-5 rounded-2xl border border-[#E8D7DC] bg-[#F8EEF2] px-4 py-3 text-sm text-[#650D26]">Recharge ₹199 and get ₹20 extra</p>
+        <p className="mb-5 rounded-2xl border border-[#E8D7DC] bg-[#F8EEF2] px-4 py-3 text-sm text-[#650D26]">Choose a wallet pack to continue</p>
         <a href={`/wallet?chatSessionId=${chatSessionId}`} className="block rounded-full bg-[#650D26] px-5 py-4 text-sm font-semibold text-white hover:bg-[#44091A]">Recharge wallet →</a>
         {walletBalance > 0 && <button onClick={resumeConsultation} className="mt-3 rounded-full px-5 py-3 text-sm font-medium text-[#650D26]">Continue with wallet balance</button>}
         <button type="button" onClick={() => setShowRechargePopup(false)} className="mt-3 rounded-full px-5 py-3 text-sm font-medium text-[#806B70]">Not now</button>
       </SiteDialog>
+      <SiteDialog open={low && warning} title="Your balance is low" onDismiss={()=>setWarning(false)}
+        message={`₹${walletBalance} left at ₹${rate}/min. Your chat will end when the balance runs out. Recharge now to pause billing and messages for up to 5 minutes.`}>
+        <button disabled={busy} onClick={()=>changeHold("hold")} className="block w-full rounded-full bg-yellow-400 py-3 font-bold text-black">{busy?"Checking…":"Recharge now"}</button>
+        <button className="mt-3 py-2" onClick={()=>setWarning(false)}>Keep chatting</button>
+      </SiteDialog>
+      {holding && !chatEnded && <div className="bg-amber-100 text-center py-3 text-sm font-bold">
+        Billing paused · <button disabled={busy} onClick={()=>changeHold("hold")} className="underline">Wallet</button> · <button disabled={busy} onClick={()=>changeHold("resume")} className="underline">Resume chat</button>
+      </div>}
+      {low && !warning && <button className="bg-yellow-400 py-2 text-sm font-bold text-black" disabled={busy} onClick={()=>changeHold("hold")}>₹{walletBalance} left · Recharge now</button>}
+      {liveOnly && <LiveNotice ended={chatEnded} hasMessages={!!messages.length} />}
       {!chatEnded ? (
         <footer className="shrink-0 bg-[#FFFDF9] border-t border-[#E9DDCF] px-3 py-2.5">
           <div className="flex items-center gap-2">
             <input
               type="text"
               value={input}
-              disabled={chatPaused || chatQueued}
+              disabled={busy || holding || chatPaused || chatQueued}
               onChange={(e) => setInput(e.target.value)}
               onFocus={unlockSound}
               onKeyDown={(e) => {
@@ -623,7 +693,7 @@ export default function ChatBox({
 
             <button
               onClick={sendMessage}
-              disabled={sending || !input.trim() || chatPaused || chatQueued}
+              disabled={sending || !input.trim() || busy || holding || chatPaused || chatQueued}
               className="shrink-0 w-11 h-11 rounded-full bg-[#3A1D12] text-white text-[15px] font-bold flex items-center justify-center shadow-md disabled:opacity-45"
             >
               {sending ? "…" : "➤"}
@@ -633,8 +703,7 @@ export default function ChatBox({
       ) : (
         <footer className="shrink-0 bg-[#FFFDF9] border-t border-[#E9DDCF] px-3 py-3">
           <p className="text-center text-[12px] font-semibold text-[#8B735E]">
-            This consultation has ended. You can start a new chat from the
-            astrologer profile.
+            Consultation ended · <a href="/chat" className="underline">Close and return to My Chats</a>
           </p>
         </footer>
       )}

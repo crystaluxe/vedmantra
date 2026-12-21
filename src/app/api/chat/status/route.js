@@ -1,3 +1,4 @@
+import { chatAccess } from "@/lib/chat-access";
 import { prisma } from "@/lib/prisma";
 import { freeSecondsRemaining } from "@/lib/consultation-billing";
 
@@ -13,11 +14,15 @@ export async function GET(request) {
       );
     }
 
+    const denied = await chatAccess(request,{sessionId:Number(chatSessionId)});
+    if (denied) return denied;
     const chat = await prisma.chatSession.findUnique({
       where: { id: Number(chatSessionId) },
       select: {
         id: true,
         status: true,
+        liveOnly: true,
+        rechargeAt: true,
         startedAt: true,
         endedAt: true,
         freeMinutesRemaining: true,

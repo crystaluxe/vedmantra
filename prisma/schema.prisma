@@ -46,6 +46,8 @@ model Astrologer {
 }
 
 model ChatSession {
+  rechargeAt DateTime?
+  liveOnly Boolean? @default(true)
   id                   Int       @id @default(autoincrement())
   astrologerId         Int
   userId               Int?

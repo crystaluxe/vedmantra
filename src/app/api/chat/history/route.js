@@ -1,3 +1,4 @@
+import { chatAccess } from "@/lib/chat-access";
 import { historicalNames } from "@/lib/consultants";
 import { prisma } from "@/lib/prisma";
 
@@ -13,6 +14,8 @@ export async function GET(request) {
       );
     }
 
+    const denied = await chatAccess(request,{userId});
+    if (denied) return denied;
     const chats = await prisma.chatSession.findMany({
       where: {
         userId,
@@ -33,7 +36,7 @@ export async function GET(request) {
 
     return Response.json({
       success: true,
-      chats: await historicalNames(chats),
+      chats: await historicalNames(chats.map(chat=>chat.liveOnly?{...chat,messages:[]}:chat)),
     });
   } catch (error) {
     console.error("CHAT_HISTORY_ERROR:", error);

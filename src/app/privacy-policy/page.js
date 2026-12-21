@@ -12,6 +12,9 @@ export default function PrivacyPolicyPage() {
             personal information.
           </p>
 
+          <h2 className="text-xl text-white">Live consultations</h2>
+          <p>We temporarily store messages to deliver new paid consultations. When the session ends, messages are deleted from the active database. You can finish reading delivered messages until you leave or reload the chat screen. Backup copies may remain until they expire. Session details, transaction records, ratings and report identifiers remain available separately. Earlier and free-only conversations may still have readable history.</p>
+
           <h2 className="text-xl text-white">Information We Collect</h2>
 
           <ul className="list-disc pl-6">

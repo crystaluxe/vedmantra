@@ -34,6 +34,7 @@ export async function GET(request) {
       chat: {
         id: chat.id,
         status: chat.status,
+        liveOnly: chat.liveOnly,
         startedAt: chat.startedAt,
         endedAt: chat.endedAt,
         walletBalance: chat.user?.wallet?.balance || 0,

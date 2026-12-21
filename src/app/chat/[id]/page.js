@@ -11,8 +11,8 @@ export default async function LiveChatPage({ params }) {
     where: { id: chatSessionId },
     include: {
       astrologer: true,
-      messages: { orderBy: { createdAt: "asc" } },
-      user: { include: { wallet: true } },
+
+
     },
   });
 
@@ -25,7 +25,7 @@ export default async function LiveChatPage({ params }) {
   }
 
   const [{astrologer}] = await historicalNames([chatSession]);
-  const walletBalance = chatSession.user?.wallet?.balance || 0;
+
 
   return (
     <main className="min-h-[100dvh] bg-[#EEE3D6] text-[#1F130D]">
@@ -60,10 +60,10 @@ export default async function LiveChatPage({ params }) {
 
             <div className="shrink-0 text-right">
               <p className="text-[10px] text-[#8B735E] font-semibold leading-none">
-                Wallet
+                Session
               </p>
               <p className="text-[15px] font-extrabold text-[#2B160E] leading-tight mt-0.5">
-                ₹{walletBalance}
+                #{chatSession.id}
               </p>
             </div>
           </div>
@@ -71,7 +71,9 @@ export default async function LiveChatPage({ params }) {
 
         <ChatBox
           chatSessionId={chatSession.id}
-          initialMessages={chatSession.messages}
+          key={chatSession.id}
+          initialLiveOnly={chatSession.liveOnly} rate={astrologer.price}
+          initialMessages={[]}
           initialStatus={chatSession.status}
         />
       </div>

@@ -1,4 +1,5 @@
 "use client";
+import { chatRequest } from "@/lib/chat-request";
 import { useSiteDialog } from "@/components/DialogProvider";
 
 import { useEffect, useState } from "react";
@@ -53,7 +54,7 @@ export default function ProfilePage() {
 
   async function fetchChats(userId) {
     try {
-      const res = await fetch(`/api/chat/history?userId=${userId}`, {
+      const res = await chatRequest(`/api/chat/history?userId=${userId}`, {
         cache: "no-store",
       });
 

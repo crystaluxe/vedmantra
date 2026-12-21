@@ -1,3 +1,4 @@
+import { chatAccess } from "@/lib/chat-access";
 import { billConsultation } from "@/lib/consultation-billing";
 import { prisma } from "@/lib/prisma";
 import { getFirebaseAdmin } from "@/lib/firebase-admin";
@@ -18,7 +19,7 @@ async function sendPushToUser({ session, message }) {
           token: tokenRow.token,
           notification: {
             title: `New message from ${session.astrologer?.name || "Astrologer"}`,
-            body: message.length > 100 ? message.slice(0, 100) + "..." : message,
+            body: "Your astrologer has replied.",
           },
           webpush: {
             notification: {
@@ -49,6 +50,8 @@ export async function postMessage(request, role) {
       );
     }
 
+    const denied = role==="USER" && await chatAccess(request,{sessionId:Number(chatSessionId)});
+    if (denied) return denied;
     const billing = await billConsultation(prisma, Number(chatSessionId));
     if (billing.code === "FREE_OFFER_ENDED") return Response.json({ ...billing, success: false, error: "Please recharge to continue" }, { status: 402 });
 
@@ -106,10 +109,10 @@ export async function postMessage(request, role) {
       message: chatMessage,
     });
   } catch (error) {
-    console.error("SEND_MESSAGE_ERROR:", error);
+    console.error("SEND_MESSAGE_ERROR", error.code);
 
     return Response.json(
-      { success: false, error: error.message },
+      { success: false, error: "Unable to send this message. Check the session status." },
       { status: 500 }
     );
   }

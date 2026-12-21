@@ -1,4 +1,5 @@
 "use client";
+import { chatRequest } from "@/lib/chat-request";
 import { useSiteDialog } from "@/components/DialogProvider";
 
 import { useState } from "react";
@@ -42,7 +43,7 @@ export default function StartChatButton({ astrologerId }) {
         return;
       }
 
-      const res = await fetch("/api/chat/start", {
+      const res = await chatRequest("/api/chat/start", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

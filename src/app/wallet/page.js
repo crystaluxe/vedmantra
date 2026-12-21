@@ -1,7 +1,8 @@
 "use client";
+import { chatRequest } from "@/lib/chat-request";
 import { useSiteDialog } from "@/components/DialogProvider";
 
-import Link from "next/link";
+
 import { useEffect, useState } from "react";
 
 export default function WalletPage() {
@@ -10,11 +11,22 @@ export default function WalletPage() {
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  const [returnUrl,setReturnUrl]=useState("/");
+  const [seconds,setSeconds]=useState(null);
+  useEffect(()=>{
+    const params=new URLSearchParams(window.location.search);
+    const id=params.get("chatSessionId"), deadline=Number(params.get("until"));
+    if(!/^[1-9]\d*$/.test(id||""))return;
+    setReturnUrl("/chat/"+id+(deadline?"?return=1":""));
+    if(!deadline)return;
+    const tick=()=>setSeconds(Math.max(0,Math.ceil((deadline-Date.now())/1000)));
+    tick();const timer=setInterval(tick,1000);return ()=>clearInterval(timer);
+  },[]);
   const rechargePlans = [
-    { amount: 99, bonus: 0 },
-    { amount: 199, bonus: 20 },
-    { amount: 499, bonus: 75 },
-    { amount: 999, bonus: 200 },
+    { amount: 99 },
+    { amount: 199 },
+    { amount: 499 },
+    { amount: 999 },
   ];
 
   const getLoggedInUser = () => {
@@ -22,6 +34,15 @@ export default function WalletPage() {
     return userData ? JSON.parse(userData) : null;
   };
 
+  const recover = async () => {
+    try {
+      const response=await chatRequest("/api/payment/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({recover:true})});
+      const data=await response.json();
+      if(data.credited && returnUrl.includes("?return=1")){window.location.replace(returnUrl);return;}
+      await fetchWallet();
+      await notify(data.credited?"Payment verified. Wallet updated.":"No new captured payment found. Check your bank before paying again.");
+    }catch{await notify("Unable to check payments. Please try again.");}
+  };
   const fetchWallet = async () => {
     try {
       setLoading(true);
@@ -108,12 +129,12 @@ export default function WalletPage() {
         return;
       }
 
-      const res = await fetch("/api/payment/create-order", {
+      const res = await chatRequest("/api/payment/create-order", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ amount }),
+        body: JSON.stringify({ amount, userId:user.id }),
       });
 
       const data = await res.json();
@@ -132,7 +153,7 @@ export default function WalletPage() {
         order_id: data.order.id,
 
         handler: async function (response) {
-          const verifyRes = await fetch("/api/payment/verify", {
+          const verifyRes = await chatRequest("/api/payment/verify", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -150,6 +171,7 @@ export default function WalletPage() {
 
           if (verifyData.success) {
             trackMetaEvent("Purchase", amount);
+            if(returnUrl.includes("?return=1")){window.location.replace(returnUrl);return;}
             await notify("Your wallet balance has been updated.", { tone: "success", title: "Recharge successful" });
             fetchWallet();
             const returnChat = new URLSearchParams(window.location.search).get("chatSessionId");
@@ -183,10 +205,11 @@ export default function WalletPage() {
   return (
     <main className="min-h-screen bg-[#f8efe3] px-5 py-6">
       <div className="max-w-md mx-auto">
+        {seconds!==null && <a href={returnUrl} className="block rounded-xl bg-yellow-200 text-center text-sm py-3 mb-3 font-semibold">
+          {seconds>0?`Billing paused · ${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,"0")} to return`:"Hold expired · Check session details"}
+        </a>}
         <div className="flex items-center justify-between mb-6">
-          <Link href="/" className="text-sm text-[#5b3215]">
-            ← Back
-          </Link>
+          <a href={returnUrl} className="text-sm text-[#5b3215]">← {returnUrl==="/"?"Back":"Return to chat"}</a>
 
           <h1 className="text-xl font-semibold text-[#2b1608]">
             Wallet
@@ -212,6 +235,7 @@ export default function WalletPage() {
         </h3>
 
         <div className="grid grid-cols-2 gap-4">
+          <button className="col-span-2 rounded-xl bg-white p-3" onClick={recover}>Check recent payments</button>
           {rechargePlans.map((plan) => (
             <button
               key={plan.amount}
@@ -223,9 +247,7 @@ export default function WalletPage() {
               </p>
 
               <p className="text-sm text-[#7a5a3a] mt-1">
-                {plan.bonus > 0
-                  ? `₹${plan.bonus} bonus`
-                  : "Starter recharge"}
+                {plan.amount} wallet credits
               </p>
             </button>
           ))}

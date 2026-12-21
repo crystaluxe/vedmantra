@@ -1,3 +1,4 @@
+import { historicalNames } from "@/lib/consultants";
 import { prisma } from "@/lib/prisma";
 
 export async function GET(request) {
@@ -26,7 +27,7 @@ export async function GET(request) {
 
     return Response.json({
       success: true,
-      chats,
+      chats: await historicalNames(chats),
     });
   } catch (error) {
     console.error("CHAT_LIST_ERROR", error);

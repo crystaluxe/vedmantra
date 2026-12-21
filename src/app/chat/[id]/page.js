@@ -1,3 +1,4 @@
+import { historicalNames } from "@/lib/consultants";
 import { prisma } from "@/lib/prisma";
 import ChatBox from "@/components/ChatBox";
 import ChatHeaderStatus from "@/components/ChatHeaderStatus";
@@ -23,7 +24,7 @@ export default async function LiveChatPage({ params }) {
     );
   }
 
-  const astrologer = chatSession.astrologer;
+  const [{astrologer}] = await historicalNames([chatSession]);
   const walletBalance = chatSession.user?.wallet?.balance || 0;
 
   return (

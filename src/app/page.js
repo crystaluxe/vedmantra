@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/prisma";
+import { directory } from "@/lib/consultants";
 import ZodiacExplorer from "@/components/ZodiacExplorer";
 import HomeHero from "@/components/HomeHero";
 import DailyHoroscope from "@/components/DailyHoroscope";
@@ -31,31 +31,6 @@ const CATEGORIES = [
     emoji: "🌸",
   },
 ];
-
-const AI_ASTROLOGER_NAMES = new Set([
-  "guru vashisht",
-  "acharya dev",
-  "acharya gayatri",
-  "pandit somesh",
-  "acharya kavya",
-  "guru anand",
-]);
-
-function normalizeAstrologerName(name = "") {
-  return String(name).toLowerCase().trim();
-}
-
-function isAiAstrologer(astrologer) {
-  return AI_ASTROLOGER_NAMES.has(normalizeAstrologerName(astrologer.name));
-}
-
-function removeDuplicateAstrologers(astrologers) {
-  return Array.from(
-    new Map(
-      astrologers.map((astro) => [normalizeAstrologerName(astro.name), astro])
-    ).values()
-  );
-}
 
 function filterAstrologersByCategory(astrologers, category) {
   if (!category) return astrologers;
@@ -103,11 +78,8 @@ function AstrologerCard({ astro, tag = "" }) {
 export default async function HomePage({ searchParams }) {
   const params = await searchParams;
   const selectedCategory = params?.category || "";
-  const astrologersRaw = await prisma.astrologer.findMany({ orderBy: { createdAt: "desc" } });
-  const uniqueAstrologers = removeDuplicateAstrologers(astrologersRaw);
+  const uniqueAstrologers = await directory();
   const astrologers = filterAstrologersByCategory(uniqueAstrologers, selectedCategory);
-  const aiAstrologers = astrologers.filter(isAiAstrologer);
-  const humanAstrologers = astrologers.filter((astro) => !isAiAstrologer(astro));
   return (
     <>
       <PushNotificationRegister />
@@ -129,7 +101,7 @@ export default async function HomePage({ searchParams }) {
           </div>
         </header>
 
-        <HomeHero astrologers={uniqueAstrologers.map((astro) => ({ ...astro, isAi: isAiAstrologer(astro) }))} />
+        <HomeHero astrologers={uniqueAstrologers} />
         <DailyHoroscope />
 
         <section id="explore" className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
@@ -142,8 +114,7 @@ export default async function HomePage({ searchParams }) {
         <section id="astrologers" className="bg-[#FFF9F0] py-16">
           <div className="mx-auto max-w-7xl px-5 lg:px-8">
             <p className="text-xs font-bold uppercase tracking-[.24em] text-[#A17A35]">Expert Guidance</p><h2 className="mt-3 font-display text-3xl font-semibold text-[#4A102A] md:text-4xl">Connect with an Astrologer</h2><p className="mt-3 mb-9 text-sm text-[#786B64]">Browse available profiles and choose the consultation that feels right for you.</p>
-            {aiAstrologers.length > 0 && <div className="mb-12"><div className="mb-5 flex items-center gap-3"><h3 className="font-display text-2xl font-semibold text-[#4A102A]">Instant AI Guidance</h3><span className="rounded-full bg-[#F2E4CC] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#650D26]">AI-powered</span></div><div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{aiAstrologers.map(astro => <AstrologerCard key={astro.id} astro={astro} tag="AI Astrologer" />)}</div></div>}
-            {humanAstrologers.length > 0 && <div><h3 className="mb-5 font-display text-2xl font-semibold text-[#4A102A]">Astrology Consultants</h3><div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{humanAstrologers.map(astro => <AstrologerCard key={astro.id} astro={astro} />)}</div></div>}
+            {astrologers.length > 0 && <div><h3 className="mb-5 font-display text-2xl font-semibold text-[#4A102A]">Astrology Consultants</h3><div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{astrologers.map(astro => <AstrologerCard key={astro.id} astro={astro} />)}</div></div>}
             {astrologers.length === 0 && <div className="rounded-3xl border border-[#E9D9C4] bg-white p-10 text-center"><p className="font-bold text-[#4A102A]">No astrologers found for this concern.</p><a href="/#astrologers" className="mt-3 inline-block text-sm font-bold text-[#650D26] underline">View all astrologers</a></div>}
           </div>
         </section>

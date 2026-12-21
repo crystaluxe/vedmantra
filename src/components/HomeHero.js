@@ -1,9 +1,9 @@
 import styles from "./HomeHero.module.css";
-import AstrologersToExplore from "./AstrologersToExplore";
+
 
 export default function HomeHero({ astrologers }) {
   const onlineCount = astrologers.filter((astro) => astro.online).length;
-  const consultants = astrologers.filter((astro) => !astro.isAi && astro.image);
+  const consultants = astrologers.filter((astro) => astro.image);
   const featured = [...consultants].sort((a, b) => Number(b.online) - Number(a.online)).slice(0, 3);
   const lowestPrice = astrologers.length ? Math.min(...astrologers.map((astro) => astro.price)) : null;
 
@@ -13,7 +13,7 @@ export default function HomeHero({ astrologers }) {
         <div className={styles.copy}>
           <a href="#astrologers" className={styles.availability}>
             <span aria-hidden="true" className="text-[#A17A35]">✦</span>
-            <AstrologersToExplore />
+            <span><strong>{onlineCount}</strong> astrologers online</span>
             <span className={styles.avatars} aria-hidden="true">
               {featured.map((astro) => <img key={astro.id} src={astro.image} alt="" referrerPolicy="no-referrer" />)}
             </span>

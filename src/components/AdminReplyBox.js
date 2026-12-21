@@ -38,7 +38,7 @@ export default function AdminReplyBox({ chatId, initialMessages }) {
     if (!chatId) return;
 
     try {
-      const res = await fetch(`/api/admin/chat-meta?chatId=${chatId}`, {
+      const res = await fetch(`/admin/api/chat-meta?chatId=${chatId}`, {
         cache: "no-store",
       });
 
@@ -132,7 +132,7 @@ export default function AdminReplyBox({ chatId, initialMessages }) {
   };
 
   const postMessageToServer = async (payload) => {
-    const endpoints = ["/api/chat/message", "/api/chat/messages"];
+    const endpoints = ["/admin/api/reply"];
 
     for (const endpoint of endpoints) {
       try {
@@ -222,7 +222,7 @@ export default function AdminReplyBox({ chatId, initialMessages }) {
     try {
       setJoining(true);
 
-      const res = await fetch("/api/admin/chat-join", {
+      const res = await fetch("/admin/api/chat-join", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

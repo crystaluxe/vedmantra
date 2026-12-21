@@ -87,6 +87,7 @@ function fakeDatabase({ history = 0, balance = 0 } = {}) {
 test("first consultation starts free at zero balance; repeat start reuses it", async () => {
   const { db, chats, user } = fakeDatabase();
   const first = await beginConsultation(db, { userId: 1, astrologerId: 22 }, start);
+  assert.equal(chats[0].status, "QUEUED");
   assert.equal(first.freeOfferApplied, true);
   assert.equal(first.freeMinutesRemaining, 5);
   const repeat = await beginConsultation(db, { userId: 1, astrologerId: 22 }, at(10));
@@ -102,6 +103,8 @@ test("prior history cannot obtain another free consultation", async () => {
 test("service survives reload/repeated billing calls and expires once without wallet charges", async () => {
   const { db, chats, wallet } = fakeDatabase();
   await beginConsultation(db, { userId: 1, astrologerId: 22 }, start);
+  assert.equal(chats[0].status, "QUEUED");
+  chats[0].status="ACTIVE";
   for (const seconds of [59, 65, 65, 122, 180, 241, 299]) assert.equal((await billConsultation(db, 1, { now: at(seconds) })).deducted, 0);
   assert.equal((await billConsultation(db, 1, { now: at(300) })).code, "FREE_OFFER_ENDED");
   assert.equal(chats[0].status, "PAUSED_FREE");

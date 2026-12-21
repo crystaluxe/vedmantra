@@ -1,6 +1,5 @@
 export const FREE_MINUTES = 5;
 const MINUTE = 60_000;
-const AI_NAMES = new Set(["guru vashisht", "acharya dev", "acharya gayatri", "pandit somesh", "acharya kavya", "guru anand"]);
 
 export function eligibleForFreeChat(user) {
   return Boolean(user && !user.freeChatUsed && user._count.chatSessions === 0);
@@ -35,7 +34,7 @@ export async function beginConsultation(db, { userId, astrologerId }, now = new 
       const claimed = await tx.user.updateMany({ where: { id: userId, freeChatUsed: false, chatSessions: { none: {} } }, data: { freeChatUsed: true } });
       if (claimed.count !== 1) throw Object.assign(new Error("Offer claim changed; retry"), { code: "P2034" });
     }
-    const chat = await tx.chatSession.create({ data: { userId, astrologerId, status: AI_NAMES.has(astrologer.name.toLowerCase().trim()) ? "ACTIVE" : "QUEUED", startedAt: now, walletBalanceAtStart: wallet.balance, freeMinutesRemaining: freeOfferApplied ? FREE_MINUTES : 0 } });
+    const chat = await tx.chatSession.create({ data: { userId, astrologerId, status: "QUEUED", startedAt: now, walletBalanceAtStart: wallet.balance, freeMinutesRemaining: freeOfferApplied ? FREE_MINUTES : 0 } });
     return { success: true, chatSessionId: chat.id, freeOfferApplied, freeMinutesRemaining: chat.freeMinutesRemaining, walletBalanceAtStart: wallet.balance, astrologerPrice: astrologer.price };
   });
 }

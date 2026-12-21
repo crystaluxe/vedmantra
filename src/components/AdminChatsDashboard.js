@@ -44,7 +44,7 @@ export default function AdminChatsDashboard({ initialChats, selectedChatId }) {
 
   const fetchChats = async () => {
     try {
-      const res = await fetch("/api/admin/chats-list", {
+      const res = await fetch("/admin/api/chats-list", {
         cache: "no-store",
       });
 

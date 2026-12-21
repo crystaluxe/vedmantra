@@ -31,7 +31,6 @@ export default function ChatBox({
   const [chatEnded, setChatEnded] = useState(isEndedStatus(initialStatus));
   const [chatPaused, setChatPaused] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(true);
-  const [typing, setTyping] = useState(false);
 
   const messagesEndRef = useRef(null);
   const lastMessageIdRef = useRef(null);
@@ -311,7 +310,7 @@ export default function ChatBox({
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, typing]);
+  }, [messages]);
 
   const postMessageToServer = async (payload) => {
     const endpoints = ["/api/chat/message", "/api/chat/messages"];
@@ -369,7 +368,6 @@ export default function ChatBox({
       setSending(true);
       setMessages((prev) => [...prev, tempMessage]);
       setInput("");
-      setTyping(true);
 
       const data = await postMessageToServer({
         chatSessionId: Number(chatSessionId),
@@ -377,7 +375,6 @@ export default function ChatBox({
         sender: "USER",
       });
 
-      setTimeout(() => setTyping(false), 2200);
 
       if (!data.success) {
         setMessages((prev) => prev.filter((msg) => msg.id !== tempMessage.id));
@@ -390,7 +387,6 @@ export default function ChatBox({
     } catch (error) {
       console.error("SEND_MESSAGE_CLIENT_ERROR", error);
       setMessages((prev) => prev.filter((msg) => msg.id !== tempMessage.id));
-      setTyping(false);
       await notify("Something went wrong while sending message.");
     } finally {
       setSending(false);
@@ -570,18 +566,6 @@ export default function ChatBox({
             </div>
           );
         })}
-
-        {typing && !chatEnded && (
-          <div className="flex justify-start">
-            <div className="bg-white border border-[#EFE7DD] rounded-2xl px-3 py-2 shadow-sm">
-              <div className="flex gap-1">
-                <span className="w-1.5 h-1.5 bg-[#9B8A7A] rounded-full animate-bounce"></span>
-                <span className="w-1.5 h-1.5 bg-[#9B8A7A] rounded-full animate-bounce [animation-delay:150ms]"></span>
-                <span className="w-1.5 h-1.5 bg-[#9B8A7A] rounded-full animate-bounce [animation-delay:300ms]"></span>
-              </div>
-            </div>
-          </div>
-        )}
 
         {chatPaused && !chatEnded && (
           <div className="space-y-2 py-2">

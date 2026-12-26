@@ -22,12 +22,13 @@ export default function SiteNavigation(){
           <a target={room?"_blank":undefined} rel="noopener" href="/#astrologers">Consultations</a>
           <a target={room?"_blank":undefined} rel="noopener" href="/#daily-horoscope">Horoscope</a>
           <a target={room?"_blank":undefined} rel="noopener" href="/#zodiac">Zodiac signs</a>
+          <a target={room?"_blank":undefined} rel="noopener" href="/#questions">Help</a>
           <a href="https://crystaluxe.in" target="_blank" rel="noopener noreferrer">Shop <FiArrowUpRight/></a>
         </nav>
         <div className="vm-tools">
           {path==="/" ? <HomeWalletBalance/> : <a target={room?"_blank":undefined} rel="noopener" href="/wallet"><FiCreditCard/> Wallet</a>}
           <a target={room?"_blank":undefined} rel="noopener" href="/chat" aria-label="My chats"><FiMessageCircle/></a>
-          <a target={room?"_blank":undefined} rel="noopener" href="/profile" aria-label="Profile"><FiUser/></a>
+          <a target={room?"_blank":undefined} rel="noopener" href="/profile" aria-current={path==="/profile"?"page":undefined} aria-label="Profile"><FiUser/></a>
           <a target={room?"_blank":undefined} rel="noopener" href="/#astrologers" className="vm-gold">Talk now <FiArrowRight/></a>
         </div>
       </div>

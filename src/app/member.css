@@ -1,0 +1,54 @@
+.member{min-height:100dvh;color:var(--ink);background:radial-gradient(ellipse at 84% 0%,#fff1a7,transparent 50%),linear-gradient(#fffcf0,#fff 80%);padding:30px 5% 120px}
+.member-wrap{margin:auto;max-width:1100px}
+.member-layout{display:grid;grid-template-columns:225px minmax(0,1fr);gap:5%;align-items:start}
+.member :is(a,button),.plans-head,.plans button p:first-child{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:550;transition:.25s;cursor:pointer}
+.member .member-back{width:fit-content;margin-bottom:24px;color:var(--muted)}
+.member-layout nav,.member-stats a,.member-links,.plans button,.member-body a[href^="/chat/"]{background:#fff;border:1px solid var(--edge);box-shadow:var(--shadow);border-radius:22px}
+.member-layout nav{padding:10px;position:sticky;top:150px}
+.member-layout nav a{padding:16px;border-radius:14px}
+.member-layout nav a:hover,.member-links a:hover{background:#fff9dc}
+.member-layout nav [aria-current]{background:#ffdf47}
+.member svg:not(.vm-seal){font-size:19px;flex:none}
+.member-body{min-width:0}
+.member-body>*{animation:rise .48s backwards}
+.member-body>:nth-child(2){animation-delay:.07s}
+.member-body>:nth-child(n+3){animation-delay:.14s}
+.member h1{font:500 clamp(36px,4vw,54px)/1.12 Georgia,serif;letter-spacing:-.045em;margin:0 0 22px}
+.member-banner{position:relative;overflow:hidden;border-radius:26px;background:radial-gradient(circle at 87% 45%,#fff6a1,transparent 32%),linear-gradient(105deg,#fff6c7,#ffdb35);border:1px solid #f2d66a}
+.member-banner>.vm-seal{position:absolute;width:345px;right:-36px;top:calc(50% - 172px);color:#945c00;opacity:.26;pointer-events:none}
+.member-banner>div{position:relative;padding:32px;overflow-wrap:anywhere}
+.member-banner small{color:#774600;text-transform:uppercase;letter-spacing:.15em;font-size:11px;font-weight:700}
+.member-banner h2,.member-stats strong{display:block;font:700 34px/1.2 var(--font-heading),sans-serif;letter-spacing:-.035em;margin:6px 0}
+.member-banner p{font-size:14px}
+.identity{display:flex;align-items:center;gap:24px}
+.identity>span{background:#fffaf0;color:#723902;font:46px Georgia;display:grid;place-items:center;border-radius:50%;height:102px;width:102px;flex:none;border:3px solid white;box-shadow:0 0 0 4px #f9d348,0 8px 28px #b9801833}
+.identity button{display:inline-flex;background:white;border:1px solid #ebd17a;border-radius:30px;padding:9px 16px;margin:14px 5px 0 0;font-size:13px}
+.identity input{display:block;padding:10px 14px;background:white;border-radius:12px;width:100%;margin-top:5px}
+.member-stats,.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0}
+.member-stats a{display:block;padding:24px;overflow-wrap:anywhere}
+.member-stats a>svg{float:right;color:#99560a}
+.member-stats b{display:flex;align-items:center;gap:8px;font-size:13px;color:#854902;margin-top:16px}
+.member-links{overflow:hidden}
+.member-links a{padding:18px 24px}
+.member-links a+a{border-top:1px solid var(--edge)}
+.member-links svg:last-child{margin-left:auto}
+.member .member-exit{color:#992d22;margin:22px 10px;padding:8px}
+.member-body a[href^="/chat/"]{display:block}
+.member-body .vm-gold{width:fit-content;margin-inline:auto}
+.plans-head,.plans button p:first-child{justify-content:space-between}
+.plans-head{margin-top:28px;cursor:auto}
+.plans-head h3,.plans button p:first-child{font-size:20px;font-weight:700}
+.plans-head button{font-size:13px;color:#864700;text-decoration:underline}
+.plans button{display:block;padding:18px}
+.member-stats a:hover,.plans button:hover,.member-body a[href^="/chat/"]:hover,.identity button:hover{transform:translateY(-3px);border-color:#e5b300;box-shadow:0 10px 25px #ab820e20}
+@media(max-width:850px){
+ .member-layout{display:block}.member-layout nav{display:none}
+ .member{padding:20px 4% 110px}.member .member-back{margin-bottom:14px}
+ .identity{gap:14px}.identity>span{width:60px;height:60px;font-size:29px}
+ .member-banner>div{padding:24px 16px}.member-banner>.vm-seal{right:-190px;opacity:.13}
+ .member-banner h2,.member-stats strong{font-size:25px}
+ .member-stats,.plans{gap:10px}.member-stats a,.plans button{padding:14px;font-size:12px}
+ .member-stats a>svg{float:none;margin-bottom:12px}.plans-head h3{font-size:16px}
+ .plans-head button,.plans button p+p{font-size:12px}.member-links a{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){.member *{animation:none!important;transition:none!important}}

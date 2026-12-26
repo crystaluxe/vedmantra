@@ -1,5 +1,6 @@
 import "./globals.css";
 import "./solar.css";
+import "./member.css";
 import Script from "next/script";
 import { Poppins, Raleway } from "next/font/google";
 import PWAInstall from "@/components/PWAInstall";

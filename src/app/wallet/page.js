@@ -1,4 +1,6 @@
 "use client";
+import AccountShell, { MemberBanner } from "@/components/AccountShell";
+import { FiArrowRight } from "react-icons/fi";
 import { chatRequest } from "@/lib/chat-request";
 import { useSiteDialog } from "@/components/DialogProvider";
 
@@ -202,40 +204,17 @@ export default function WalletPage() {
     }
   };
 
-  return (
-    <main className="vm-panel vm-wallet min-h-screen bg-[#f8efe3] px-5 py-6">
-      <div className="max-w-md mx-auto">
+  return <AccountShell page="/wallet" back={returnUrl}>
         {seconds!==null && <a href={returnUrl} className="block rounded-xl bg-yellow-200 text-center text-sm py-3 mb-3 font-semibold">
           {seconds>0?`Billing paused · ${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,"0")} to return`:"Hold expired · Check session details"}
         </a>}
-        <div className="flex items-center justify-between mb-6">
-          <a href={returnUrl} className="text-sm text-[#5b3215]">← {returnUrl==="/"?"Back":"Return to chat"}</a>
-
-          <h1 className="text-xl font-semibold text-[#2b1608]">
-            Wallet
-          </h1>
-
-          <div className="w-10" />
-        </div>
-
-        <div className="rounded-3xl bg-gradient-to-br from-[#4b250c] to-[#9b5a20] text-white p-6 shadow-xl mb-6">
-          <p className="text-sm opacity-80">Available Balance</p>
-
-          <h2 className="text-4xl font-bold mt-2">
-            {loading ? "..." : `₹${balance}`}
-          </h2>
-
-          <p className="text-sm mt-3 opacity-90">
-            Use wallet balance to chat with astrologers.
-          </p>
-        </div>
-
-        <h3 className="text-lg font-semibold text-[#2b1608] mb-3">
-          Recharge Wallet
-        </h3>
-
-        <div className="grid grid-cols-2 gap-4">
-          <button className="col-span-2 rounded-xl bg-white p-3" onClick={recover}>Check recent payments</button>
+        <MemberBanner>
+          <small>Available balance</small>
+          <h2>{loading ? "…" : `₹${balance}`}</h2>
+          <p>Use your balance for one-on-one chats.</p>
+        </MemberBanner>
+        <div className="plans-head"><h3>Recharge wallet</h3><button onClick={recover}>Check recent payments</button></div>
+        <div className="plans">
           {rechargePlans.map((plan) => (
             <button
               key={plan.amount}
@@ -243,7 +222,7 @@ export default function WalletPage() {
               className="rounded-2xl bg-white p-5 text-left shadow-md border border-[#ead8c2] active:scale-95 transition"
             >
               <p className="text-2xl font-bold text-[#2b1608]">
-                ₹{plan.amount}
+                ₹{plan.amount} <FiArrowRight/>
               </p>
 
               <p className="text-sm text-[#7a5a3a] mt-1">
@@ -301,7 +280,5 @@ export default function WalletPage() {
             </div>
           )}
         </div>
-      </div>
-    </main>
-  );
+  </AccountShell>;
 }

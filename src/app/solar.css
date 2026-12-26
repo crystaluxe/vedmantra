@@ -212,3 +212,61 @@ body:has(.vm-install-gap) .vm-nav{top:52px}
 .vm-browse .vm-recharge{justify-content:center;gap:36px}
 @media(min-width:768px){.vm-browse .vm-recharge{padding-left:min(470px,46vw);padding-right:2%;gap:12px}}
 @media(min-width:768px) and (max-width:960px){.vm-browse .vm-recharge p{display:none}.vm-browse .vm-recharge a{padding:10px;font-size:13px}}
+
+/* Home navigation and advisor discovery */
+.vm-services,.vm-search,.vm-services a,.vm-search :is(label,button),.vm-faq summary{display:flex;align-items:center;gap:12px}
+.vm-services{display:grid;grid-template-columns:repeat(4,1fr);padding-top:24px}
+.vm-services a{background:linear-gradient(120deg,white,#fffdf3);padding:17px;border-radius:19px;box-shadow:var(--shadow);border:1px solid var(--edge);font-size:16px;font-weight:600;transition:.3s}
+.vm-services small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:3px}
+.vm-services a svg:first-child{flex:none;padding:12px;width:49px;height:49px;border-radius:50%;background:linear-gradient(130deg,#fff8cc,#ffdc41);transition:.45s}
+.vm-services svg:last-child{margin-left:auto;color:#91600c;transition:.3s}
+.vm-services a:hover,.vm-more:hover{box-shadow:0 10px 28px #80580018;border-color:#ebc138;transform:translateY(-4px)}
+.vm-services a:hover svg:first-child{transform:rotate(-15deg) scale(1.09)}
+.vm-services a:hover svg:last-child{transform:translate(2px,-2px)}
+.vm-search{margin-bottom:22px;font-size:13px;gap:9px}
+.vm-search>*{padding:12px 14px;background:white;border-radius:14px;border:1px solid #e6dfc9;min-height:46px}
+.vm-search label{flex:1;min-width:0}
+.vm-search input{width:100%;min-width:0;outline:0}
+.vm-search label:focus-within{border-color:#b88b07;box-shadow:0 0 0 3px #ffde4f42}
+.vm-search svg{font-size:18px;flex:none}
+.vm-search button i{width:8px;height:8px;border-radius:50%;background:#24a05d}
+.vm-search [aria-pressed=true]{background:#ebfff3;border-color:#219651}
+.vm-more{display:block;margin:26px auto 0;border:1px solid #e4c554;border-radius:40px;padding:13px 24px;background:#fffbed;transition:.25s;font-size:14px;font-weight:600}
+.vm-tools [aria-current=page]{background:var(--gold)!important}
+.vm-faq{display:grid;grid-template-columns:2fr 3fr;gap:36px;padding:55px 2% 85px}
+.vm-faq h2{font:normal clamp(32px,3vw,50px) Georgia;letter-spacing:-.04em;margin:14px 0}
+.vm-faq a{color:#845006;text-decoration:underline;text-underline-offset:5px}
+.vm-faq details{border-bottom:1px solid var(--edge)}
+.vm-faq summary{list-style:none;justify-content:space-between;font-size:17px;font-weight:550;padding:19px 0;cursor:pointer}
+.vm-faq summary::-webkit-details-marker{display:none}
+.vm-faq svg{flex:none;transition:.3s}
+.vm-faq [open] svg{transform:rotate(45deg)}
+.vm-faq p{color:var(--muted);line-height:1.8;padding-bottom:20px;animation:rise .35s}
+.vm-photo img{transition:.5s}
+.vm-card:hover img,.vm-row:hover img{transform:scale(1.055)}
+.vm-card .vm-chat svg{transition:.35s}
+.vm-chat:hover svg{transform:rotate(-12deg) scale(1.18)}
+.orbit-light{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.orbit-light i{position:absolute;top:0;left:92%;width:150px;height:2px;background:linear-gradient(90deg,white,transparent);animation:comet 9s infinite both;opacity:0}
+.orbit-light i:nth-child(2){left:68%;animation-delay:3s}
+.orbit-light i:nth-child(3){top:48%;left:99%;animation-delay:6s}
+@keyframes comet{0%{transform:rotate(-36deg) translateX(50px);opacity:0}5%{opacity:1}17%,100%{transform:rotate(-36deg) translateX(-320px);opacity:0}}
+@keyframes sunrise{from{scale:.84;opacity:0;rotate:-9deg}to{scale:1;opacity:1;rotate:0deg}}
+@media(prefers-reduced-motion:no-preference){
+ .vm-wheel{animation:sunrise 1.4s cubic-bezier(.2,.7,.2,1) both;transform-origin:center;transform-box:fill-box}
+ .vm-services a{animation:rise .6s backwards}
+ .vm-services a:nth-child(2){animation-delay:.1s}.vm-services a:nth-child(3){animation-delay:.2s}.vm-services a:nth-child(4){animation-delay:.3s}
+ @supports(animation-timeline:scroll()){
+  .vm-hero .vm-art{animation:sky linear both;animation-timeline:scroll();animation-range:0 600px}
+  @keyframes sky{to{translate:0 60px}}
+ }
+}
+@media(max-width:1220px){.vm-services a{font-size:14px;padding:12px}.vm-services svg:last-child,.vm-nav nav a[href="/#questions"]{display:none}}
+@media(max-width:960px){.vm-services{grid-template-columns:repeat(2,1fr)}.vm-faq{grid-template-columns:1fr}}
+@media(max-width:767px){
+ .vm-services{gap:9px;padding-top:15px}.vm-services a{font-size:12px;gap:7px;border-radius:14px;padding:10px}
+ .vm-services a svg:first-child{width:32px;height:32px;padding:7px}.vm-services small{display:none}
+ .vm-search{flex-wrap:wrap;font-size:12px;margin-bottom:16px}.vm-search label{flex:1 0 100%;font-size:16px}
+ .vm-search button,.vm-search select{flex:1;padding:9px;justify-content:center}
+ .vm-faq{padding:36px 0 55px;gap:15px}.vm-faq summary{font-size:15px}
+}

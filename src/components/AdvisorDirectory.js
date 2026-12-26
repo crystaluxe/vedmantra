@@ -1,4 +1,6 @@
-import { FiBriefcase, FiGrid, FiHeart, FiMessageCircle, FiSun, FiTrendingUp, FiStar, FiArrowRight } from "react-icons/fi";
+"use client";
+import {useState} from "react";
+import { FiSearch, FiBriefcase, FiGrid, FiHeart, FiMessageCircle, FiSun, FiTrendingUp, FiStar, FiArrowRight } from "react-icons/fi";
 
 const CATEGORIES = [
   {
@@ -71,7 +73,16 @@ function Advisor({astro,compact=false,keepChat}) {
 }
 
 export default function AdvisorDirectory({uniqueAstrologers,selectedCategory="",keepChat=false}){
-  const astrologers = filterAstrologersByCategory(uniqueAstrologers, selectedCategory);
+  const [search,setSearch]=useState("");
+  const [order,setOrder]=useState("");
+  const [available,setAvailable]=useState(false);
+  const [limit,setLimit]=useState(9);
+  const query=search.trim().toLowerCase();
+  const astrologers = filterAstrologersByCategory(uniqueAstrologers, selectedCategory)
+    .filter(a=>(!available || a.online) && [a.name,a.skills].some(field=>String(field||"").toLowerCase().includes(query)));
+  if(order==="price") astrologers.sort((a,b)=>a.price-b.price);
+  if(order==="rating") astrologers.sort((a,b)=>b.rating-a.rating);
+  function clear(){setSearch("");setOrder("");setAvailable(false);setLimit(9)}
   const top = uniqueAstrologers.filter(a=>a.rating!=null).sort((a,b)=>Number(b.rating)-Number(a.rating)).slice(0,5);
   return <>
         <div className="vm-recharge vm-wrap">
@@ -82,17 +93,25 @@ export default function AdvisorDirectory({uniqueAstrologers,selectedCategory="",
           <div>
             <div className="vm-heading">
               <h2>Meet our astrologers</h2>
-              <span>{astrologers.length} profiles</span>
+              <span aria-live="polite">{astrologers.length} profiles</span>
             </div>
             <nav id="explore" aria-label="Filter astrologers">
               {[{key:"",title:"All",Icon:FiGrid}, ...CATEGORIES].map(({key,title,Icon,subtitle})=>
                 <a target={keepChat?"_blank":undefined} rel="noopener" key={key} title={subtitle} aria-current={key===selectedCategory?"true":undefined}
                   href={key?`/?category=${key}#astrologers`:"/#astrologers"}><Icon/>{title}</a>)}
             </nav>
-            <div className="vm-grid">
-              {astrologers.map(a=><Advisor keepChat={keepChat} key={a.id} astro={a}/>)}
+            <div className="vm-search">
+              <label><FiSearch/><input type="search" aria-label="Search advisors" placeholder="Search by name or expertise" value={search} onChange={e=>{setSearch(e.target.value);setLimit(9)}}/></label>
+              <button aria-pressed={available} onClick={()=>{setAvailable(!available);setLimit(9)}}><i/> Online now</button>
+              <select aria-label="Sort astrologers" value={order} onChange={e=>{setOrder(e.target.value);setLimit(9)}}>
+                <option value="">Recommended</option><option value="rating">Highest rated</option><option value="price">Lowest price</option>
+              </select>
             </div>
-            {!astrologers.length && <p>No astrologers found. <a className="underline" href="/#astrologers">Clear filters</a></p>}
+            <div className="vm-grid">
+              {astrologers.slice(0,limit).map(a=><Advisor keepChat={keepChat} key={a.id} astro={a}/>)}
+            </div>
+            {astrologers.length>limit && <button className="vm-more" onClick={()=>setLimit(limit+9)}>Show more astrologers ↓</button>}
+            {!astrologers.length && <p>No matching astrologers. {available||query ? <button className="underline" onClick={clear}>Reset search</button> : <a target={keepChat?"_blank":undefined} rel="noopener" className="underline" href="/#astrologers">Clear filters</a>}</p>}
           </div>
           <aside>
             <div className="vm-offer"><FiStar/> <div><strong>First 5 minutes free</strong><p>For eligible new users</p></div></div>

@@ -1,4 +1,6 @@
 "use client";
+import AccountShell from "@/components/AccountShell";
+import { FiMessageCircle } from "react-icons/fi";
 import { chatRequest } from "@/lib/chat-request";
 
 import { useEffect, useState } from "react";
@@ -57,26 +59,7 @@ export default function ChatsPage() {
     });
   };
 
-  return (
-    <main
-      className="vm-panel vm-history min-h-screen bg-[#F7EFE4] text-[#1F130D]"
-    >
-      <div className="max-w-md mx-auto min-h-screen bg-gradient-to-br from-[#FFF8EF] via-[#F7E9D9] to-[#EED8BE] px-4 pt-5 pb-8">
-        <div className="flex items-center justify-between mb-6">
-          <a
-            href="/"
-            className="w-10 h-10 rounded-full bg-white/50 backdrop-blur-xl border border-white/60 flex items-center justify-center shadow-md"
-          >
-            ←
-          </a>
-
-          <h1 className="text-2xl font-extrabold tracking-[-0.03em]">
-            Chats
-          </h1>
-
-          <div className="w-10" />
-        </div>
-
+  return <AccountShell page="/chat">
         {loading ? (
           <div className="bg-white/45 backdrop-blur-2xl rounded-[30px] p-6 shadow-xl border border-white/65 text-center">
             <p className="text-sm font-bold text-[#7A5A45]">
@@ -86,11 +69,11 @@ export default function ChatsPage() {
         ) : chats.length === 0 ? (
           <div className="bg-white/45 backdrop-blur-2xl rounded-[30px] p-8 shadow-xl border border-white/65 text-center mt-10">
             <div className="w-16 h-16 mx-auto rounded-full bg-[#FFF8EF] border border-[#EAD8C2] flex items-center justify-center text-2xl mb-4">
-              💬
+              <FiMessageCircle/>
             </div>
 
             <h2 className="text-xl font-extrabold tracking-[-0.03em]">
-              No Past Chat Available
+              No consultations yet
             </h2>
 
             <p className="text-sm text-[#7A5A45] mt-2 leading-6">
@@ -98,8 +81,8 @@ export default function ChatsPage() {
             </p>
 
             <a
-              href="/"
-              className="inline-flex mt-5 px-5 py-3 rounded-2xl bg-[#2b1208] text-white text-sm font-bold shadow-lg"
+              href="/#astrologers"
+              className="inline-flex mt-5 vm-gold"
             >
               Start New Chat
             </a>
@@ -120,7 +103,7 @@ export default function ChatsPage() {
                     <img
                       src={astrologer?.image}
                       alt={astrologer?.name || "Astrologer"}
-                      className="w-16 h-16 rounded-2xl object-cover"
+                      className="w-16 h-16 rounded-full object-cover"
                     />
 
                     <div className="flex-1">
@@ -162,7 +145,5 @@ export default function ChatsPage() {
             })}
           </div>
         )}
-      </div>
-    </main>
-  );
+  </AccountShell>;
 }

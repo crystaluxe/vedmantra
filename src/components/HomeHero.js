@@ -7,6 +7,7 @@ export default function HomeHero({astrologers}) {
   const price = astrologers.length ? Math.min(...astrologers.map(a=>a.price)) : null;
   return <section className="vm-hero">
     <SolarArt/>
+    <div className="orbit-light" aria-hidden="true"><i/><i/><i/></div>
     <div className="vm-wrap">
       <div className="vm-copy">
         <div className="vm-kicker"><span>✦</span> Personal Vedic astrology <span>✦</span></div>

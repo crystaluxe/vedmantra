@@ -1,5 +1,5 @@
-import VedicTools from "@/components/VedicTools";
-export const metadata = {title: "Calculators | Vedmantra"};
-export default function Page(){
-  return <VedicTools tool="calculators"/>;
+import CalculatorIndex from "@/components/CalculatorIndex";
+export const metadata = { title: "Free astrology calculators | Vedmantra" };
+export default function Page() {
+  return <CalculatorIndex />;
 }

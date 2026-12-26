@@ -1,4 +1,5 @@
 import "./globals.css";
+import "./solar.css";
 import Script from "next/script";
 import { Poppins, Raleway } from "next/font/google";
 import PWAInstall from "@/components/PWAInstall";
@@ -42,7 +43,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${poppins.variable} ${raleway.variable}`}>
       <body
         style={{
-          background: "#F6EFE5",
+          background: "#fffdf4",
           
         }}
       >

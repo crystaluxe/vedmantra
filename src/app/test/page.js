@@ -34,8 +34,8 @@ const steps = [
 
 export default function AndroidTest() {
   return (
-    <main className="min-h-screen bg-[#f8f1e7] pb-10 text-[#361524]">
-      <header className="bg-[radial-gradient(ellipse_at_top,#811f3d,#420e20)] px-5 pt-7 pb-14 text-center text-white">
+    <main className="min-h-screen bg-[#fffcf0] pb-10 text-[#271d0b]">
+      <header className="bg-[radial-gradient(ellipse_at_top,#715211,#231b0c)] px-5 pt-7 pb-14 text-center text-white">
         <Image src="/icon-192.png" alt="Vedmantra" width={76} height={76} priority unoptimized className="mx-auto rounded-2xl shadow-lg" />
         <p className="mt-4 text-xs font-semibold uppercase tracking-[.18em] text-[#ffda91]">Android · India · 18+</p>
         <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Test Vedmantra</h1>
@@ -46,11 +46,11 @@ export default function AndroidTest() {
           {steps.map(({ title, text, href, label, icon: Icon }, i) => (
             <li key={href} className="rounded-3xl border border-[#ebdcc7] bg-white p-5 shadow-sm sm:p-6">
               <h2 className="flex items-center gap-3 text-xl font-bold">
-                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#ffedc6] text-base text-[#68142d]">{i + 1}</span>
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[#ffedc6] text-base text-[#49320a]">{i + 1}</span>
                 {title}
               </h2>
               <p className="my-3 text-sm leading-6 text-[#624e54]">{text}</p>
-              <a href={href} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#68142d] px-3 text-sm font-semibold text-white hover:bg-[#480f20] focus-visible:outline-2 focus-visible:outline-offset-4">
+              <a href={href} target="_blank" rel="noopener noreferrer" className="flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#49320a] px-3 text-sm font-semibold text-white hover:bg-[#312406] focus-visible:outline-2 focus-visible:outline-offset-4">
                 <Icon aria-hidden="true" size={19} />{label}
               </a>
             </li>

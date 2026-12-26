@@ -1,7 +1,21 @@
-import { historicalNames } from "@/lib/consultants";
+import ChatWindow from "@/components/ChatWindow";
+import SolarArt from "@/components/SolarArt";
+import { Suspense } from "react";
+import AdvisorDirectory from "@/components/AdvisorDirectory";
+import { directory, historicalNames } from "@/lib/consultants";
 import { prisma } from "@/lib/prisma";
 import ChatBox from "@/components/ChatBox";
 import ChatHeaderStatus from "@/components/ChatHeaderStatus";
+
+// The directory is secondary. Its loading or failure must never block the room.
+async function BrowseDuringChat() {
+  try {
+    const advisors = await directory();
+    return <div className="vm-browse"><AdvisorDirectory keepChat uniqueAstrologers={advisors}/></div>;
+  } catch {
+    return null;
+  }
+}
 
 export default async function LiveChatPage({ params }) {
   const resolvedParams = await params;
@@ -28,8 +42,10 @@ export default async function LiveChatPage({ params }) {
 
 
   return (
-    <main className="min-h-[100dvh] bg-[#EEE3D6] text-[#1F130D]">
-      <div className="max-w-md mx-auto h-[100dvh] bg-[#FAF7F2] flex flex-col overflow-hidden shadow-2xl">
+    <main className="vm-session">
+      <SolarArt/>
+      <Suspense fallback={null}><BrowseDuringChat/></Suspense>
+      <ChatWindow name={astrologer.name}>
         <header className="shrink-0 z-40 bg-[#FFFDF9]/92 backdrop-blur-xl border-b border-[#E7D9C7] px-3 py-2.5">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
@@ -76,7 +92,7 @@ export default async function LiveChatPage({ params }) {
           initialMessages={[]}
           initialStatus={chatSession.status}
         />
-      </div>
+      </ChatWindow>
     </main>
   );
 }

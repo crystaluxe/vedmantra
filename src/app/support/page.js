@@ -10,11 +10,11 @@ const topics = [
 
 export default function Support() {
   return (
-    <main style={{maxWidth:720, margin:"0 auto", padding:"32px 18px 124px", color:"#212333", lineHeight:1.65}}>
-      <section style={{background:"#212339", color:"white", padding:26, borderRadius:24}}>
+    <main style={{maxWidth:720, margin:"0 auto", padding:"32px 18px 124px", color:"#281e0d", lineHeight:1.65}}>
+      <section style={{background:"#30230a", color:"white", padding:26, borderRadius:24}}>
         <h1 style={{fontSize:28, fontWeight:700}}>Vedmantra Support</h1>
         <p style={{margin:"8px 0 20px"}}>Need help with your account, wallet or consultation? Email our team.</p>
-        <a href="mailto:crystaluxe.company@gmail.com" style={{display:"inline-block", maxWidth:"100%", overflowWrap:"anywhere", background:"#ffda35", color:"#212333", borderRadius:16, padding:"12px 16px", fontWeight:600}}>crystaluxe.company@gmail.com</a>
+        <a href="mailto:crystaluxe.company@gmail.com" style={{display:"inline-block", maxWidth:"100%", overflowWrap:"anywhere", background:"#ffda35", color:"#281e0d", borderRadius:16, padding:"12px 16px", fontWeight:600}}>crystaluxe.company@gmail.com</a>
       </section>
       {topics.map(([title, body]) => (
         <section key={title} style={{padding:"20px 4px", borderBottom:"1px solid #decfa9"}}>

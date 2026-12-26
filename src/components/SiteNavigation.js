@@ -1,44 +1,39 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { FiUser,FiMessageCircle,FiArrowUpRight,FiArrowRight,FiHome,FiCompass,FiCreditCard } from "react-icons/fi";
+import HomeWalletBalance from "./HomeWalletBalance";
+import { SunSeal } from "./SolarArt";
 
 const items = [
-  { href: "/", label: "Home", icon: "⌂" },
-  { href: "/#astrologers", label: "Astrologers", icon: "✺" },
-  { href: "/chat", label: "Chats", icon: "☏" },
-  { href: "/wallet", label: "Wallet", icon: "₹" },
-  { href: "/profile", label: "Account", icon: "◉" },
+  ["/","Home",FiHome],["/#astrologers","Advisors",FiCompass],["/chat","Chats",FiMessageCircle],
+  ["/wallet","Wallet",FiCreditCard],["/profile","Profile",FiUser]
 ];
 
-export default function SiteNavigation() {
-  const pathname = usePathname();
-  const liveChat = /^\/chat\/[^/]+/.test(pathname);
-  if (pathname === "/" || pathname === "/login" || pathname === "/test" || pathname.startsWith("/admin") || liveChat) return null;
-
-  return (
-    <>
-      <header className="sticky top-0 z-40 hidden border-b border-[#E9D9C4] bg-white/95 backdrop-blur-lg md:block">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-8 px-8">
-          <Link href="/" className="font-display text-3xl font-semibold text-[#650D26]">✺ Vedmantra</Link>
-          <nav aria-label="Main navigation" className="flex items-center gap-8">
-            {items.map((item) => (
-              <Link key={item.label} href={item.href} className={`text-sm font-semibold transition hover:text-[#A17A35] ${pathname === item.href ? "text-[#650D26]" : "text-[#786B64]"}`}>
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-          <Link href="/wallet" className="rounded-full bg-[#650D26] px-6 py-3 text-sm font-bold text-white">Recharge Wallet</Link>
+export default function SiteNavigation(){
+  const path=usePathname();
+  if(path.startsWith("/admin") || ["/test","/crystaluxe"].includes(path)) return null;
+  const room=path.startsWith("/chat/");
+  return <>
+    <header className={`vm-nav ${room?"room-nav":""}`}>
+      <div className="vm-wrap">
+        <a target={room?"_blank":undefined} rel="noopener" href="/" className="vm-brand"><SunSeal/>Vedmantra</a>
+        <nav aria-label="Main">
+          <a target={room?"_blank":undefined} rel="noopener" href="/#astrologers">Consultations</a>
+          <a target={room?"_blank":undefined} rel="noopener" href="/#daily-horoscope">Horoscope</a>
+          <a target={room?"_blank":undefined} rel="noopener" href="/#zodiac">Zodiac signs</a>
+          <a href="https://crystaluxe.in" target="_blank" rel="noopener noreferrer">Shop <FiArrowUpRight/></a>
+        </nav>
+        <div className="vm-tools">
+          {path==="/" ? <HomeWalletBalance/> : <a target={room?"_blank":undefined} rel="noopener" href="/wallet"><FiCreditCard/> Wallet</a>}
+          <a target={room?"_blank":undefined} rel="noopener" href="/chat" aria-label="My chats"><FiMessageCircle/></a>
+          <a target={room?"_blank":undefined} rel="noopener" href="/profile" aria-label="Profile"><FiUser/></a>
+          <a target={room?"_blank":undefined} rel="noopener" href="/#astrologers" className="vm-gold">Talk now <FiArrowRight/></a>
         </div>
-      </header>
-      <nav aria-label="Mobile navigation" className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 border-t border-[#E9D9C4] bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-5px_25px_rgba(57,10,27,.07)] backdrop-blur-xl md:hidden">
-        {items.map((item) => (
-          <Link key={item.label} href={item.href} className={`flex min-h-16 flex-col items-center justify-center gap-1 text-[10px] font-bold ${pathname === item.href ? "text-[#650D26]" : "text-[#8A7B73]"}`}>
-            <span aria-hidden="true" className="text-xl">{item.icon}</span>
-            <span>{item.label}</span>
-          </Link>
-        ))}
-      </nav>
-    </>
-  );
+      </div>
+    </header>
+    {!room && path!=="/login" && <nav aria-label="Mobile navigation" className="vm-mobile">
+      {items.map(([href,label,Icon])=><a key={href} href={href} aria-current={path===href?"page":undefined}><Icon/>{label}</a>)}
+    </nav>}
+  </>
 }

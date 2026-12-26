@@ -203,7 +203,7 @@ export default function WalletPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#f8efe3] px-5 py-6">
+    <main className="vm-panel vm-wallet min-h-screen bg-[#f8efe3] px-5 py-6">
       <div className="max-w-md mx-auto">
         {seconds!==null && <a href={returnUrl} className="block rounded-xl bg-yellow-200 text-center text-sm py-3 mb-3 font-semibold">
           {seconds>0?`Billing paused · ${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,"0")} to return`:"Hold expired · Check session details"}

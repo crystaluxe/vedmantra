@@ -550,7 +550,7 @@ export default function ChatBox({
             )}
           </div>
         </div>
-        {freeSeconds > 0 && <p role="status" className="mt-2 text-center text-xs font-semibold text-[#650D26]">First consultation free · {Math.floor(freeSeconds / 60)}:{String(freeSeconds % 60).padStart(2, "0")} remaining</p>}
+        {freeSeconds > 0 && <p role="status" className="mt-2 text-center text-xs font-semibold text-[#482f07]">First consultation free · {Math.floor(freeSeconds / 60)}:{String(freeSeconds % 60).padStart(2, "0")} remaining</p>}
       </section>
 
       <section
@@ -600,7 +600,7 @@ export default function ChatBox({
               <div
                 className={`max-w-[78%] px-3 py-2 shadow-sm border ${
                   isUser
-                    ? "bg-[#E8F7D9] border-[#D6EAC8] text-[#1B2514] rounded-2xl rounded-tr-md"
+                    ? "bg-[#fff0a3] border-[#f7dc60] text-[#1B2514] rounded-2xl rounded-tr-md"
                     : "bg-white border-[#EFE7DD] text-[#21150F] rounded-2xl rounded-tl-md"
                 } ${msg.pending ? "opacity-70" : ""}`}
               >
@@ -637,8 +637,8 @@ export default function ChatBox({
             <p className="text-center text-xs text-[#6F5B49] leading-5 px-6">
               Wallet balance is low. Please recharge to continue.
             </p>
-            <a href={`/wallet?chatSessionId=${chatSessionId}`} className="block text-center text-xs font-semibold text-[#650D26] underline">Recharge wallet →</a>
-            {walletBalance > 0 && <button onClick={resumeConsultation} className="block w-full text-center text-xs font-semibold text-[#650D26]">Continue with wallet balance</button>}
+            <a href={`/wallet?chatSessionId=${chatSessionId}`} className="block text-center text-xs font-semibold text-[#482f07] underline">Recharge wallet →</a>
+            {walletBalance > 0 && <button onClick={resumeConsultation} className="block w-full text-center text-xs font-semibold text-[#482f07]">Continue with wallet balance</button>}
           </div>
         )}
 
@@ -654,10 +654,10 @@ export default function ChatBox({
       </section>
 
       <SiteDialog open={showRechargePopup && !chatEnded} title="Please recharge to continue" message="Your first 5 free minutes are complete. Add wallet balance to continue this consultation." onDismiss={() => setShowRechargePopup(false)}>
-        <p className="mb-5 rounded-2xl border border-[#E8D7DC] bg-[#F8EEF2] px-4 py-3 text-sm text-[#650D26]">Choose a wallet pack to continue</p>
-        <a href={`/wallet?chatSessionId=${chatSessionId}`} className="block rounded-full bg-[#650D26] px-5 py-4 text-sm font-semibold text-white hover:bg-[#44091A]">Recharge wallet →</a>
-        {walletBalance > 0 && <button onClick={resumeConsultation} className="mt-3 rounded-full px-5 py-3 text-sm font-medium text-[#650D26]">Continue with wallet balance</button>}
-        <button type="button" onClick={() => setShowRechargePopup(false)} className="mt-3 rounded-full px-5 py-3 text-sm font-medium text-[#806B70]">Not now</button>
+        <p className="mb-5 rounded-2xl border border-[#E8D7DC] bg-[#F8EEF2] px-4 py-3 text-sm text-[#482f07]">Choose a wallet pack to continue</p>
+        <a href={`/wallet?chatSessionId=${chatSessionId}`} className="block rounded-full bg-[#ffdb32] text-[#251b09]! px-5 py-4 text-sm font-semibold text-white hover:bg-[#ffcd16]">Recharge wallet →</a>
+        {walletBalance > 0 && <button onClick={resumeConsultation} className="mt-3 rounded-full px-5 py-3 text-sm font-medium text-[#482f07]">Continue with wallet balance</button>}
+        <button type="button" onClick={() => setShowRechargePopup(false)} className="mt-3 rounded-full px-5 py-3 text-sm font-medium text-[#6c604d]">Not now</button>
       </SiteDialog>
       <SiteDialog open={low && warning} title="Your balance is low" onDismiss={()=>setWarning(false)}
         message={`₹${walletBalance} left at ₹${rate}/min. Your chat will end when the balance runs out. Recharge now to pause billing and messages for up to 5 minutes.`}>

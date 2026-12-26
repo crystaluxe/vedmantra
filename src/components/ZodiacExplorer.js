@@ -21,22 +21,22 @@ const SIGNS = [
 export default function ZodiacExplorer() {
   const [selected, setSelected] = useState(null);
   return (
-    <section id="zodiac" aria-labelledby="zodiac-title" className="bg-[#4A102A] px-5 py-16 text-center text-[#FFF9F0]">
+    <section id="zodiac" aria-labelledby="zodiac-title" className="bg-[#30230a] px-5 py-16 text-center text-[#FFF9F0]">
       <p className="text-xs font-semibold uppercase tracking-[.24em] text-[#E8D19B]">The Zodiac</p>
       <h2 id="zodiac-title" className="mt-3 font-display text-3xl font-semibold md:text-4xl">A universe of possibilities</h2>
-      <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#EBD9DF]">Choose your sign to explore its themes and find inspiration for your next conversation.</p>
+      <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#fbeac4]">Choose your sign to explore its themes and find inspiration for your next conversation.</p>
       <div className="mx-auto mt-10 grid max-w-5xl grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-6">
         {SIGNS.map((sign) => <button key={sign.name} type="button" aria-label={`Explore ${sign.name}`} aria-haspopup="dialog" onClick={() => setSelected(sign)} className="group cursor-pointer rounded-2xl border border-[#C6A15B]/35 bg-white/5 p-4 transition hover:-translate-y-1 hover:border-[#E8D19B] hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E8D19B] motion-reduce:transform-none motion-reduce:transition-none"><span aria-hidden="true" className="block text-3xl text-[#E8D19B]">{sign.symbol}{"\uFE0E"}</span><span className="mt-2 block text-xs font-semibold">{sign.name}</span><span aria-hidden="true" className="mt-2 block text-[10px] text-[#E8D19B]/70 group-hover:text-[#E8D19B]">Explore →</span></button>)}
       </div>
       {selected && <SiteDialog title={selected.name} onDismiss={() => setSelected(null)}>
-        <span aria-hidden="true" className="text-4xl text-[#650D26]">{selected.symbol}{"\uFE0E"}</span>
+        <span aria-hidden="true" className="text-4xl text-[#482f07]">{selected.symbol}{"\uFE0E"}</span>
         <p className="mt-3 text-[10px] font-semibold uppercase tracking-[.18em] text-[#997345]">{selected.element} · {selected.theme}</p>
         <h3 className="mt-5 text-base font-semibold">A moment of reflection</h3>
-        <p className="mt-2 text-sm leading-7 text-[#806B70]">{selected.reflection}</p>
-        <div className="mt-5 rounded-2xl border border-[#E8D7DC] bg-[#FAF1F4] p-4 text-left"><p className="text-[10px] font-semibold uppercase tracking-wider text-[#997345]">A question to explore</p><p className="mt-2 text-sm leading-6 text-[#650D26]">{selected.question}</p></div>
-        <p className="mt-4 text-[11px] leading-5 text-[#A08B90]">General zodiac inspiration. For a personal reading based on your birth details, consult an astrologer.</p>
-        <a href="#astrologers" onClick={() => setSelected(null)} className="mt-5 block rounded-full bg-[#650D26] px-5 py-4 text-sm font-semibold text-white hover:bg-[#44091A]">Consult an astrologer →</a>
-        <button type="button" onClick={() => setSelected(null)} className="mt-2 rounded-full px-5 py-3 text-sm font-medium text-[#806B70]">Explore another sign</button>
+        <p className="mt-2 text-sm leading-7 text-[#6c604d]">{selected.reflection}</p>
+        <div className="mt-5 rounded-2xl border border-[#E8D7DC] bg-[#fff7d1] p-4 text-left"><p className="text-[10px] font-semibold uppercase tracking-wider text-[#997345]">A question to explore</p><p className="mt-2 text-sm leading-6 text-[#482f07]">{selected.question}</p></div>
+        <p className="mt-4 text-[11px] leading-5 text-[#796a51]">General zodiac inspiration. For a personal reading based on your birth details, consult an astrologer.</p>
+        <a href="#astrologers" onClick={() => setSelected(null)} className="mt-5 block rounded-full bg-[#ffdb32] text-[#251b09]! px-5 py-4 text-sm font-semibold text-white hover:bg-[#ffcd16]">Consult an astrologer →</a>
+        <button type="button" onClick={() => setSelected(null)} className="mt-2 rounded-full px-5 py-3 text-sm font-medium text-[#6c604d]">Explore another sign</button>
       </SiteDialog>}
     </section>
   );

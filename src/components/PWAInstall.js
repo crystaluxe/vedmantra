@@ -33,7 +33,7 @@ export default function PWAInstall() {
     };
   }, []);
 
-  if (!loaded || pathname === "/" || pathname === "/login" || pathname === "/test") return null;
+  if (!loaded || pathname.startsWith("/chat/") || pathname === "/" || pathname === "/login" || pathname === "/test") return null;
 
   if (dismissed || isStandalone) return null;
 
@@ -57,7 +57,7 @@ export default function PWAInstall() {
 
   return (
     <>
-      <div className="h-[52px]" />
+      <div className="vm-install-gap h-[52px]" />
 
       <div className="fixed top-0 left-0 right-0 z-[99999]">
         <div className="bg-gradient-to-r from-[#24110A] via-[#3A1D12] to-[#24110A] text-white px-4 py-1.5 shadow-lg border-b border-[#4B281A]">
@@ -67,18 +67,18 @@ export default function PWAInstall() {
               className="flex flex-col text-left min-w-0"
             >
               <div className="font-extrabold text-sm truncate">
-                📲 Install Vedmantra
+                Install Vedmantra
               </div>
 
               <div className="text-[11px] text-yellow-300 font-semibold">
-                ⭐⭐⭐⭐⭐ 4.8 Rated
+                Add to your home screen
               </div>
             </button>
 
             <div className="flex items-center gap-2 shrink-0">
               <button
                 onClick={installApp}
-                className="bg-[#D4A373] text-[#24110A] px-4 py-2 rounded-full text-xs font-extrabold shadow-md"
+                className="bg-[#ffdb32] text-[#24110A] px-4 py-2 rounded-full text-xs font-extrabold shadow-md"
               >
                 Install
               </button>

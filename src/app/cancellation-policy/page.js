@@ -1,18 +1,18 @@
 export default function CancellationPolicyPage() {
   return (
-    <div className="min-h-screen bg-[#0B0B0F] text-white px-6 py-16">
+    <div className="min-h-screen vm-policy text-[#281e0d] px-6 py-16">
       <div className="max-w-4xl mx-auto">
         <h1 className="text-4xl font-light mb-8">
           Cancellation Policy
         </h1>
 
-        <div className="space-y-6 text-white/70 leading-8">
+        <div className="space-y-6 text-[#61553d] leading-8">
           <p>
             Customers may request cancellation before a consultation or report
             generation has commenced.
           </p>
 
-          <h2 className="text-xl text-white">
+          <h2 className="text-xl text-[#342103]">
             Eligible Cancellation
           </h2>
 
@@ -21,7 +21,7 @@ export default function CancellationPolicyPage() {
             request.
           </p>
 
-          <h2 className="text-xl text-white">
+          <h2 className="text-xl text-[#342103]">
             Non-Cancellable Services
           </h2>
 
@@ -30,7 +30,7 @@ export default function CancellationPolicyPage() {
             cancellation requests cannot be accepted.
           </p>
 
-          <h2 className="text-xl text-white">
+          <h2 className="text-xl text-[#342103]">
             Contact
           </h2>
 

@@ -1,55 +1,27 @@
-import styles from "./HomeHero.module.css";
+import { FiArrowRight, FiCalendar } from "react-icons/fi";
+import SolarArt from "./SolarArt";
 
-
-export default function HomeHero({ astrologers }) {
-  const onlineCount = astrologers.filter((astro) => astro.online).length;
-  const consultants = astrologers.filter((astro) => astro.image);
-  const featured = [...consultants].sort((a, b) => Number(b.online) - Number(a.online)).slice(0, 3);
-  const lowestPrice = astrologers.length ? Math.min(...astrologers.map((astro) => astro.price)) : null;
-
-  return (
-    <section className={styles.hero} aria-labelledby="hero-title">
-      <div className={styles.inner}>
-        <div className={styles.copy}>
-          <a href="#astrologers" className={styles.availability}>
-            <span aria-hidden="true" className="text-[#A17A35]">✦</span>
-            <span><strong>{onlineCount}</strong> astrologers online</span>
-            <span className={styles.avatars} aria-hidden="true">
-              {featured.map((astro) => <img key={astro.id} src={astro.image} alt="" referrerPolicy="no-referrer" />)}
-            </span>
-          </a>
-          <h1 id="hero-title" className={styles.title}>Your questions.<br /><span>Cosmic clarity.</span></h1>
-          <p className={styles.description}>A little guidance can change your perspective. Connect with an astrologer for love, career, and everything in between.</p>
-          <ul className={styles.benefits}>
-            <li><span aria-hidden="true">✓</span> First 5 minutes free for new users</li>
-            <li><span aria-hidden="true">✓</span> Personal guidance, transparent pricing</li>
-          </ul>
-          <a className={styles.cta} href="#astrologers">Find your astrologer <span aria-hidden="true">→</span></a>
-          <dl className={styles.stats}>
-            <div><dt>{astrologers.length}</dt><dd>Astrologer profiles</dd></div>
-            <div><dt>{onlineCount}</dt><dd>Online now</dd></div>
-            <div><dt>{lowestPrice != null ? `₹${lowestPrice}` : "Chat"}</dt><dd>{lowestPrice != null ? "Starting per minute" : "Online consultations"}</dd></div>
-          </dl>
+export default function HomeHero({astrologers}) {
+  const online = astrologers.filter(a=>a.online);
+  const faces = astrologers.filter(a=>a.image).sort((a,b)=>Number(b.online)-Number(a.online)).slice(0,3);
+  const price = astrologers.length ? Math.min(...astrologers.map(a=>a.price)) : null;
+  return <section className="vm-hero">
+    <SolarArt/>
+    <div className="vm-wrap">
+      <div className="vm-copy">
+        <div className="vm-kicker"><span>✦</span> Personal Vedic astrology <span>✦</span></div>
+        <h1>Your questions.<br/><em>Cosmic clarity.</em></h1>
+        <p>Chat one-on-one with an astrologer about love, career, money and the choices ahead.</p>
+        <div className="vm-actions">
+          <a href="#astrologers" className="vm-gold">Find an astrologer <FiArrowRight/></a>
+          <a href="#daily-horoscope"><FiCalendar/> Daily horoscope</a>
         </div>
-        <div className={styles.visual}>
-          <svg className={styles.wheel} viewBox="0 0 600 600" fill="none" aria-hidden="true">
-            <circle cx="300" cy="300" r="285" /><circle cx="300" cy="300" r="215" /><circle cx="300" cy="300" r="120" />
-            {Array.from({ length: 12 }, (_, i) => <g key={i} transform={`rotate(${i * 30} 300 300)`}><path d="M300 15V585" /><circle cx="300" cy="82" r="35" /></g>)}
-          </svg>
-          <div className={styles.portraits}>
-            {featured.map((astro, index) => (
-              <a key={astro.id} href={`/astrologer/${astro.id}`} className={`${styles.portrait} ${index === 1 ? styles.center : styles.side}`} aria-label={`View ${astro.name}'s profile`}>
-                <img src={astro.image} alt={astro.name} referrerPolicy="no-referrer" loading="eager" />
-                <span className={styles.caption}>{astro.name}</span>
-              </a>
-            ))}
-            {featured.length === 0 && <span className={styles.fallback} aria-hidden="true">✺</span>}
-          </div>
-        </div>
-        <div className={styles.strip}>
-          <span>✦ Guidance for your everyday</span><span>Love & relationships</span><span>Career & business</span><span>Family & personal growth</span>
+        <div className="vm-stats">
+          <div>{faces.map(a=><a key={a.id} href={`/astrologer/${a.id}`}><img src={a.image} alt={a.name} referrerPolicy="no-referrer"/></a>)}</div>
+          <span><b>{online.length}</b> online</span>
+          {price!=null && <span>From <b>₹{price}/min</b></span>}
         </div>
       </div>
-    </section>
-  );
+    </div>
+  </section>
 }

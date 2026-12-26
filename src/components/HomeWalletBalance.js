@@ -1,5 +1,6 @@
 "use client";
 
+import { FiCreditCard,FiUser } from "react-icons/fi";
 import { useEffect, useState } from "react";
 
 export default function HomeWalletBalance() {
@@ -65,24 +66,7 @@ export default function HomeWalletBalance() {
     return () => clearInterval(interval);
   }, []);
 
-  if (!isSignedIn) {
-    return (
-      <a href="/login" className="rounded-full bg-[#650D26] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#44091A]">
-        Sign In
-      </a>
-    );
-  }
-
-  return (
-    <a
-      href="/wallet"
-      className="bg-white/50 backdrop-blur-xl border border-white/70 shadow-lg px-4 py-2 rounded-full min-w-[82px] text-center"
-    >
-      <p className="text-[10px] text-[#8A5A35] font-bold leading-none">
-        Wallet
-      </p>
-
-      <p className="text-sm font-extrabold">₹{balance}</p>
-    </a>
-  );
+  return isSignedIn
+    ? <a href="/wallet" data-signed-in aria-label={`Wallet ₹${balance}`}><FiCreditCard/> ₹{balance}</a>
+    : <a href="/login"><FiUser/> Sign in</a>;
 }

@@ -81,7 +81,7 @@ export default function StartChatButton({ astrologerId }) {
     <button
       onClick={startChat}
       disabled={loading}
-      className="w-full py-4 rounded-2xl bg-[#650D26] text-white font-semibold shadow-xl hover:bg-[#44091A] disabled:opacity-60 text-lg active:scale-[0.98] transition"
+      className="w-full py-4 rounded-2xl bg-[#ffdb32] text-[#251b09]! text-white font-semibold shadow-xl hover:bg-[#ffcd16] disabled:opacity-60 text-lg active:scale-[0.98] transition"
     >
       {loading ? "Starting..." : "Start Chat"}
     </button>

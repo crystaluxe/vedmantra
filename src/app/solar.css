@@ -270,3 +270,9 @@ body:has(.vm-install-gap) .vm-nav{top:52px}
  .vm-search button,.vm-search select{flex:1;padding:9px;justify-content:center}
  .vm-faq{padding:36px 0 55px;gap:15px}.vm-faq summary{font-size:15px}
 }
+.vm-free + .vm-recharge{margin-top:18px}
+.vm-home .vm-free{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center;justify-content:center}
+.vm-free a{display:flex;align-items:center;gap:8px;border:1px solid #edd581;border-radius:28px;background:#fffdf2;padding:10px 18px;font-size:14px;font-weight:550;transition:.25s}
+.vm-free a:hover{background:#ffdf44;transform:translateY(-2px)}
+.vm-free svg{color:#92600a}
+@media(max-width:680px){.vm-home .vm-free{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.vm-free a{font-size:12px;padding:11px 9px;justify-content:center}}

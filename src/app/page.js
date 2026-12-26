@@ -1,4 +1,4 @@
-import {FiSun,FiStar,FiMessageCircle,FiShoppingBag,FiArrowUpRight,FiPlus} from "react-icons/fi";
+import {FiHeart,FiCalendar,FiCompass,FiGrid,FiSun,FiStar,FiMessageCircle,FiShoppingBag,FiArrowUpRight,FiPlus} from "react-icons/fi";
 import PushNotificationRegister from "@/components/PushNotificationRegister";
 import { directory } from "@/lib/consultants";
 import ZodiacExplorer from "@/components/ZodiacExplorer";
@@ -18,6 +18,10 @@ export default async function HomePage({ searchParams }) {
         <nav className="vm-services vm-wrap" aria-label="Explore Vedmantra">
           {[[FiMessageCircle,"Live chat","#astrologers","Meet our astrologers"],[FiSun,"Daily horoscope","#daily-horoscope","Read your forecast"],[FiStar,"Zodiac signs","#zodiac","Explore all 12 signs"],[FiShoppingBag,"Crystaluxe","https://crystaluxe.in","Shop crystals & jewellery"]].map(([Icon,label,url,detail])=>
             <a key={url} href={url}><Icon/><div>{label}<small>{detail}</small></div><FiArrowUpRight/></a>)}
+        </nav>
+        <nav className="vm-free vm-wrap" aria-label="Free astrology tools">
+          {[[FiCompass,"Free Kundli","kundli"],[FiHeart,"Kundli matching","kundli-matching"],[FiGrid,"Calculators","calculators"],[FiCalendar,"Panchang","panchang"]].map(([Icon,label,path])=>
+            <a key={path} href={"/"+path}><Icon/>{label}</a>)}
         </nav>
         <AdvisorDirectory uniqueAstrologers={uniqueAstrologers} selectedCategory={selectedCategory}/>
         <DailyHoroscope/>

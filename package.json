@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",
+    "astronomy-engine": "2.1.19",
     "axios": "^1.16.1",
     "firebase": "^12.14.0",
     "firebase-admin": "^14.0.0",

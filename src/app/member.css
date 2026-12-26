@@ -13,12 +13,12 @@
 .member-body>*{animation:rise .48s backwards}
 .member-body>:nth-child(2){animation-delay:.07s}
 .member-body>:nth-child(n+3){animation-delay:.14s}
-.member h1{font:500 clamp(36px,4vw,54px)/1.12 Georgia,serif;letter-spacing:-.045em;margin:0 0 22px}
+.member h1{font:650 clamp(23px,2.3vw,30px)/1.25 var(--font-heading),sans-serif;letter-spacing:-.045em;margin:0 0 22px}
 .member-banner{position:relative;overflow:hidden;border-radius:26px;background:radial-gradient(circle at 87% 45%,#fff6a1,transparent 32%),linear-gradient(105deg,#fff6c7,#ffdb35);border:1px solid #f2d66a}
 .member-banner>.vm-seal{position:absolute;width:345px;right:-36px;top:calc(50% - 172px);color:#945c00;opacity:.26;pointer-events:none}
 .member-banner>div{position:relative;padding:32px;overflow-wrap:anywhere}
 .member-banner small{color:#774600;text-transform:uppercase;letter-spacing:.15em;font-size:11px;font-weight:700}
-.member-banner h2,.member-stats strong{display:block;font:700 34px/1.2 var(--font-heading),sans-serif;letter-spacing:-.035em;margin:6px 0}
+.member-banner h2,.member-stats strong{display:block;font:650 26px/1.2 var(--font-heading),sans-serif;letter-spacing:-.035em;margin:6px 0}
 .member-banner p{font-size:14px}
 .identity{display:flex;align-items:center;gap:24px}
 .identity>span{background:#fffaf0;color:#723902;font:46px Georgia;display:grid;place-items:center;border-radius:50%;height:102px;width:102px;flex:none;border:3px solid white;box-shadow:0 0 0 4px #f9d348,0 8px 28px #b9801833}
@@ -46,7 +46,7 @@
  .member{padding:20px 4% 110px}.member .member-back{margin-bottom:14px}
  .identity{gap:14px}.identity>span{width:60px;height:60px;font-size:29px}
  .member-banner>div{padding:24px 16px}.member-banner>.vm-seal{right:-190px;opacity:.13}
- .member-banner h2,.member-stats strong{font-size:25px}
+ .member-banner h2,.member-stats strong{font-size:21px}
  .member-stats,.plans{gap:10px}.member-stats a,.plans button{padding:14px;font-size:12px}
  .member-stats a>svg{float:none;margin-bottom:12px}.plans-head h3{font-size:16px}
  .plans-head button,.plans button p+p{font-size:12px}.member-links a{padding:16px}

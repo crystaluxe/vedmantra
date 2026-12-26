@@ -21,8 +21,8 @@ export default function SiteNavigation(){
         <nav aria-label="Main">
           <a target={room?"_blank":undefined} rel="noopener" href="/#astrologers">Consultations</a>
           <a target={room?"_blank":undefined} rel="noopener" href="/#daily-horoscope">Horoscope</a>
-          <a target={room?"_blank":undefined} rel="noopener" href="/#zodiac">Zodiac signs</a>
-          <a target={room?"_blank":undefined} rel="noopener" href="/#questions">Help</a>
+          <a target={room?"_blank":undefined} rel="noopener" href="/calculators">Free tools</a>
+          <a target={room?"_blank":undefined} rel="noopener" href="/panchang">Panchang</a>
           <a href="https://crystaluxe.in" target="_blank" rel="noopener noreferrer">Shop <FiArrowUpRight/></a>
         </nav>
         <div className="vm-tools">

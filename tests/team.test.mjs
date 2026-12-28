@@ -12,6 +12,7 @@ test("partner route never forwards admin, arbitrary paths or unauthenticated wri
     Response.json({ ok: true }),
   );
   for (const op of [
+    "adminOrder",
     "adminSave",
     "adminRoster",
     "adminReport",

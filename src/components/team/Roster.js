@@ -1,3 +1,4 @@
+import HomepageOrder from "./HomepageOrder";
 import { useState, useEffect, useCallback } from "react";
 import { FiRefreshCw, FiPlus } from "react-icons/fi";
 const money = (paise) =>
@@ -162,6 +163,8 @@ function Editor({ profile: p, call, close, refresh }) {
   );
 }
 export default function Roster({ call }) {
+  const [ordering, setOrdering] = useState(false),
+    [saved, setSaved] = useState(false);
   const [data, setData] = useState(null),
     [error, setError] = useState(""),
     [edit, setEdit] = useState(null),
@@ -177,6 +180,16 @@ export default function Roster({ call }) {
   useEffect(() => {
     refresh();
   }, [refresh]);
+  if (ordering)
+    return (
+      <HomepageOrder
+        call={call}
+        close={(ok) => {
+          setOrdering(false);
+          setSaved(ok);
+        }}
+      />
+    );
   if (edit)
     return (
       <Editor
@@ -207,6 +220,10 @@ export default function Roster({ call }) {
           <FiPlus /> Add profile
         </button>
       </div>
+      <button onClick={() => setOrdering(true)}>Homepage order</button>
+      {saved && (
+        <p role="status">Homepage order saved. Online profiles appear first.</p>
+      )}
       <div className="metrics">
         {[
           ["Online", data.profiles.filter((p) => p.online && p.active).length],

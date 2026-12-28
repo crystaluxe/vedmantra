@@ -10,7 +10,7 @@ const general = [
   "staffEnd",
 ];
 const host = "https://vedmantra-mobile-production.up.railway.app/api/mobile/";
-export async function forward(req, admin = false) {
+export async function forward(req, admin = false, homepageOrder) {
   const json = (body, status) =>
     Response.json(body, {
       status,
@@ -23,13 +23,14 @@ export async function forward(req, admin = false) {
   )
     return json({ error: "Sign in again" }, 401);
   const input = await req.json().catch(() => null);
+  const ordering = admin && input?.op === "adminOrder";
   const allowed = admin
-    ? ["adminRoster", "adminSave", "adminReport", "adminDecline"]
+    ? ["adminOrder", "adminRoster", "adminSave", "adminReport", "adminDecline"]
     : ["partnerApply"];
   if (!input || ![...general, ...allowed].includes(input.op))
     return json({ error: "Unavailable operation" }, 403);
   try {
-    const response = await fetch(host + input.op, {
+    const response = await fetch(host + (ordering ? "adminRoster" : input.op), {
       method: "POST",
       cache: "no-store",
       redirect: "error",
@@ -38,9 +39,14 @@ export async function forward(req, admin = false) {
         Authorization: "Bearer " + token,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(input.data || {}),
+      body: JSON.stringify(ordering ? {} : input.data || {}),
     });
-    return json(await response.json(), response.status);
+    const result = await response.json();
+    if (ordering && response.ok && Array.isArray(result?.profiles)) {
+      const output = await homepageOrder(result.profiles, input.data);
+      return json(output, output.error ? 409 : 200);
+    }
+    return json(result, response.status);
   } catch {
     return json({ error: "Service unavailable. Please retry." }, 503);
   }

@@ -1,4 +1,6 @@
 "use client";
+import {useAdvisors} from "./LiveAdvisors";
+import {byAvailability} from "@/lib/advisor-order";
 import {useState} from "react";
 import { FiSearch, FiBriefcase, FiGrid, FiHeart, FiMessageCircle, FiSun, FiTrendingUp, FiStar, FiArrowRight } from "react-icons/fi";
 
@@ -72,18 +74,18 @@ function Advisor({astro,compact=false,keepChat}) {
   </article>
 }
 
-export default function AdvisorDirectory({uniqueAstrologers,selectedCategory="",keepChat=false}){
+export default function AdvisorDirectory({uniqueAstrologers:initial,selectedCategory="",keepChat=false}){
+  const uniqueAstrologers = useAdvisors() ?? initial;
   const [search,setSearch]=useState("");
   const [order,setOrder]=useState("");
   const [available,setAvailable]=useState(false);
   const [limit,setLimit]=useState(9);
   const query=search.trim().toLowerCase();
-  const astrologers = filterAstrologersByCategory(uniqueAstrologers, selectedCategory)
+  const matches = filterAstrologersByCategory(uniqueAstrologers, selectedCategory)
     .filter(a=>(!available || a.online) && [a.name,a.skills].some(field=>String(field||"").toLowerCase().includes(query)));
-  if(order==="price") astrologers.sort((a,b)=>a.price-b.price);
-  if(order==="rating") astrologers.sort((a,b)=>b.rating-a.rating);
+  const astrologers = byAvailability(matches,order);
   function clear(){setSearch("");setOrder("");setAvailable(false);setLimit(9)}
-  const top = uniqueAstrologers.filter(a=>a.rating!=null).sort((a,b)=>Number(b.rating)-Number(a.rating)).slice(0,5);
+  const top = byAvailability(uniqueAstrologers.filter(a=>a.rating!=null),"rating").slice(0,5);
   return <>
         <div className="vm-recharge vm-wrap">
           <div><strong>Consultation wallet</strong><p>Add balance for your next chat.</p></div>
@@ -104,7 +106,7 @@ export default function AdvisorDirectory({uniqueAstrologers,selectedCategory="",
               <label><FiSearch/><input type="search" aria-label="Search advisors" placeholder="Search by name or expertise" value={search} onChange={e=>{setSearch(e.target.value);setLimit(9)}}/></label>
               <button aria-pressed={available} onClick={()=>{setAvailable(!available);setLimit(9)}}><i/> Online now</button>
               <select aria-label="Sort astrologers" value={order} onChange={e=>{setOrder(e.target.value);setLimit(9)}}>
-                <option value="">Recommended</option><option value="rating">Highest rated</option><option value="price">Lowest price</option>
+                <option value="">Online first</option><option value="rating">Highest rated</option><option value="price">Lowest price</option>
               </select>
             </div>
             <div className="vm-grid">

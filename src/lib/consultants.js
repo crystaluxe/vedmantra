@@ -5,7 +5,9 @@ export async function directory() {
   return prisma.$queryRaw`
     SELECT a.id,a.name,a.skills,a.online,a.price,a.image,a.rating,r.qualification
     FROM "Astrologer" a LEFT JOIN mobile.roster r ON a.id=r.id
-    WHERE r.active IS DISTINCT FROM false ORDER BY a.id`;
+    LEFT JOIN mobile.homepage_order h ON h.singleton
+    WHERE r.active IS DISTINCT FROM false
+    ORDER BY (a.online IS TRUE) DESC, array_position(h.ids,a.id) NULLS LAST, a.id`;
 }
 
 export async function historicalNames(chats) {

@@ -23,8 +23,9 @@ export async function customerCall(op, data, expectedUid) {
 export default function WhatsAppAlerts({
   call = customerCall,
   partner = false,
+  recovery = false,
 }) {
-  const audience = partner ? "partner" : "customer";
+  const audience = recovery ? "recovery" : partner ? "partner" : "customer";
   const [enabled, setEnabled] = useState(null),
     [saving, setSaving] = useState(false),
     [error, setError] = useState("");
@@ -60,7 +61,7 @@ export default function WhatsAppAlerts({
   }
   return (
     <section
-      aria-label="WhatsApp alerts"
+      aria-label={recovery?"WhatsApp recharge reminders":"WhatsApp alerts"}
       style={{
         padding: "18px",
         border: "1px solid #e9e2cf",
@@ -73,20 +74,20 @@ export default function WhatsAppAlerts({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <strong className="inline-flex items-center gap-2 text-sm">
           <FiMessageCircle />
-          WhatsApp alerts
+          {recovery?"WhatsApp recharge reminders":"WhatsApp alerts"}
         </strong>
         <span aria-live="polite" className="text-xs font-semibold">
           {enabled === null ? "" : enabled ? "On" : "Off"}
         </span>
       </div>
       <p className="my-2 text-sm leading-6">
-        Receive Vedmantra updates from Crystaluxe on your verified WhatsApp
+        {recovery ? "Allow Crystaluxe to send a Vedmantra WhatsApp reminder if you leave a recharge unfinished for 15 minutes. Optional marketing message, at most once every 24 hours across devices. Turn it off here or in My Account." : <>Receive Vedmantra updates from Crystaluxe on your verified WhatsApp
         number{" "}
         {partner
           ? "when a new consultation is assigned to you."
           : "when your wallet is recharged or your astrologer joins a chat."}{" "}
         This applies across web, Android and iOS. No promotions. Turn off
-        anytime.
+        anytime.</>}
       </p>
       <div className="flex flex-wrap gap-3 items-center">
         <button
@@ -97,7 +98,7 @@ export default function WhatsAppAlerts({
         >
           {saving
             ? "Saving…"
-            : enabled
+            : recovery ? (enabled ? "Turn off reminders" : "Allow reminders") : enabled
               ? "Turn off WhatsApp alerts"
               : "Turn on WhatsApp alerts"}
         </button>

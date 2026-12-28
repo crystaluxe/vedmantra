@@ -121,6 +121,7 @@ export default function ProfilePage() {
       <a href="/chat"><FiMessageCircle/>Consultations<strong>{chatCount}</strong><b>View chats <FiArrowRight/></b></a>
     </div>
     <WhatsAppAlerts/>
+    <WhatsAppAlerts recovery/>
     <div className="member-links">
       <a href="/#astrologers"><FiMessageCircle/>Find an astrologer<FiArrowRight/></a>
       <a href="/#daily-horoscope"><FiSun/>Daily horoscope<FiArrowRight/></a>

@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
 
           <h2 className="text-xl text-[#342103]">Optional WhatsApp alerts</h2>
           <p>If you opt in, we use your verified phone number to send service notifications through Crystaluxe’s SuperTalk and WhatsApp (Meta). Customers can receive recharge confirmations and chat join alerts. Astrologers can receive new consultation requests. The messages do not contain wallet amounts, birth details or chat content. Turn alerts off in your website profile or astrologer inbox. We keep a delivery queue for up to 30 days.</p>
-          <p>Separately, you can opt in to a WhatsApp marketing reminder from Crystaluxe if a Vedmantra wallet recharge is unfinished after 15 minutes. We use checkout activity and payment status to limit reminders to one per 24 hours across devices. You can withdraw this permission in Wallet or My Account.</p>
+          <p>Where you have agreed to receive Vedmantra WhatsApp recharge reminders from Crystaluxe, we may send a marketing reminder after 15 minutes of inactivity. We use checkout activity and payment status to limit reminders to one per 24 hours across devices. Manage reminders and service alerts independently in My Account.</p>
 
           <h2 className="text-xl text-[#342103]">Live consultations</h2>
           <p>We temporarily store messages to deliver new paid consultations. When the session ends, messages are deleted from the active database. You can finish reading delivered messages until you leave or reload the chat screen. Backup copies may remain until they expire. Session details, transaction records, ratings and report identifiers remain available separately. Earlier and free-only conversations may still have readable history.</p>

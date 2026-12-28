@@ -1,15 +1,14 @@
 "use client";
 import { metric } from "@/lib/metrics";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { signInWithPhoneNumber, RecaptchaVerifier } from "firebase/auth";
 import { auth } from "@/lib/firebase";
-import { WhatsAppPrompt } from "@/components/WhatsAppAlerts";
 import LoginView from "@/components/LoginView";
 import { getLoginReturnPath } from "@/lib/login-return";
 
 export default function LoginPage() {
-  const [verified, setVerified] = useState(null);
+  const [verified, setVerified] = useState(false);
   const [phone, setPhone] = useState("");
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
   const [confirmationResult, setConfirmationResult] = useState(null);
@@ -178,7 +177,8 @@ export default function LoginPage() {
 
       localStorage.setItem("astro-user", JSON.stringify(dbData.user));
       if(dbData.created)metric("sign_up",{method:"phone"});
-      setVerified(dbData);
+      setVerified(true);
+      void finishLogin(dbData);
     } catch (error) {
       console.error("VERIFY_OTP_ERROR", error);
       showMessage(error.message || "Invalid OTP. Please try again.", "error");
@@ -202,8 +202,7 @@ export default function LoginPage() {
     }
   };
 
-  const finishLogin = useCallback(async () => {
-    const dbData = verified;
+  async function finishLogin(dbData) {
       // Optional push permission must not delay returning to the consultation.
       setTimeout(() => {
         window.location.replace(getLoginReturnPath(window.location.search));
@@ -229,9 +228,9 @@ export default function LoginPage() {
   console.error("SAVE_PUSH_TOKEN_ERROR", notificationError);
 }
 
-  }, [verified]);
+  }
   if (verified) return <main className="min-h-screen bg-amber-50 flex items-center justify-center px-5">
-    <div className="w-full max-w-md"><WhatsAppPrompt onDone={finishLogin} /></div>
+    <p role="status">Signed in. Redirecting…</p>
   </main>;
   return (
     <LoginView {...{ phone, setPhone, otp, otpRefs, confirmationResult, loading, message, messageType, sendOtp, verifyOtp, resetPhone, handleOtpChange, handleOtpKeyDown, formatPhoneNumber, returnToProfile }} />

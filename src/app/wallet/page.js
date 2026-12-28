@@ -1,6 +1,6 @@
 "use client";
 import { metric, receipts, checkoutTracker } from "@/lib/metrics";
-import WhatsAppAlerts, { WhatsAppPrompt, customerCall } from "@/components/WhatsAppAlerts";
+import { customerCall } from "@/components/WhatsAppAlerts";
 import AccountShell, { MemberBanner } from "@/components/AccountShell";
 import { FiArrowRight } from "react-icons/fi";
 import { chatRequest } from "@/lib/chat-request";
@@ -240,7 +240,6 @@ export default function WalletPage() {
           <h2>{loading ? "…" : `₹${balance}`}</h2>
           <p>Use your balance for one-on-one chats.</p>
         </MemberBanner>
-        {!loading && seconds === null && <WhatsAppPrompt />}
         <div className="plans-head"><h3>Recharge wallet</h3><button onClick={recover}>Check recent payments</button></div>
         <div className="plans">
           {rechargePlans.map((plan) => (
@@ -259,8 +258,6 @@ export default function WalletPage() {
             </button>
           ))}
         </div>
-
-        {!loading && seconds === null && <WhatsAppAlerts recovery/>}
 
         <div className="mt-6 rounded-2xl bg-white p-5 border border-[#ead8c2]">
           <h3 className="font-semibold text-[#2b1608]">

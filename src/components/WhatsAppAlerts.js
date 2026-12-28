@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { FiMessageCircle } from "react-icons/fi";
 import { auth } from "@/lib/firebase";
 
@@ -61,7 +61,7 @@ export default function WhatsAppAlerts({
   }
   return (
     <section
-      aria-label={recovery?"WhatsApp recharge reminders":"WhatsApp alerts"}
+      aria-label={recovery?"WhatsApp recharge reminders":partner?"WhatsApp alerts":"WhatsApp service alerts"}
       style={{
         padding: "18px",
         border: "1px solid #e9e2cf",
@@ -74,14 +74,14 @@ export default function WhatsAppAlerts({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <strong className="inline-flex items-center gap-2 text-sm">
           <FiMessageCircle />
-          {recovery?"WhatsApp recharge reminders":"WhatsApp alerts"}
+          {recovery?"WhatsApp recharge reminders":partner?"WhatsApp alerts":"WhatsApp service alerts"}
         </strong>
         <span aria-live="polite" className="text-xs font-semibold">
           {enabled === null ? "" : enabled ? "On" : "Off"}
         </span>
       </div>
       <p className="my-2 text-sm leading-6">
-        {recovery ? "Allow Crystaluxe to send a Vedmantra WhatsApp reminder if you leave a recharge unfinished for 15 minutes. Optional marketing message, at most once every 24 hours across devices. Turn it off here or in My Account." : <>Receive Vedmantra updates from Crystaluxe on your verified WhatsApp
+        {recovery ? "Allow Crystaluxe to send a Vedmantra WhatsApp reminder if you leave a recharge unfinished for 15 minutes. Optional marketing message, at most once every 24 hours across devices. Change this preference here anytime." : <>Receive Vedmantra updates from Crystaluxe on your verified WhatsApp
         number{" "}
         {partner
           ? "when a new consultation is assigned to you."
@@ -98,7 +98,7 @@ export default function WhatsAppAlerts({
         >
           {saving
             ? "Saving…"
-            : recovery ? (enabled ? "Turn off reminders" : "Allow reminders") : enabled
+            : recovery ? (enabled ? "Turn off reminders" : "Allow reminders") : !partner ? (enabled ? "Turn off service alerts" : "Turn on service alerts") : enabled
               ? "Turn off WhatsApp alerts"
               : "Turn on WhatsApp alerts"}
         </button>
@@ -114,60 +114,4 @@ export default function WhatsAppAlerts({
       {error && <p role="alert">{error}</p>}
     </section>
   );
-}
-
-export function WhatsAppPrompt({ onDone }) {
-  const owner = useRef(null);
-  const [phase, setPhase] = useState("loading");
-  const [checked, setChecked] = useState(false);
-  useEffect(() => {
-    let active = true;
-    function skip() {
-      if (!active) return;
-      active = false;
-      setPhase("hidden");
-      onDone?.();
-    }
-    const timeout = setTimeout(skip, 3500);
-    customerCall("whatsappPreference", { audience: "customer" })
-      .then(result => {
-        clearTimeout(timeout);
-        if (!active) return;
-        owner.current = auth.currentUser?.uid;
-        if (owner.current && result.decided === false) setPhase("ask");
-        else skip();
-      }).catch(() => { clearTimeout(timeout); skip(); });
-    return () => { active = false; clearTimeout(timeout); };
-  }, [onDone]);
-  async function save() {
-    setPhase("saving");
-    try {
-      const result = await customerCall("whatsappPreference", {
-        audience: "customer", initial: true, enabled: checked
-      }, owner.current);
-      if (result.enabled !== checked) {
-        setPhase("changed");
-        return;
-      }
-      finish();
-    } catch { setPhase("error"); }
-  }
-  function finish() {
-    setPhase("hidden");
-    onDone?.();
-  }
-  if (phase === "hidden") return null;
-  if (phase === "loading") return onDone ? <p role="status">Signed in. Checking preferences…</p> : null;
-  const issue = phase === "changed" || phase === "error";
-  return <section className="my-4 rounded-2xl bg-white border border-amber-200 p-5 text-stone-900 shadow-sm">
-    <h2 className="font-semibold mb-3">WhatsApp alerts · Optional</h2>
-    {issue ? <p role="alert">{phase === "changed" ? "Your previous choice was kept." : "We couldn’t confirm your choice."} Check WhatsApp alerts in My Account.</p> :
-    <label className="flex items-start gap-3 text-sm leading-6">
-      <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-amber-500" checked={checked} disabled={phase === "saving"} onChange={e => setChecked(e.target.checked)} />
-      Send me Vedmantra WhatsApp alerts from Crystaluxe on my verified number for wallet recharges and when my astrologer joins. I can turn these off in My Account on any device.
-    </label>}
-    <button type="button" className="mt-4 rounded-full bg-[#ffda37] px-5 py-3 text-sm font-semibold" disabled={phase === "saving"} onClick={issue ? finish : save}>
-      {issue ? "Continue" : phase === "saving" ? "Saving…" : checked ? "Enable WhatsApp alerts" : "Continue without alerts"}
-    </button>
-  </section>;
 }

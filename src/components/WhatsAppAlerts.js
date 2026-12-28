@@ -1,15 +1,17 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { FiMessageCircle } from "react-icons/fi";
 import { auth } from "@/lib/firebase";
 
-async function customerCall(op, data) {
+async function customerCall(op, data, expectedUid) {
   await auth.authStateReady();
+  if (expectedUid && auth.currentUser?.uid !== expectedUid) throw Error("Account changed");
   const token = await auth.currentUser?.getIdToken();
   if (!token) throw Error("Sign in with your phone to manage alerts.");
   const response = await fetch("/api/team", {
     method: "POST",
     redirect: "error",
+    signal: AbortSignal.timeout(8000),
     cache: "no-store",
     headers: { "Content-Type": "application/json", "x-team-token": token },
     body: JSON.stringify({ op, data }),
@@ -111,4 +113,60 @@ export default function WhatsAppAlerts({
       {error && <p role="alert">{error}</p>}
     </section>
   );
+}
+
+export function WhatsAppPrompt({ onDone }) {
+  const owner = useRef(null);
+  const [phase, setPhase] = useState("loading");
+  const [checked, setChecked] = useState(false);
+  useEffect(() => {
+    let active = true;
+    function skip() {
+      if (!active) return;
+      active = false;
+      setPhase("hidden");
+      onDone?.();
+    }
+    const timeout = setTimeout(skip, 3500);
+    customerCall("whatsappPreference", { audience: "customer" })
+      .then(result => {
+        clearTimeout(timeout);
+        if (!active) return;
+        owner.current = auth.currentUser?.uid;
+        if (owner.current && result.decided === false) setPhase("ask");
+        else skip();
+      }).catch(() => { clearTimeout(timeout); skip(); });
+    return () => { active = false; clearTimeout(timeout); };
+  }, [onDone]);
+  async function save() {
+    setPhase("saving");
+    try {
+      const result = await customerCall("whatsappPreference", {
+        audience: "customer", initial: true, enabled: checked
+      }, owner.current);
+      if (result.enabled !== checked) {
+        setPhase("changed");
+        return;
+      }
+      finish();
+    } catch { setPhase("error"); }
+  }
+  function finish() {
+    setPhase("hidden");
+    onDone?.();
+  }
+  if (phase === "hidden") return null;
+  if (phase === "loading") return onDone ? <p role="status">Signed in. Checking preferences…</p> : null;
+  const issue = phase === "changed" || phase === "error";
+  return <section className="my-4 rounded-2xl bg-white border border-amber-200 p-5 text-stone-900 shadow-sm">
+    <h2 className="font-semibold mb-3">WhatsApp alerts · Optional</h2>
+    {issue ? <p role="alert">{phase === "changed" ? "Your previous choice was kept." : "We couldn’t confirm your choice."} Check WhatsApp alerts in My Account.</p> :
+    <label className="flex items-start gap-3 text-sm leading-6">
+      <input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-amber-500" checked={checked} disabled={phase === "saving"} onChange={e => setChecked(e.target.checked)} />
+      Send me Vedmantra WhatsApp alerts from Crystaluxe on my verified number for wallet recharges and when my astrologer joins. I can turn these off in My Account on any device.
+    </label>}
+    <button type="button" className="mt-4 rounded-full bg-[#ffda37] px-5 py-3 text-sm font-semibold" disabled={phase === "saving"} onClick={issue ? finish : save}>
+      {issue ? "Continue" : phase === "saving" ? "Saving…" : checked ? "Enable WhatsApp alerts" : "Continue without alerts"}
+    </button>
+  </section>;
 }

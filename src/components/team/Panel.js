@@ -1,4 +1,5 @@
 "use client";
+import WhatsAppAlerts from "@/components/WhatsAppAlerts";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { initializeApp, getApps } from "firebase/app";
 import {
@@ -154,10 +155,10 @@ function Workspace({ user, admin }) {
     setBusy(true);
     setError("");
     try {
-      await call(
-        "partnerApply",
-        Object.fromEntries(new FormData(e.currentTarget)),
-      );
+      const form = new FormData(e.currentTarget);
+      const fields = Object.fromEntries(form);
+      if (!session.partnerDecided) fields.whatsapp = form.has("whatsapp");
+      await call("partnerApply", fields);
       reload();
     } catch (e) {
       setError(e.message);
@@ -183,6 +184,7 @@ function Workspace({ user, admin }) {
         {session.pending ? (
           <>
             <h1>Application received</h1>
+            <WhatsAppAlerts partner call={call} />
             <p>
               Our team will review your profile. Once approved, sign in here and
               go online.
@@ -213,6 +215,10 @@ function Workspace({ user, admin }) {
               Qualifications or experience (optional)
               <input name="qualification" maxLength={200} />
             </label>
+            {!session.partnerDecided && <label>
+              <input style={{width:18,height:18}} type="checkbox" name="whatsapp" />
+              Send me Vedmantra WhatsApp alerts from Crystaluxe for new consultations on my verified number. Optional. Turn off anytime in the partner inbox.
+            </label>}
             <button className="gold" disabled={busy}>
               Submit profile
             </button>

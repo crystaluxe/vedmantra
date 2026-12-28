@@ -1,4 +1,5 @@
 "use client";
+import { WhatsAppPrompt } from "@/components/WhatsAppAlerts";
 import AccountShell, { MemberBanner } from "@/components/AccountShell";
 import { FiArrowRight } from "react-icons/fi";
 import { chatRequest } from "@/lib/chat-request";
@@ -213,6 +214,7 @@ export default function WalletPage() {
           <h2>{loading ? "…" : `₹${balance}`}</h2>
           <p>Use your balance for one-on-one chats.</p>
         </MemberBanner>
+        {!loading && seconds === null && <WhatsAppPrompt />}
         <div className="plans-head"><h3>Recharge wallet</h3><button onClick={recover}>Check recent payments</button></div>
         <div className="plans">
           {rechargePlans.map((plan) => (

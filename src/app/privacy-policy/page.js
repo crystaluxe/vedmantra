@@ -47,6 +47,9 @@ export default function PrivacyPolicyPage() {
           <h2 className="text-xl text-[#342103]">Third Party Services</h2>
 
           <p>
+            We use Google Analytics for Firebase and Google Analytics on the website to measure signups, checkout progress, wallet recharge amounts and connected consultations. Google processes device and usage information, including app or browser identifiers. Custom analytics events exclude phone numbers, names, chat messages, birth details and payment credentials.
+          </p>
+          <p>
             We may use trusted third-party providers for payments, analytics,
             and communications.
           </p>

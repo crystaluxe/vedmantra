@@ -25,7 +25,8 @@ export async function POST(request) {
       },
     });
 
-    if (!user) {
+    const created = !user;
+    if (created) {
       user = await prisma.user.create({
         data: {
           phone,
@@ -42,7 +43,7 @@ export async function POST(request) {
     }
 
     return Response.json({
-      success: true,
+      success: true, created,
       user,
     });
   } catch (error) {

@@ -12,7 +12,7 @@ const items = [
 
 export default function SiteNavigation(){
   const path=usePathname();
-  if(path==="/partner" || path.startsWith("/admin") || ["/test","/crystaluxe"].includes(path)) return null;
+  if(path.startsWith("/partner") || path.startsWith("/admin") || ["/test","/crystaluxe"].includes(path)) return null;
   const room=path.startsWith("/chat/");
   return <>
     <header className={`vm-nav ${room?"room-nav":""}`}>

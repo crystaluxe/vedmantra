@@ -1,4 +1,5 @@
 "use client";
+import { metric } from "@/lib/metrics";
 import { chatRequest } from "@/lib/chat-request";
 import LiveNotice from "./LiveNotice";
 import { useRoomLifetime } from "./LiveNotice";
@@ -268,6 +269,7 @@ export default function ChatBox({
         }
       }
 
+      if(nextStatus==="ACTIVE" && chatSessionId)metric("chat_conversion",{},String(chatSessionId));
       setChatStatus((currentStatus) => {
         if (
           String(currentStatus || "").toUpperCase() === "QUEUED" &&

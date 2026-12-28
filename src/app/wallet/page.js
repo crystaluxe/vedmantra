@@ -1,4 +1,5 @@
 "use client";
+import { metric, receipts, checkoutTracker } from "@/lib/metrics";
 import { WhatsAppPrompt, customerCall } from "@/components/WhatsAppAlerts";
 import AccountShell, { MemberBanner } from "@/components/AccountShell";
 import { FiArrowRight } from "react-icons/fi";
@@ -17,6 +18,9 @@ export default function WalletPage() {
   const [returnUrl,setReturnUrl]=useState("/");
   const [seconds,setSeconds]=useState(null);
   useEffect(()=>{
+    void customerCall("checkoutTimeouts",{channel:"Website"}).then(({amounts})=>{
+      for(const value of amounts)metric("payment_timeout",{value,currency:"INR"});
+    }).catch(()=>{});
     const params=new URLSearchParams(window.location.search);
     const id=params.get("chatSessionId"), deadline=Number(params.get("until"));
     if(!/^[1-9]\d*$/.test(id||""))return;
@@ -41,6 +45,7 @@ export default function WalletPage() {
     try {
       const response=await chatRequest("/api/payment/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({recover:true})});
       const data=await response.json();
+      receipts(data.receipts);
       if(data.credited && returnUrl.includes("?return=1")){window.location.replace(returnUrl);return;}
       await fetchWallet();
       await notify(data.credited?"Payment verified. Wallet updated.":"No new captured payment found. Check your bank before paying again.");
@@ -118,7 +123,9 @@ export default function WalletPage() {
 
   const handleRecharge = async (amount) => {
     const attempt=window.crypto?.randomUUID?.();
+    const analytics=checkoutTracker(amount);
     const track=stage=>{
+      analytics(stage);
       if(attempt)void customerCall("checkoutStep",{attempt,amount,channel:"Website",stage}).catch(()=>{});
     };
     try {
@@ -183,6 +190,7 @@ export default function WalletPage() {
           const verifyData = await verifyRes.json();
 
           if (verifyData.success) {
+            receipts(verifyData.receipts);
             trackMetaEvent("Purchase", amount);
             if(returnUrl.includes("?return=1")){window.location.replace(returnUrl);return;}
             await notify("Your wallet balance has been updated.", { tone: "success", title: "Recharge successful" });

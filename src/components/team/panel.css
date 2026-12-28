@@ -342,3 +342,17 @@
 @media(max-width:750px){.vm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.vm-breakdown{grid-template-columns:1fr}.vdesk .vm-insights .desk-card{padding:14px}.vm-kpis button{padding:12px}.vdesk nav button{padding:8px 12px}}
 .vm-wait{display:flex;overflow:auto;gap:8px;padding:0 0 14px}
 .vdesk .vm-wait button{background:#fff1af;border-color:#ebca50}
+.vdesk .desk-nav{background:#fff;border:1px solid var(--edge);padding:6px;border-radius:22px;box-shadow:0 5px 20px #67470008}
+.vdesk .desk-nav button{flex:1;justify-content:center;white-space:nowrap;border-color:transparent}
+.vdesk .vm-insights h1{font-size:clamp(24px,3vw,32px);margin:4px 0 15px;letter-spacing:-.03em}
+.vdesk .vm-insights button:disabled:not(.gold){opacity:1;cursor:default}
+.vm-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.vm-roles>div{border:1px solid var(--edge);background:#fffdf5;border-radius:16px;padding:18px}
+.vm-access .member{padding:14px 0;border-bottom:1px solid var(--edge)}
+.vm-access .member>div{flex:1;min-width:140px}
+.vm-access .member strong{min-width:80px}
+.vm-access .member p,.vm-roles p{margin:4px 0;color:#715f45}
+.vm-access form label{display:grid;gap:6px;max-width:360px;margin-bottom:14px}
+.vdesk .vm-access .remove{color:#ae2929}
+.vdesk .vm-wait{max-height:118px;overflow:auto}
+@media(max-width:720px){.vm-roles{grid-template-columns:1fr;gap:6px}.vm-roles>div{padding:10px}.vdesk .desk-nav{flex-wrap:nowrap;overflow:auto}.vdesk .desk-nav button{min-height:44px}}

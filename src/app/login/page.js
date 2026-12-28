@@ -1,4 +1,5 @@
 "use client";
+import { metric } from "@/lib/metrics";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { signInWithPhoneNumber, RecaptchaVerifier } from "firebase/auth";
@@ -176,6 +177,7 @@ export default function LoginPage() {
       }
 
       localStorage.setItem("astro-user", JSON.stringify(dbData.user));
+      if(dbData.created)metric("sign_up",{method:"phone"});
       setVerified(dbData);
     } catch (error) {
       console.error("VERIFY_OTP_ERROR", error);

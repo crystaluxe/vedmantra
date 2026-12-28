@@ -38,8 +38,9 @@ function Credit({person,call,close}) {
     </form>
   </dialog>;
 }
-export default function Insights({call}){
-  const [filters,set]=useState(()=>({from:day(6),to:day(),mode:"customers",page:0,query:"",status:""})),
+export default function Insights({call,tab,navigate,initial={},limited=false}){
+  const overview=tab==="overview",customers=tab==="customers";
+  const [filters,set]=useState(()=>({from:day(6),to:day(),mode:overview?"overview":customers?"customers":"payments",page:0,query:"",status:"",...initial})),
     [data,load]=useState(null),[error,fail]=useState(""),[person,select]=useState(null),[message,say]=useState("");
   const {from,to,mode,page,query,status}=filters;
   const change=patch=>{load(null);fail("");set(prev=>({...prev,page:0,...patch}))};
@@ -47,9 +48,9 @@ export default function Insights({call}){
   useEffect(()=>{
     let live=true;
     if(!from||!to||from>to)return;
-    const delay=setTimeout(()=>call("adminInsights",filters).then(r=>{if(live)load(r)}).catch(e=>{if(live)fail(e.message)}),180);
+    const delay=setTimeout(()=>call(overview?"adminOverview":"adminInsights",filters).then(r=>{if(live)load(r)}).catch(e=>{if(live)fail(e.message)}),180);
     return ()=>{live=false;clearTimeout(delay)};
-  },[call,filters,from,to]);
+  },[call,filters,from,to,overview]);
   const s=data?.summary||{}, max=Math.max(1,...(data?.trend||[]).map(x=>Math.abs(x.total)));
   const metrics=[
     ["Today",cash(s.today),"payments",day()],["Yesterday",cash(s.yesterday),"payments",day(1)],
@@ -57,24 +58,25 @@ export default function Insights({call}){
     ["Customers",s.users,"customers"],["Checkout starts",s.attempts,"attempts"],["Dropped",s.dropped,"attempts",null,"Dropped"],["Manual credits",cash(s.manual),"credits"]
   ];
   return <div className="vm-insights">
-    <div className="line"><div><small>Vedmantra · India time</small><h1>Business overview</h1></div>
+    <div className="line"><div><small>Vedmantra · India time</small><h1>{overview?"Overview":customers?"Customers":"Recharges"}</h1></div>
       <button onClick={()=>change({page})}><FiRefreshCw/> Refresh</button></div>
-    <div className="dates">{[["Today",0],["Yesterday",1],["7 days",6],["30 days",29]].map(([title,n])=>
+    {mode!=="customers"&&<div className="dates">{[["Today",0],["Yesterday",1],["7 days",6],["30 days",29]].map(([title,n])=>
       <button key={title} onClick={()=>change({from:day(n),to:day(n===1?1:0)})}>{title}</button>)}
       <label>From<input type="date" value={from} onChange={e=>change({from:e.target.value})}/></label>
       <label>Through<input type="date" value={to} onChange={e=>change({to:e.target.value})}/></label>
-    </div>
+    </div>}
     {message&&<p role="status">{message}</p>}
     {(!from||!to||from>to)&&<p role="alert">Choose a valid start and end date.</p>}
     {error&&<p role="alert">{error}</p>}
+    {overview&&<>
     <div className="vm-kpis">{metrics.map(([name,value,target,date,filter])=>
-      <button key={name} onClick={()=>date?change({from:date,to:date,mode:target,status:"",query:""}):go(target,filter)}>
+      <button key={name} disabled={limited} onClick={()=>navigate(["customers","signups"].includes(target)?"customers":"wallet",{from:date||from,to:date||to,mode:target,status:filter||""})}>
         <span>{name}</span><b>{data?value:"—"}</b></button>)}</div>
     <div className="vm-breakdown">
       <div className="desk-card"><small>Net recharge revenue · IST</small>
         <h2>{cash(s.gross)} gross · {cash(s.refunds)} reversed</h2>
         <p>{s.payments||0} payments from {s.payers||0} customers · Average {cash(s.payments>0?Math.round(s.gross/s.payments):0)}</p>
-        <div className="vm-bars">{data?.trend.map(x=><button key={x.day} title={x.day+" · "+cash(x.total)} onClick={()=>change({mode:"payments",from:x.day,to:x.day,query:"",status:""})}>
+        <div className="vm-bars">{data?.trend.map(x=><button key={x.day} title={x.day+" · "+cash(x.total)} disabled={limited} onClick={()=>navigate("wallet",{mode:"payments",from:x.day,to:x.day})}>
           <span>{x.day}</span><i style={{width:(100*Math.abs(x.total)/max)+"%"}}/><b>{cash(x.total)}</b></button>)}</div>
         <p>Payment dates, before processing fees. Excludes manual credits. Only days with activity are listed.</p>
       </div>
@@ -87,8 +89,9 @@ export default function Insights({call}){
         <p>Includes cancellations, failures and attempts inactive for 30 minutes. Pending payments stay separate. Older builds may record only successful payments.</p>
       </div>
     </div>
-    <div className="desk-card vm-records">
-      <nav>{Object.entries(labels).map(([key,name])=><button key={key} aria-pressed={key===mode} onClick={()=>go(key)}>{name}</button>)}</nav>
+    </>}
+    {!overview&&<div className="desk-card vm-records">
+      <nav>{Object.entries(labels).filter(([key])=>customers===["customers","signups"].includes(key)).map(([key,name])=><button key={key} aria-pressed={key===mode} onClick={()=>go(key)}>{name}</button>)}</nav>
       <div className="line"><label className="line"><FiSearch/><input aria-label="Search customers" placeholder="Name, phone or ID" value={query} onChange={e=>change({query:e.target.value})}/></label>
         {mode==="attempts"&&<select aria-label="Outcome" value={status} onChange={e=>change({status:e.target.value})}>{["","Dropped","Abandoned","Cancelled","Failed","In progress","Pending","Paid"].map(x=><option key={x} value={x}>{x||"All outcomes"}</option>)}</select>}
         <b>{data?data.count+" records":"—"}</b></div>
@@ -107,7 +110,7 @@ export default function Insights({call}){
       {!data&&!error&&from&&to&&from<=to&&<p>Loading report…</p>}
       {data&&<div className="line"><button disabled={!page} onClick={()=>change({page:page-1})}><FiChevronLeft/> Previous</button>
       Page {page+1} of {Math.max(1,Math.ceil(data.count/25))}<button disabled={(page+1)*25>=data.count} onClick={()=>change({page:page+1})}>Next <FiChevronRight/></button></div>}
-    </div>
+    </div>}
     {person&&<Credit person={person} call={call} close={msg=>{select(null);if(msg){say(msg);change({page})}}}/>}
   </div>
 }

@@ -17,5 +17,7 @@ export async function credit(tx,order,paymentId) {
     await tx.wallet.update({where:{userId:order.customer},data:{
       balance:{increment:order.amount},transactions:{create:{amount:order.amount,razorpayOrderId:order.id,razorpayPaymentId:paymentId,status:"SUCCESS"}}
     }});
+    return true;
   }
+  return false;
 }

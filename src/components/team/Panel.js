@@ -14,6 +14,7 @@ import {
 import { auth } from "@/lib/firebase";
 import { SunSeal } from "../SolarArt";
 import { FiLogOut, FiMessageCircle, FiUsers, FiSun } from "react-icons/fi";
+import Access from "./Access";
 import Insights from "./Insights";
 import Inbox from "./Inbox";
 import Roster from "./Roster";
@@ -64,14 +65,14 @@ function Login({ client, admin }) {
         {confirmation
           ? "Check your phone"
           : admin
-            ? "Admin sign in"
+            ? "Team sign in"
             : "Welcome to Vedmantra"}
       </h1>
       <p>
         {confirmation
           ? "Enter the six-digit code sent by SMS."
           : admin
-            ? "Use the mobile number linked to your administrator account."
+            ? "Use your own verified team mobile number."
             : "Sign in to answer consultations or apply to join our astrologers."}
       </p>
       <label>
@@ -118,14 +119,14 @@ function Login({ client, admin }) {
     </form>
   );
 }
-function Workspace({ user, admin }) {
+function Workspace({ user, admin, delegated }) {
   const [session, setSession] = useState(null),
     [error, setError] = useState(""),
     [tab, setTab] = useState(admin ? "overview" : "chat"),
     [busy, setBusy] = useState(false);
   const call = useCallback(
     async (op, data) => {
-      const response = await fetch(admin ? "/admin/api/team" : "/api/team", {
+      const response = await fetch(delegated ? "/api/desk" : admin ? "/admin/api/team" : "/api/team", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -138,7 +139,7 @@ function Workspace({ user, admin }) {
         throw Error(result?.error || "Unable to connect. Please retry.");
       return result;
     },
-    [admin, user],
+    [admin, user, delegated],
   );
   const reload = useCallback(() => {
     call("panelSession")
@@ -151,6 +152,10 @@ function Workspace({ user, admin }) {
   useEffect(() => {
     reload();
   }, [reload]);
+  const [report,setReport]=useState({});
+  const limited=session?.permission==="limited";
+  const canManage=["admin","owner"].includes(session?.permission);
+  const navigate=(target,filters={})=>{setReport(filters);setTab(target)};
   const [waiting,setWaiting]=useState([]);
   const [focus,setFocus]=useState("");
   useEffect(()=>{
@@ -189,9 +194,10 @@ function Workspace({ user, admin }) {
         {error && <button onClick={reload}>Retry</button>}
       </div>
     );
+  if (admin && limited)return <Insights call={call} tab="overview" limited/>;
   if (admin && session.role !== "admin")
     return (
-      <div className="desk-card entry">Administrator access required.</div>
+      <div className="desk-card entry">Dashboard access required. Ask an administrator to add your verified number.</div>
     );
   if (session.role === "customer")
     return (
@@ -246,8 +252,10 @@ function Workspace({ user, admin }) {
   return (
     <>
       {admin && (
-        <nav>
+        <nav className="desk-nav" aria-label="Dashboard sections">
           <button aria-pressed={tab==="overview"} onClick={()=>setTab("overview")}>Overview</button>
+          <button aria-pressed={tab==="customers"} onClick={()=>navigate("customers")}>Customers</button>
+          <button aria-pressed={tab==="wallet"} onClick={()=>navigate("wallet")}>Recharges</button>
           <button aria-pressed={tab === "team"} onClick={() => setTab("team")}>
             <FiUsers />
             Astrologers
@@ -256,10 +264,11 @@ function Workspace({ user, admin }) {
             <FiMessageCircle />
             Inbox {waiting?.length || ""}
           </button>
+          {canManage&&<button aria-pressed={tab==="access"} onClick={()=>setTab("access")}>Team access</button>}
         </nav>
       )}
       {admin&&!waiting&&<p role="alert">Queue unavailable. Reconnecting…</p>}
-      {admin&&waiting?.length>0&&<div className="vm-wait">
+      {admin&&["overview","chat"].includes(tab)&&waiting?.length>0&&<div className="vm-wait">
         {Object.values(waiting.reduce((groups,c)=>{
           const id=c.canonical||c.astrologerId;
           const row=groups["a"+id]??={id,name:c.name,q:0,m:0};
@@ -269,7 +278,7 @@ function Workspace({ user, admin }) {
           {p.name} · {p.q} waiting · {p.m} to reply
         </button>)}
       </div>}
-      {tab==="overview"?<Insights call={call}/>:tab === "team" ? (
+      {tab==="access"&&canManage?<Access call={call}/>:["overview","customers","wallet"].includes(tab)?<Insights key={tab} call={call} tab={tab} navigate={navigate} initial={tab==="overview"?{}:report}/>:tab === "team" ? (
         <Roster call={call} />
       ) : (
         <Inbox key={focus} focus={focus} call={call} admin={admin} />
@@ -277,7 +286,7 @@ function Workspace({ user, admin }) {
     </>
   );
 }
-export default function Panel({ admin }) {
+export default function Panel({ admin, delegated=false }) {
   const [client, setClient] = useState(null),
     [user, setUser] = useState(undefined),
     [failed, setFailed] = useState(false);
@@ -321,7 +330,7 @@ export default function Panel({ admin }) {
         ) : user === undefined ? (
           "Connecting…"
         ) : user ? (
-          <Workspace key={user.uid} user={user} admin={admin} />
+          <Workspace delegated={delegated} key={user.uid} user={user} admin={admin} />
         ) : (
           <Login client={client} admin={admin} />
         )}

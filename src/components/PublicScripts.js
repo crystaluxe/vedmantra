@@ -42,7 +42,7 @@ export default function PublicScripts() {
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
 
-            gtag('config', 'G-EYJL0RXSV6');
+            gtag('config', 'G-EYJL0RXSV6', {allow_google_signals:false,allow_ad_personalization_signals:false});
           `}
       </Script>
     </>

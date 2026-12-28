@@ -13,6 +13,7 @@
     "axios": "^1.16.1",
     "firebase": "^12.14.0",
     "firebase-admin": "^14.0.0",
+    "geoip-country": "5.0.202612260319",
     "next": "16.2.6",
     "prisma": "^6.19.3",
     "razorpay": "^2.9.6",

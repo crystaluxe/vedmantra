@@ -46,8 +46,9 @@ export default function PrivacyPolicyPage() {
             personal information.
           </p>
 
-          <h2 className="text-xl text-[#342103]">Advertising on the website</h2>
-          <p>With your permission, Meta receives browser and device identifiers, IP address, page URLs and conversion events for ad attribution and audience measurement. This choice is separate from WhatsApp alerts. Turning it off stops future Pixel events in this browser.</p>
+          <h2 id="ad-settings" className="scroll-mt-24 text-xl text-[#342103]">Advertising on the website</h2>
+          <p>On eligible pages, Meta Pixel uses cookies to measure and improve our ads. For visitors identified as being in India, measurement is on by default unless you turn it off or your browser sends Global Privacy Control. Elsewhere, including when location is unknown, it stays off until you allow it. We estimate country on our server using your IP address and GeoLite2 data created by <a href="https://www.maxmind.com" className="underline">MaxMind</a>.</p>
+          <p>When measurement is on, Meta receives browser and device identifiers, IP address, page URLs, signups, checkout events and successful recharge amounts for ad attribution and audience measurement. This choice is separate from WhatsApp alerts. Turning it off stops future Pixel events in this browser.</p>
           <AdChoice/>
           <h2 className="text-xl text-[#342103]">Third Party Services</h2>
 

@@ -1,10 +1,25 @@
 const pixel = "2284167042132134";
 const preference = "vm:meta-ads:v1";
 const pages = new Set(["/", "/login", "/wallet", "/crystaluxe"]);
+// Never persist an inferred region as the visitor's permission.
+let indiaDefault=false;
+let generation=0;
+export async function refreshAdRegion(){
+  const request=++generation;
+  indiaDefault=false;
+  if(adsChoice()!=null)return;
+  try {
+    const response=await fetch("/api/ad-region",{cache:"no-store",signal:AbortSignal.timeout(3000)});
+    const data=response.ok && await response.json();
+    if(request===generation)indiaDefault=data?.india===true;
+  } catch { /* Retain opt-in fallback. */ }
+}
 export function adsChoice(){
   try {
     if(window.navigator?.globalPrivacyControl) return "off";
-    return localStorage.getItem(preference);
+    const saved=localStorage.getItem(preference);
+    if(saved!=null)return saved==="on"?"on":"off";
+    return indiaDefault?"on":null;
   } catch { return "off"; }
 }
 export function chooseAds(enabled){

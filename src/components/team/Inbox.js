@@ -165,9 +165,9 @@ function Room({ call, chat, back }) {
     </article>
   );
 }
-export default function Inbox({ call, admin }) {
+export default function Inbox({ call, admin, focus = "" }) {
   const [profiles, setProfiles] = useState([]),
-    [selected, setSelected] = useState(""),
+    [selected, setSelected] = useState(focus),
     [list, setList] = useState(null),
     [current, setCurrent] = useState(null),
     [history, setHistory] = useState(false),
@@ -189,7 +189,7 @@ export default function Inbox({ call, admin }) {
         }
         const { chats } = await call(
           "staffList",
-          selected ? { astrologerId: Number(selected) } : {},
+          !admin && selected ? { astrologerId: Number(selected) } : {},
         );
         if (!stop) {
           setList(chats);
@@ -228,7 +228,18 @@ export default function Inbox({ call, admin }) {
       setBusy(false);
     }
   }
-  const chats = list?.filter((c) => (c.status === "ENDED") === history);
+  const ranked=profiles.map(p=>({...p,q:0,m:0,first:Infinity}));
+  const byId=new Map(ranked.map(p=>[p.id,p]));
+  for(const c of list||[]){
+    const p=byId.get(c.canonical||c.astrologerId);
+    if(!p)continue;
+    if(c.status==="QUEUED")p.q++;
+    else if(c.incoming)p.m++;
+    else continue;
+    p.first=Math.min(p.first,c.recent||c.started);
+  }
+  ranked.sort((a,b)=>Number(b.q>0)-Number(a.q>0)||a.first-b.first||a.name.localeCompare(b.name));
+  const chats = list?.filter(c=>(!selected||!admin||Number(selected)===(c.canonical||c.astrologerId))&&(c.status==="ENDED")===history);
   return (
     <>
       <div className="line intro">
@@ -268,9 +279,9 @@ export default function Inbox({ call, admin }) {
               }}
             >
               {admin && <option value="">All astrologers</option>}
-              {profiles.map((p) => (
+              {ranked.map((p) => (
                 <option key={p.id} value={p.id}>
-                  {p.name}
+                  {p.name}{admin&&p.ad?" · AD":""}{p.q?" · "+p.q+" waiting":""}{p.m?" · "+p.m+" to reply":""}
                 </option>
               ))}
             </select>
@@ -295,7 +306,7 @@ export default function Inbox({ call, admin }) {
           )}
           {chats?.map((c) => (
             <button
-              className="conversation"
+              className={"conversation"+(c.incoming||c.status==="QUEUED"?" urgent":"")}
               key={c.id}
               aria-pressed={current?.id === c.id}
               onClick={() => setCurrent(c)}
@@ -303,9 +314,9 @@ export default function Inbox({ call, admin }) {
               <b>
                 {c.customer} · #{c.id}
               </b>
-              <small>{c.status.replace("_", " ")}</small>
+              <small>{c.incoming?"Reply needed":c.status.replace("_", " ")}</small>
               <p>
-                {c.name} · {new Date(c.started).toLocaleString("en-IN")}
+                {c.name} · {new Date(c.recent||c.started).toLocaleString("en-IN")}
               </p>
             </button>
           ))}

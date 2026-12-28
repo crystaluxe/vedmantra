@@ -249,7 +249,7 @@ export default function Roster({ call }) {
         {data.applications.map((p) => (
           <div className="line row" key={p.phone}>
             <div>
-              <b>{p.name}</b>
+              <b>{p.name}</b> {p.ad&&<span className="ad-tag">AD</span>}
               <p>
                 {p.skills} · {p.phone}
               </p>
@@ -275,7 +275,7 @@ export default function Roster({ call }) {
         {list.map((p) => (
           <div key={p.id} className="row person">
             <div>
-              <b>{p.name}</b>
+              <b>{p.name}</b> {p.ad&&<span className="ad-tag">AD</span>}
               <p>
                 {p.phone || "No linked phone"} · {p.sessions} sessions
               </p>

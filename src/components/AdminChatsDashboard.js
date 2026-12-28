@@ -102,6 +102,17 @@ export default function AdminChatsDashboard({ initialChats, selectedChatId }) {
     return () => clearInterval(interval);
   }, [soundEnabled]);
 
+  const [filter,setFilter]=useState("");
+  const priority=c=>c.status==="QUEUED"?0:c.incoming?1:c.status==="ACTIVE"?2:3;
+  const sorted=[...chats].sort((a,b)=>priority(a)-priority(b)||(priority(a)<2?new Date(a.startedAt)-new Date(b.startedAt):0));
+  const key=c=>c.astrologerName.trim().toLowerCase();
+  const names=new Map();
+  for(const c of sorted){
+    if(!names.has(key(c)))names.set(key(c),{name:c.astrologerName,q:0,m:0});
+    if(c.status==="QUEUED")names.get(key(c)).q++;
+    if(c.incoming)names.get(key(c)).m++;
+  }
+  const visible=sorted.filter(c=>!filter||key(c)===filter);
   const activeChat = chats.find((chat) => chat.id === activeChatId);
 
   return (
@@ -131,13 +142,16 @@ export default function AdminChatsDashboard({ initialChats, selectedChatId }) {
           </div>
 
           <div className="px-4 py-3 bg-[#f0f2f5] border-b border-[#e5e5e5]">
-            <div className="h-10 rounded-full bg-white px-4 flex items-center text-sm text-[#667781]">
-              Search chats
-            </div>
+            <select className="w-full p-2 rounded-xl bg-white text-sm" aria-label="Filter chats by astrologer" value={filter}
+              onChange={e=>{setFilter(e.target.value);setActiveChatId(null)}}>
+              <option value="">All astrologers</option>
+              {[...names].map(([id,p])=><option value={id} key={id}>{p.name} · {p.q} waiting · {p.m} to reply</option>)}
+            </select>
+            <a href="/admin" className="text-sm underline">Open unified dashboard</a>
           </div>
 
           <div className="flex-1 overflow-y-auto">
-            {chats.length === 0 ? (
+            {visible.length === 0 ? (
               <div className="p-6 text-center">
                 <p className="font-bold text-[#111b21]">No chats yet</p>
                 <p className="text-sm text-[#667781] mt-2">
@@ -145,7 +159,7 @@ export default function AdminChatsDashboard({ initialChats, selectedChatId }) {
                 </p>
               </div>
             ) : (
-              chats.map((chat) => {
+              visible.map((chat) => {
                 const isActive = activeChatId === chat.id;
 
                 return (
@@ -190,7 +204,7 @@ export default function AdminChatsDashboard({ initialChats, selectedChatId }) {
                                 : "bg-gray-100 text-gray-500"
                             }`}
                           >
-                            {chat.status}
+                            {chat.incoming?"Reply needed":chat.status}
                           </span>
 
                           {chat.lastMessage?.sender === "USER" && (

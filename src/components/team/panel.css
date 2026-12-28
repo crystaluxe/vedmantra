@@ -313,3 +313,32 @@
 .vdesk .order-actions {display:flex;gap:4px}
 .vdesk .order-actions button {padding:0;width:42px}
 .vdesk .sort-tools {position:sticky;top:0;background:white;padding:12px 0;z-index:2}
+.vdesk nav,.vm-insights .line,.vm-insights .dates{flex-wrap:wrap}
+.vm-insights .dates{display:flex;gap:8px;align-items:end;margin:16px 0}
+.vm-insights .dates label{display:grid;gap:3px;font-size:12px}
+.vm-insights .dates input[type=date]{width:160px;padding:9px}
+.vm-kpis,.vm-breakdown{display:grid;gap:12px;margin:16px 0;grid-template-columns:repeat(4,minmax(0,1fr))}
+.vm-kpis button{display:grid;justify-content:start;text-align:left;border-radius:18px;padding:18px;gap:4px;color:#78623b}
+.vm-kpis button b{font-size:clamp(20px,2.6vw,30px);color:#302511;font-variant-numeric:tabular-nums}
+.vm-kpis button:first-child{background:linear-gradient(120deg,#ffe787,#ffce31)}
+.vm-breakdown{grid-template-columns:1.2fr 1fr}
+.vdesk .vm-breakdown .desk-card:nth-child(2){margin:0}
+.vm-bars{max-height:230px;overflow:auto}
+.vm-bars button{display:grid;grid-template-columns:90px 1fr 80px;border:0;padding:0;text-align:left;width:100%;font-size:12px;min-height:28px}
+.vm-bars i{height:10px;background:#f0b525;border-radius:5px}
+.vm-bars b{text-align:right}
+.vm-records .line select{max-width:190px}
+.vm-records label.line{flex-wrap:nowrap}
+.vm-grid{overflow:auto;margin:14px 0}
+.vm-grid table{width:100%;text-align:left;white-space:nowrap;border-collapse:collapse;font-size:13px}
+.vm-grid td,.vm-grid th{padding:10px 14px;border-bottom:1px solid var(--edge)}
+.vm-grid th{background:#fbf8ed}
+.vm-grid td p{font-size:12px}
+.vm-credit{margin:auto;width:min(480px,94%);border:0;background:transparent;color:inherit}
+.vm-credit::backdrop{background:#25170880}
+.vdesk .vm-credit .editor{margin:0;width:100%}
+.vdesk .ad-tag{background:#fff1b8;border-radius:6px;color:#744f03;padding:3px 6px;font-size:11px}
+.vdesk .urgent{border-left:4px solid #eca80d;background:#fff8d8}
+@media(max-width:750px){.vm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.vm-breakdown{grid-template-columns:1fr}.vdesk .vm-insights .desk-card{padding:14px}.vm-kpis button{padding:12px}.vdesk nav button{padding:8px 12px}}
+.vm-wait{display:flex;overflow:auto;gap:8px;padding:0 0 14px}
+.vdesk .vm-wait button{background:#fff1af;border-color:#ebca50}

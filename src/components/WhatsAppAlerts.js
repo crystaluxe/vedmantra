@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { FiMessageCircle } from "react-icons/fi";
 import { auth } from "@/lib/firebase";
 
-async function customerCall(op, data, expectedUid) {
+export async function customerCall(op, data, expectedUid) {
   await auth.authStateReady();
   if (expectedUid && auth.currentUser?.uid !== expectedUid) throw Error("Account changed");
   const token = await auth.currentUser?.getIdToken();

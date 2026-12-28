@@ -38,6 +38,7 @@ export default async function AdminChatsPage({ searchParams }) {
     astrologerName: chat.astrologer?.name || "Astrologer",
     userName: chat.user?.name || chat.user?.phone || "Customer",
     walletBalance: chat.user?.wallet?.balance || 0,
+    incoming: chat.status==="ACTIVE" && chat.messages[0]?.sender==="USER",
     liveOnly: chat.liveOnly,
         lastMessage: chat.liveOnly ? null : chat.messages[0] || null,
   }));

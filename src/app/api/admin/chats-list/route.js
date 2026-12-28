@@ -40,7 +40,8 @@ export async function GET() {
         walletBalance:
           chat.user?.wallet?.balance || 0,
 
-        liveOnly: chat.liveOnly,
+        incoming: chat.status==="ACTIVE" && chat.messages[0]?.sender==="USER",
+    liveOnly: chat.liveOnly,
         lastMessage: chat.liveOnly ? null : chat.messages[0] || null,
       })),
     });

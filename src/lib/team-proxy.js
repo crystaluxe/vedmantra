@@ -25,8 +25,8 @@ export async function forward(req, admin = false, homepageOrder) {
   const input = await req.json().catch(() => null);
   const ordering = admin && input?.op === "adminOrder";
   const allowed = admin
-    ? ["adminOrder", "adminRoster", "adminSave", "adminReport", "adminDecline"]
-    : ["partnerApply", "whatsappPreference"];
+    ? ["adminInsights", "adminCredit", "adminOrder", "adminRoster", "adminSave", "adminReport", "adminDecline"]
+    : ["checkoutStep", "partnerApply", "whatsappPreference"];
   if (!input || ![...general, ...allowed].includes(input.op))
     return json({ error: "Unavailable operation" }, 403);
   try {

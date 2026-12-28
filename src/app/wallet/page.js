@@ -1,5 +1,5 @@
 "use client";
-import { WhatsAppPrompt } from "@/components/WhatsAppAlerts";
+import { WhatsAppPrompt, customerCall } from "@/components/WhatsAppAlerts";
 import AccountShell, { MemberBanner } from "@/components/AccountShell";
 import { FiArrowRight } from "react-icons/fi";
 import { chatRequest } from "@/lib/chat-request";
@@ -117,6 +117,10 @@ export default function WalletPage() {
   };
 
   const handleRecharge = async (amount) => {
+    const attempt=window.crypto?.randomUUID?.();
+    const track=stage=>{
+      if(attempt)void customerCall("checkoutStep",{attempt,amount,channel:"Website",stage}).catch(()=>{});
+    };
     try {
       const user = getLoggedInUser();
 
@@ -125,9 +129,11 @@ export default function WalletPage() {
         return;
       }
 
+      track("Pack selected");
       const loaded = await loadRazorpay();
 
       if (!loaded) {
+        track("Load failed");
         await notify("Razorpay failed to load. Check internet connection.");
         return;
       }
@@ -137,12 +143,13 @@ export default function WalletPage() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ amount, userId:user.id }),
+        body: JSON.stringify({ amount, userId:user.id,attempt,channel:"Website" }),
       });
 
       const data = await res.json();
 
       if (!data.success) {
+        track("Order failed");
         await notify("Unable to create payment order");
         return;
       }
@@ -155,7 +162,10 @@ export default function WalletPage() {
         description: `Wallet Recharge ₹${amount}`,
         order_id: data.order.id,
 
+        modal:{ondismiss:()=>track("Cancelled")},
         handler: async function (response) {
+          track("Verifying");
+          try {
           const verifyRes = await chatRequest("/api/payment/verify", {
             method: "POST",
             headers: {
@@ -180,7 +190,12 @@ export default function WalletPage() {
             const returnChat = new URLSearchParams(window.location.search).get("chatSessionId");
             if (/^[1-9]\d*$/.test(returnChat || "")) window.location.href = `/chat/${returnChat}?resume=1`;
           } else {
+            track("Verification failed");
             await notify(verifyData.error || "Payment verification failed.");
+          }
+          }catch{
+            track("Verification failed");
+            await notify("Unable to verify. Check your wallet before trying again.");
           }
         },
 
@@ -198,8 +213,11 @@ export default function WalletPage() {
       trackMetaEvent("InitiateCheckout", amount);
 
       const paymentObject = new window.Razorpay(options);
+      paymentObject.on?.("payment.failed",()=>track("Failed"));
       paymentObject.open();
+      track("Checkout opened");
     } catch (error) {
+      track("Failed");
       console.error("RECHARGE_ERROR", error);
       await notify("Something went wrong while starting recharge.");
     }
@@ -254,7 +272,7 @@ export default function WalletPage() {
                     <p className="text-sm font-semibold text-[#2b1608]">
                       {txn.type === "DEBIT"
                         ? "Chat Deduction"
-                        : "Wallet Recharge"}
+                        : txn.razorpayOrderId?.startsWith("manual:") ? "Admin credit" : "Wallet Recharge"}
                     </p>
 
                     <p className="text-xs text-[#8a6a4a]">

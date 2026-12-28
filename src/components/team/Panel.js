@@ -14,6 +14,7 @@ import {
 import { auth } from "@/lib/firebase";
 import { SunSeal } from "../SolarArt";
 import { FiLogOut, FiMessageCircle, FiUsers, FiSun } from "react-icons/fi";
+import Insights from "./Insights";
 import Inbox from "./Inbox";
 import Roster from "./Roster";
 import "./panel.css";
@@ -120,7 +121,7 @@ function Login({ client, admin }) {
 function Workspace({ user, admin }) {
   const [session, setSession] = useState(null),
     [error, setError] = useState(""),
-    [tab, setTab] = useState(admin ? "team" : "chat"),
+    [tab, setTab] = useState(admin ? "overview" : "chat"),
     [busy, setBusy] = useState(false);
   const call = useCallback(
     async (op, data) => {
@@ -150,6 +151,21 @@ function Workspace({ user, admin }) {
   useEffect(() => {
     reload();
   }, [reload]);
+  const [waiting,setWaiting]=useState([]);
+  const [focus,setFocus]=useState("");
+  useEffect(()=>{
+    if(!admin||session?.role!=="admin")return;
+    let timer,stop=false;
+    async function refreshQueue(){
+      try{
+        const {chats}=await call("staffList",{attention:true});
+        if(!stop)setWaiting(chats);
+      }catch{if(!stop)setWaiting(null)}
+      if(!stop)timer=setTimeout(refreshQueue,8000);
+    }
+    refreshQueue();
+    return ()=>{stop=true;clearTimeout(timer)};
+  },[call,admin,session?.role]);
   async function apply(e) {
     e.preventDefault();
     setBusy(true);
@@ -231,20 +247,32 @@ function Workspace({ user, admin }) {
     <>
       {admin && (
         <nav>
+          <button aria-pressed={tab==="overview"} onClick={()=>setTab("overview")}>Overview</button>
           <button aria-pressed={tab === "team"} onClick={() => setTab("team")}>
             <FiUsers />
             Astrologers
           </button>
-          <button aria-pressed={tab === "chat"} onClick={() => setTab("chat")}>
+          <button aria-pressed={tab === "chat"} onClick={() => {setFocus("");setTab("chat")}}>
             <FiMessageCircle />
-            Inbox
+            Inbox {waiting?.length || ""}
           </button>
         </nav>
       )}
-      {tab === "team" ? (
+      {admin&&!waiting&&<p role="alert">Queue unavailable. Reconnecting…</p>}
+      {admin&&waiting?.length>0&&<div className="vm-wait">
+        {Object.values(waiting.reduce((groups,c)=>{
+          const id=c.canonical||c.astrologerId;
+          const row=groups["a"+id]??={id,name:c.name,q:0,m:0};
+          if(c.status==="QUEUED")row.q++;else row.m++;
+          return groups;
+        },{})).map(p=><button key={p.id} onClick={()=>{setFocus(String(p.id));setTab("chat")}}>
+          {p.name} · {p.q} waiting · {p.m} to reply
+        </button>)}
+      </div>}
+      {tab==="overview"?<Insights call={call}/>:tab === "team" ? (
         <Roster call={call} />
       ) : (
-        <Inbox call={call} admin={admin} />
+        <Inbox key={focus} focus={focus} call={call} admin={admin} />
       )}
     </>
   );

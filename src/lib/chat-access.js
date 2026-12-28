@@ -3,7 +3,7 @@ import { getApps, initializeApp } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
 import { ownsChat } from "./live-chat";
 
-export async function verifiedCustomer(request) {
+export async function verifiedPhone(request) {
   const fail = status => Response.json({success:false,error:"Sign in with the consultation account."},
     {status,headers:{"Cache-Control":"no-store"}});
   const token = request.headers.get("authorization")?.match(/^Bearer (\S+)$/)?.[1];
@@ -16,6 +16,13 @@ export async function verifiedCustomer(request) {
     phone = decoded.phone_number;
     if (!phone || decoded.firebase.sign_in_provider !== "phone") return fail(401);
   } catch { return fail(401); }
+  return phone;
+}
+
+export async function verifiedCustomer(request) {
+  const phone=await verifiedPhone(request);
+  if(phone instanceof Response)return phone;
+  const fail=status=>Response.json({success:false,error:"Use the consultation account."},{status});
   const owner = await prisma.user.findUnique({where:{phone},select:{id:true}});
   if (!owner) return fail(403);
   return owner;

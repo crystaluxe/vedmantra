@@ -1,21 +1,17 @@
 import { prisma } from "@/lib/prisma";
+import { verifiedPhone } from "@/lib/chat-access";
+
+export async function GET(request) {
+  const phone=await verifiedPhone(request);
+  if(phone instanceof Response)return phone;
+  const user=await prisma.user.findUnique({where:{phone},include:{wallet:true}});
+  return Response.json({user},{status:user?200:404,headers:{"Cache-Control":"private, no-store"}});
+}
 
 export async function POST(request) {
   try {
-    const { uid, phone } = await request.json();
-
-    if (!phone) {
-      return Response.json(
-        {
-          success: false,
-          error: "Phone number required",
-        },
-        {
-          status: 400,
-        }
-      );
-    }
-
+    const phone=await verifiedPhone(request);
+    if(phone instanceof Response)return phone;
     let user = await prisma.user.findFirst({
       where: {
         phone,
@@ -52,7 +48,7 @@ export async function POST(request) {
     return Response.json(
       {
         success: false,
-        error: error.message,
+        error: "Unable to complete login.",
       },
       {
         status: 500,

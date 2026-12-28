@@ -1,4 +1,6 @@
 "use client";
+import {signOut} from "firebase/auth";
+import {auth} from "@/lib/firebase";
 import WhatsAppAlerts from "@/components/WhatsAppAlerts";
 import AccountShell, { MemberBanner } from "@/components/AccountShell";
 import { FiArrowRight, FiCreditCard, FiEdit2, FiMessageCircle, FiLogOut, FiSun, FiHelpCircle } from "react-icons/fi";
@@ -91,9 +93,15 @@ export default function ProfilePage() {
     await notify("Your profile has been updated.", { tone: "success", title: "Profile saved" });
   }
 
-  function handleLogout() {
-    localStorage.removeItem("astro-user");
-    router.push("/login");
+  async function handleLogout() {
+    try {
+      localStorage.removeItem("vm-customer-session");
+      await signOut(auth);
+      localStorage.removeItem("astro-user");
+      window.location.replace("/login");
+    } catch {
+      await notify("Could not sign out. Please try again.");
+    }
   }
 
   const name = user?.name || "Vedmantra User";

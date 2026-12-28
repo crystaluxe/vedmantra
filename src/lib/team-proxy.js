@@ -1,5 +1,6 @@
 // The mobile service authenticates every operation and checks the assignment again on writes.
 const general = [
+  "intake",
   "panelSession",
   "staffProfiles",
   "staffAvailability",

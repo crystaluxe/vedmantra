@@ -2,7 +2,7 @@
 import { metric } from "@/lib/metrics";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { signInWithPhoneNumber, RecaptchaVerifier } from "firebase/auth";
+import { indexedDBLocalPersistence, browserLocalPersistence, setPersistence, signInWithPhoneNumber, RecaptchaVerifier } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { WhatsAppPrompt } from "@/components/WhatsAppAlerts";
 import LoginView from "@/components/LoginView";
@@ -88,6 +88,8 @@ export default function LoginPage() {
         return;
       }
 
+      await setPersistence(auth,indexedDBLocalPersistence)
+        .catch(()=>setPersistence(auth,browserLocalPersistence));
       const appVerifier = await setupRecaptcha();
 
       const result = await signInWithPhoneNumber(
@@ -160,13 +162,7 @@ export default function LoginPage() {
 
       const dbRes = await fetch("/api/auth/firebase-login", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          uid: firebaseUser.uid,
-          phone: firebaseUser.phoneNumber,
-        }),
+        headers: {Authorization:"Bearer "+await firebaseUser.getIdToken()},
       });
 
       const dbData = await dbRes.json();
@@ -176,6 +172,7 @@ export default function LoginPage() {
         return;
       }
 
+      localStorage.setItem("vm-customer-session",firebaseUser.uid);
       localStorage.setItem("astro-user", JSON.stringify(dbData.user));
       if(dbData.created)metric("sign_up",{method:"phone"});
       setVerified(dbData);

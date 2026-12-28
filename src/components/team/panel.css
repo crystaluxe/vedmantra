@@ -439,3 +439,11 @@
  .vdesk .ops-values{grid-template-columns:repeat(2,1fr)}
  .vdesk dialog.crm-sheet{padding:14px}
 }
+
+.vdesk .vm-birth {background:#fff9df;padding:8px 12px;border-radius:14px}
+.vdesk .vm-birth span {font-size:12px;color:#72541d}
+.vdesk .vm-birth button {font-size:13px;min-height:36px;padding:6px 12px}
+.vdesk .vm-birth dialog {color:var(--ink);margin:auto;width:min(94vw,460px);max-height:88dvh;overflow:auto;overscroll-behavior:contain;padding:20px;border:1px solid #ead698;background:white;border-radius:22px}
+.vdesk .vm-birth dialog::backdrop {background:#271a0a80}
+.vdesk .vm-birth dialog .line {margin:10px 0;flex-wrap:wrap}
+.vdesk .vm-birth dialog label {display:grid;margin:10px 0}

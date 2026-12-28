@@ -3,6 +3,7 @@ import "./solar.css";
 import "./member.css";
 import PublicScripts from "@/components/PublicScripts";
 import { Poppins, Raleway } from "next/font/google";
+import CustomerSession from "@/components/CustomerSession";
 import PWAInstall from "@/components/PWAInstall";
 import SiteNavigation from "@/components/SiteNavigation";
 import DialogProvider from "@/components/DialogProvider";
@@ -51,7 +52,7 @@ export default function RootLayout({ children }) {
         <DialogProvider>
         <PWAInstall />
         <SiteNavigation />
-        {children}
+        <CustomerSession>{children}</CustomerSession>
         </DialogProvider>
 
         <PublicScripts/>

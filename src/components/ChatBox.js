@@ -1,6 +1,8 @@
 "use client";
 import { metric } from "@/lib/metrics";
 import { chatRequest } from "@/lib/chat-request";
+import ChatIntake from "./ChatIntake";
+import ChartMessage from "./ChartMessage";
 import LiveNotice from "./LiveNotice";
 import { useRoomLifetime } from "./LiveNotice";
 import { lowBalance } from "@/lib/live-chat";
@@ -77,6 +79,7 @@ export default function ChatBox({
     }finally{setBusy(false);fetchStatus();}
   };
 
+  const [offerIntake,setOfferIntake]=useState(initialStatus==="QUEUED");
   const chatQueued = String(chatStatus || "").toUpperCase() === "QUEUED";
 
   useEffect(() => {
@@ -106,6 +109,7 @@ export default function ChatBox({
       return;
     }
     if (chatQueued) {
+      setOfferIntake(true);
       setSeconds(0);
       return;
     }
@@ -568,6 +572,7 @@ export default function ChatBox({
           </div>
         </div>
 
+        {offerIntake && !chatEnded && !holding && !chatPaused && <ChatIntake key={chatSessionId} id={chatSessionId}/>}
         {messages.length === 0 && !chatEnded && (
           <div className="flex justify-start">
             <div className="max-w-[76%] bg-white text-[#21150F] rounded-2xl rounded-tl-md px-3 py-2 shadow-sm border border-[#EFE7DD]">
@@ -606,9 +611,9 @@ export default function ChatBox({
                     : "bg-white border-[#EFE7DD] text-[#21150F] rounded-2xl rounded-tl-md"
                 } ${msg.pending ? "opacity-70" : ""}`}
               >
-                <p className="text-[13.5px] leading-5 break-words">
-                  {msg.message}
-                </p>
+                <div className="text-[13.5px] leading-5 break-words">
+                  {isUser?msg.message:<ChartMessage body={msg.message}/>}
+                </div>
 
                 <div className="flex justify-end items-center gap-1 mt-0.5">
                   <span className="text-[9px] text-[#9B8A7A]">

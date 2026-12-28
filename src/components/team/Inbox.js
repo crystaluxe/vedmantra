@@ -1,3 +1,5 @@
+import BirthChart from "./BirthChart";
+import ChartMessage from "../ChartMessage";
 import WhatsAppAlerts from "../WhatsAppAlerts";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { FiMessageCircle, FiSend, FiPower } from "react-icons/fi";
@@ -14,7 +16,7 @@ function Room({ call, chat, back }) {
     follow = useRef(true),
     locked = useRef(false);
   const action = useCallback(
-    async (op, extra = {}) => {
+    async (op, extra = {}, chartReply = false) => {
       const writing = op !== "staffRead";
       if (locked.current) return;
       const turn = ++seq.current;
@@ -32,8 +34,8 @@ function Room({ call, chat, back }) {
         setRoom(result);
         if (writing) setError("");
         if (op === "staffSend") {
-          follow.current=true;setBody("");
-          retry.current = null;
+          follow.current=true;
+          if (!chartReply) { setBody(""); retry.current = null; }
         }
       } catch (e) {
         if (seq.current === turn) {
@@ -72,7 +74,7 @@ function Room({ call, chat, back }) {
       retry.current = { body, key: crypto.randomUUID() };
     action("staffSend", retry.current);
   }
-  const active = room && !room.queued && !room.ended && !room.recharging;
+  const active = room && !room.queued && !room.ended && !room.recharging && !room.paused;
   return (
     <article className="desk-card room">
       <div className="line">
@@ -106,10 +108,14 @@ function Room({ call, chat, back }) {
           ].join(" · ")}
         </details>
       )}
+      {room?.intake && !room.ended && <BirthChart
+        key={JSON.stringify(room.intake)} intake={room.intake}
+        active={active} busy={busy} messages={room.messages}
+        send={data=>action("staffSend",data,true)} />}
       <div ref={log} onScroll={({currentTarget:t})=>{follow.current=t.scrollHeight-t.scrollTop-t.clientHeight<48}} className="thread" role="log">
         {room?.messages.map((m) => (
           <div key={m.id} className={m.role === "advisor" ? "mine" : ""}>
-            {m.body}
+            {m.role==="advisor"?<ChartMessage body={m.body}/>:m.body}
             <time>
               {new Date(m.at).toLocaleTimeString("en-IN", {
                 hour: "numeric",

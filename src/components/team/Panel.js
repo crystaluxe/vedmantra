@@ -5,7 +5,7 @@ import { initializeApp, getApps } from "firebase/app";
 import {
   getAuth,
   RecaptchaVerifier,
-  browserSessionPersistence,
+  browserLocalPersistence,
   setPersistence,
   signInWithPhoneNumber,
   onAuthStateChanged,
@@ -272,7 +272,7 @@ export default function Panel({ admin, delegated=false }) {
       getApps().find((a) => a.name === name) ||
         initializeApp(auth.app.options, name),
     );
-    setPersistence(service, browserSessionPersistence)
+    setPersistence(service, browserLocalPersistence)
       .then(() => {
         if (active) {
           setClient(service);
@@ -285,6 +285,18 @@ export default function Panel({ admin, delegated=false }) {
       stop?.();
     };
   }, [admin]);
+  async function logout(){
+    try {
+      if(admin && !delegated){
+        const result=await fetch("/admin/logout",{method:"POST",headers:{"x-desk-logout":"1"}});
+        if(!result.ok)throw Error();
+      }
+    } catch {
+      window.alert("The browser may remember the dashboard password. Clear site data on shared devices.");
+    } finally {
+      await signOut(client);
+    }
+  }
   return (
     <main className="vdesk">
       <header>
@@ -293,14 +305,14 @@ export default function Panel({ admin, delegated=false }) {
           Vedmantra <small>{admin ? "Admin" : "Partner"}</small>
         </div>
         {user && (
-          <button onClick={() => signOut(client)}>
+          <button onClick={logout}>
             <FiLogOut /> Sign out
           </button>
         )}
       </header>
       <section>
         {failed ? (
-          "Enable session storage and reload."
+          "Allow site storage and reload to stay signed in."
         ) : user === undefined ? (
           "Connecting…"
         ) : user ? (

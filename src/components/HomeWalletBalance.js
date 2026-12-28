@@ -63,7 +63,11 @@ export default function HomeWalletBalance() {
 
     const interval = setInterval(fetchWallet, 5000);
 
-    return () => clearInterval(interval);
+    window.addEventListener("vm-customer-ready",fetchWallet);
+    return () => {
+      window.removeEventListener("vm-customer-ready",fetchWallet);
+      clearInterval(interval);
+    };
   }, []);
 
   return isSignedIn

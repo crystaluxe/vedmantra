@@ -1,6 +1,9 @@
+import {metaEvent} from "./meta.js";
 // Only fixed event names, amounts and verified order references leave the app.
 export function metric(name, fields={}, once) {
   if(typeof window==="undefined")return;
+  if(name==="sign_up")metaEvent("CompleteRegistration");
+  if(name==="checkout_opened")metaEvent("InitiateCheckout",Number(fields.value));
   try {
     const key="vm:ga:"+name+":"+once;
     if(once && localStorage.getItem(key))return;
@@ -14,6 +17,7 @@ export function receipts(list) {
   for(const {id,amount} of list || []) {
     if(!/^order_[a-zA-Z0-9]+$/.test(id)||!(amount>0))continue;
     const money={value:Number(amount),currency:"INR"};
+    metaEvent("Purchase",money.value,id);
     metric("wallet_recharge",money,id);
     metric("purchase",{...money,transaction_id:id,items:[{item_id:"wallet",item_name:"Wallet recharge",price:Number(amount),quantity:1}]},id);
   }

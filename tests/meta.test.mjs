@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {metaEvent,eligible} from '../src/lib/meta.js';
+import {metric,checkoutTracker,receipts} from '../src/lib/metrics.js';
+const root="https://vedmantra.one";
+test("private and staff URLs are excluded",()=>{
+  for(const path of ["/admin","/partner/desk","/chat","/profile","/kundli","/wallet?chatSessionId=42","/?phone=123","/#secret","/login?next=/astrologer/1"])
+    assert.equal(eligible(root+path),false,path);
+  assert.ok(eligible(root+"/?utm_source=facebook&fbclid=test123"));
+});
+test("consenting customer funnel only counts newly credited, unique INR receipts",()=>{
+  const store=new Map();
+  globalThis.localStorage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)};
+  globalThis.document={referrer:"",createElement:()=>({}),head:{appendChild(){}}};
+  globalThis.window={location:new URL(root),navigator:{}};
+  metaEvent("PageView");
+  assert.equal(window.fbq,undefined);
+  store.set("vm:meta-ads:v1","on");
+  metaEvent("PageView");
+  window.location=new URL(root+"/login");
+  metric("sign_up",{phone:"hidden"});
+  window.location=new URL(root+"/wallet");
+  const checkout=checkoutTracker(200);
+  for(const stage of ["Pack selected","Checkout opened","Checkout opened","Failed","Cancelled"])checkout(stage);
+  receipts([]);
+  receipts([{id:"bad",amount:100},{id:"order_2",amount:0}]);
+  const paid=[{id:"order_1",amount:200,phone:"hidden"}];
+  receipts(paid);receipts(paid);
+  window.navigator.globalPrivacyControl=true;
+  metaEvent("PageView");
+  window.navigator.globalPrivacyControl=false;
+  document.referrer=root+"/chat";
+  metaEvent("PageView");
+  document.referrer="";
+  metaEvent("chat_conversion");
+  store.set("vm:meta-ads:v1","off");
+  metaEvent("PageView");
+  const calls=window.fbq.queue.map(a=>Array.from(a));
+  assert.deepEqual(calls.slice(2).map(a=>a[2]),["PageView","CompleteRegistration","InitiateCheckout","Purchase"]);
+  assert.deepEqual(calls.at(-1),["trackSingle","2284167042132134","Purchase",{value:200,currency:"INR"},{eventID:"order_1"}]);
+  assert.ok(!JSON.stringify(calls).includes("hidden"));
+  delete globalThis.window;delete globalThis.document;delete globalThis.localStorage;
+});

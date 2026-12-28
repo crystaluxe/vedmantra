@@ -1,3 +1,4 @@
+import AdChoice from "@/components/AdChoice";
 export default function PrivacyPolicyPage() {
   return (
     <div className="min-h-screen vm-policy text-[#281e0d] px-6 py-16">
@@ -45,6 +46,9 @@ export default function PrivacyPolicyPage() {
             personal information.
           </p>
 
+          <h2 className="text-xl text-[#342103]">Advertising on the website</h2>
+          <p>With your permission, Meta receives browser and device identifiers, IP address, page URLs and conversion events for ad attribution and audience measurement. This choice is separate from WhatsApp alerts. Turning it off stops future Pixel events in this browser.</p>
+          <AdChoice/>
           <h2 className="text-xl text-[#342103]">Third Party Services</h2>
 
           <p>

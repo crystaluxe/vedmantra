@@ -112,15 +112,6 @@ export default function WalletPage() {
     });
   };
 
-  const trackMetaEvent = (eventName, amount) => {
-    if (typeof window !== "undefined" && window.fbq) {
-      window.fbq("track", eventName, {
-        value: amount,
-        currency: "INR",
-      });
-    }
-  };
-
   const handleRecharge = async (amount) => {
     const attempt=window.crypto?.randomUUID?.();
     const analytics=checkoutTracker(amount);
@@ -191,7 +182,6 @@ export default function WalletPage() {
 
           if (verifyData.success) {
             receipts(verifyData.receipts);
-            trackMetaEvent("Purchase", amount);
             if(returnUrl.includes("?return=1")){window.location.replace(returnUrl);return;}
             await notify("Your wallet balance has been updated.", { tone: "success", title: "Recharge successful" });
             fetchWallet();
@@ -218,7 +208,6 @@ export default function WalletPage() {
         },
       };
 
-      trackMetaEvent("InitiateCheckout", amount);
 
       const paymentObject = new window.Razorpay(options);
       paymentObject.on?.("payment.failed",()=>track("Failed"));

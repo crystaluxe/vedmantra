@@ -1,131 +1,62 @@
-import {portrait} from "@/lib/portrait.mjs";
+import { Suspense } from "react";
+import { FiArrowLeft, FiBookOpen, FiMessageCircle, FiStar } from "react-icons/fi";
+import { portrait } from "@/lib/portrait.mjs";
+import { profileFor } from "@/lib/advisor-profiles.mjs";
+import { directory, completedConsultations } from "@/lib/consultants";
 import RouteLink from "@/components/RouteLink";
-import { directory } from "@/lib/consultants";
 import StartChatButton from "@/components/StartChatButton";
+import "./profile.css";
 
-export default async function AstrologerProfilePage({ params }) {
-  const resolvedParams = await params;
-  const astrologerId = Number(resolvedParams.id);
+async function Completed({id}) {
+  const count = await completedConsultations(id);
+  if (count == null || count < 1) return null;
+  return <span><FiMessageCircle/>{count.toLocaleString("en-IN")} completed {count===1?"chat":"chats"}</span>;
+}
 
-  const astrologer = (await directory()).find(person=>person.id===astrologerId);
+export default async function AstrologerProfilePage({params}) {
+  const id = Number((await params).id);
+  const advisor = (await directory()).find(person => person.id === id);
+  if (!advisor) return <main className="vm-panel text-center">
+    <h1 className="text-2xl font-bold">Astrologer not found</h1>
+    <RouteLink href="/#astrologers">Browse astrologers</RouteLink>
+  </main>;
 
-  if (!astrologer) {
-    return (
-      <main className="min-h-screen flex items-center justify-center bg-[#F7EFE4]">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold">Astrologer Not Found</h1>
-
-          <RouteLink
-            href="/"
-            className="inline-block mt-4 px-6 py-3 rounded-xl bg-[#24110A] text-white"
-          >
-            Go Home
-          </RouteLink>
-        </div>
-      </main>
-    );
-  }
-
-
-  return (
-    <main
-      className="vm-panel vm-advisor min-h-screen bg-[#F7EFE4] text-[#1F130D]"
-    >
-      <div className="max-w-md mx-auto min-h-screen bg-gradient-to-br from-[#FFF8EF] via-[#F7E9D9] to-[#EED8BE]">
-        <div className="relative h-[360px] overflow-hidden">
-          <img
-            src={portrait(astrologer.image, 960)} decoding="async"
-            alt={astrologer.name}
-            className="w-full h-full object-cover"
-          />
-
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1A0E09] via-[#1A0E0920] to-transparent" />
-
-          <div className="absolute top-5 left-4">
-            <RouteLink
-              href="/"
-              className="w-11 h-11 rounded-full bg-white/25 backdrop-blur-xl border border-white/30 flex items-center justify-center text-white text-xl"
-            >
-              ←
-            </RouteLink>
-          </div>
-
-          <div className="absolute bottom-5 left-5 right-5 text-white">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-[#E5C8B2] font-semibold">
-                  Astrologer
-                </p>
-
-                <h1 className="text-4xl font-extrabold tracking-[-0.04em] mt-1">
-                  {astrologer.name}
-                </h1>
-              </div>
-
-              <div
-                className={`px-3 py-1 rounded-full text-sm font-bold shadow-lg ${
-                  astrologer.online
-                    ? "bg-green-500 text-white"
-                    : "bg-red-500 text-white"
-                }`}
-              >
-                {astrologer.online ? "Online" : "Offline"}
-              </div>
-            </div>
-
-            <p className="text-[#E9D4C6] mt-3 text-sm leading-6">
-              {astrologer.skills}
-            </p>
-          </div>
-        </div>
-
-        <div className="px-4 -mt-7 relative z-20 pb-40 md:pb-6">
-          <div className="bg-white/45 backdrop-blur-2xl border border-white/60 rounded-[34px] p-5 shadow-2xl">
-            <div className="grid grid-cols-2 gap-3">
-              <div className="bg-white/50 rounded-2xl p-3 border border-white/60">
-                <p className="text-2xl font-extrabold">
-                  {astrologer.rating}
-                </p>
-
-                <p className="text-xs text-[#7A5A45] font-bold mt-1">
-                  Rating
-                </p>
-              </div>
-
-              <div className="bg-white/50 rounded-2xl p-3 border border-white/60">
-                <p className="text-2xl font-extrabold">₹{astrologer.price}</p>
-
-                <p className="text-xs text-[#7A5A45] font-bold mt-1">
-                  Per Min
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-6">
-              <p className="text-xs uppercase tracking-[0.22em] text-[#8A5A35] font-bold mb-3">
-                About
-              </p>
-
-              <p className="text-[15px] leading-7 text-[#5F483A] font-medium">
-                {astrologer.qualification || astrologer.skills}
-              </p>
-            </div>
-
-          </div>
-          <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-md border-t border-[#E9D9C4] bg-[#FFF9F0]/95 px-4 py-3 shadow-[0_-6px_24px_rgba(74,16,42,.08)] backdrop-blur-lg md:sticky md:bottom-0 md:mt-8 md:rounded-3xl md:border">
-            {astrologer.online ? (
-              <StartChatButton rate={astrologer.price} astrologerId={astrologer.id} />
-            ) : (
-              <button
-                disabled
-                className="w-full py-4 rounded-2xl bg-gray-400 text-white font-semibold shadow-xl text-lg cursor-not-allowed"
-              >
-                Currently Offline
-              </button>
-            )}
-          </div>
-        </div>
+  const copy = profileFor(advisor);
+  const skills = advisor.skills?.split(",").map(s=>s.trim()).filter(Boolean) || [];
+  return <main className="vm-panel vm-advisor">
+    <div className="mx-auto">
+      <div className="vm-portrait">
+        {advisor.image && <img src={portrait(advisor.image,960)} alt={advisor.name} fetchPriority="high"/>}
+        <RouteLink href="/#astrologers" aria-label="Back to astrologers"><FiArrowLeft/></RouteLink>
+        <span data-online={!!advisor.online}>{advisor.online ? "Online" : "Offline"}</span>
       </div>
-    </main>
-  );
+      <article className="vm-bio">
+        <p className="vm-kicker">Vedmantra astrologer</p>
+        <h1>{advisor.name}</h1>
+        <div className="vm-figures">
+          {advisor.rating>0 && advisor.rating<=5 && <span><FiStar/>{Number(advisor.rating).toFixed(1)} / 5</span>}
+          <Suspense fallback={null}><Completed id={id}/></Suspense>
+          <span>₹{advisor.price}/min</span>
+        </div>
+        <ul aria-label="Specialties">{skills.map((s,i)=><li key={i}>{s}</li>)}</ul>
+        {copy && <>
+          <h2>{copy.focus}</h2>
+          <p>{copy.about}</p>
+        </>}
+        {advisor.qualification && <p className="vm-credential"><FiBookOpen/> {advisor.qualification}</p>}
+        {copy && <>
+          <aside>
+            <h3><FiMessageCircle/> A question you could ask</h3>
+            <blockquote>“{copy.question}”</blockquote>
+          </aside>
+          <p className="vm-prep"><strong>Before your chat</strong> {copy.tip}</p>
+        </>}
+        <div className="vm-consult">
+          {advisor.online
+            ? <StartChatButton rate={advisor.price} astrologerId={advisor.id}/>
+            : <button disabled className="w-full py-4 rounded-2xl bg-stone-200 font-semibold">Currently offline</button>}
+        </div>
+      </article>
+    </div>
+  </main>;
 }

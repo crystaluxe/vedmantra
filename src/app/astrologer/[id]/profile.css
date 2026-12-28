@@ -1,0 +1,31 @@
+.vm-panel.vm-advisor>div:first-child{align-items:start;gap:clamp(22px,3vw,42px);grid-template-columns:40% minmax(0,1fr)}
+.vm-advisor>div>.vm-portrait:first-child{position:sticky;top:98px;height:auto;min-height:0;aspect-ratio:4/5;overflow:hidden;background:linear-gradient(135deg,#fae6a3,#fffbec)}
+.vm-portrait img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.vm-portrait a,.vm-portrait span{position:absolute;top:16px;display:flex;align-items:center;background:#fffef8f5;border-radius:30px;box-shadow:0 3px 12px #20100015}
+.vm-portrait a{left:16px;padding:12px;font-size:20px}
+.vm-portrait span{right:16px;font-size:13px;font-weight:600;gap:7px;padding:8px 14px}
+.vm-portrait span:before{content:"";width:9px;height:9px;border-radius:50%;background:#978d82}
+.vm-portrait span[data-online=true]:before{background:#189750}
+.vm-bio{min-width:0;padding-top:6px;overflow-wrap:anywhere}
+.vm-bio h1,.vm-bio h2{font-family:var(--font-heading),sans-serif;font-weight:750;letter-spacing:-.035em;line-height:1.14;text-wrap:balance}
+.vm-bio h1{font-size:clamp(29px,3vw,40px);margin:10px 0 15px}
+.vm-bio h2{font-size:23px;margin-bottom:10px}
+.vm-bio p:not(.vm-kicker){font-size:15px;line-height:1.72;color:#554832}
+.vm-figures,.vm-figures span,.vm-bio ul,.vm-bio h3{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.vm-figures{gap:8px 20px;font-size:14px;font-weight:600}
+.vm-figures svg,.vm-bio h3 svg{color:#996000;fill:#ffdc52;font-size:17px}
+.vm-bio ul{margin:16px 0 23px}
+.vm-bio li{font-size:12px;font-weight:500;padding:6px 12px;border-radius:20px;border:1px solid #eadcb6;background:#fff}
+.vm-bio aside{background:linear-gradient(110deg,#fff2b8,#fff9dd);border-radius:18px;padding:18px 20px;margin:18px 0 14px}
+.vm-bio h3{color:#825000;font-size:13px;font-weight:600}
+.vm-bio blockquote{margin-top:8px;font:20px/1.4 Georgia,serif}
+.vm-bio .vm-prep strong{display:block;color:#352610}
+.vm-credential{margin-top:12px}
+.vm-credential svg{display:inline}
+.vm-consult{position:sticky;bottom:0;background:#fffef8;padding:14px 0 4px;margin-top:8px;z-index:4}
+@media(max-width:767px){
+  .vm-panel.vm-advisor>div:first-child{display:block}
+  .vm-advisor>div>.vm-portrait:first-child{position:relative;top:auto;aspect-ratio:auto;height:clamp(230px,65vw,325px)}
+  .vm-bio{padding:6px 6px 0}
+  .vm-consult{position:fixed;bottom:calc(70px + env(safe-area-inset-bottom));left:0;right:0;margin:auto;max-width:480px;padding:10px 16px;box-shadow:0 -6px 15px #543a0010}
+}

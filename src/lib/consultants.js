@@ -36,3 +36,23 @@ export async function publicDirectory() {
   }
   return flight;
 }
+
+// Follow the same eligibility rule as customer feedback. Count a session once,
+// including private chats whose messages have already been discarded.
+export async function completedConsultations(id) {
+  try {
+    const [row] = await prisma.$queryRaw`
+      SELECT count(*)::int AS completed FROM "ChatSession" c
+      LEFT JOIN mobile.roster r ON r.id=c."astrologerId"
+      WHERE c."astrologerId"=${id}::int AND c.status='ENDED'
+        AND c.id > COALESCE(r.since_id,0)
+        AND NOT EXISTS (SELECT 1 FROM mobile.past_sessions h WHERE h.session_id=c.id AND h.automated)
+        AND (EXISTS (SELECT 1 FROM mobile.reply_ids i WHERE i.session_id=c.id)
+          OR EXISTS (SELECT 1 FROM "ChatMessage" m WHERE m."chatSessionId"=c.id
+                     AND m.sender IN ('ADMIN','ASTROLOGER')))`;
+    return row.completed;
+  } catch (error) {
+    console.warn("Advisor count unavailable", error.code);
+    return null;
+  }
+}

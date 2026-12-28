@@ -19,10 +19,12 @@ export async function serializable(db, operation) {
   }
 }
 
-export async function beginConsultation(db, { userId, astrologerId }, now = new Date()) {
+export async function beginConsultation(db, { userId, astrologerId, rate }, now = new Date()) {
   return serializable(db, async (tx) => {
+    await tx.$queryRaw`SELECT id FROM "Astrologer" WHERE id=${astrologerId} FOR SHARE`;
     const astrologer = await tx.astrologer.findUnique({ where: { id: astrologerId } });
     if (!astrologer || !astrologer.online) return { success: false, error: "Astrologer is unavailable", httpStatus: 400 };
+    if (rate !== undefined && rate !== astrologer.price) return { success:false,error:"Rate changed. Refresh this page to see the current price.",httpStatus:409 };
     const user = await tx.user.findUnique({ where: { id: userId }, include: { wallet: true, _count: { select: { chatSessions: true } } } });
     if (!user) return { success: false, error: "User not found", httpStatus: 404 };
     const existing = await tx.chatSession.findFirst({ where: { userId, astrologerId, status: { in: ["ACTIVE", "QUEUED", "PAUSED_FREE", "RECHARGING"] } } });
@@ -73,7 +75,11 @@ export async function billConsultation(db, chatSessionId, { now = new Date(), re
     const wallet = chat.user?.wallet;
     if (!wallet) return { success: false, error: "Wallet not found" };
     const plan = billingPlan(chat, wallet.balance, chat.astrologer.price, now, resume);
-    if (plan.result.deducted) await tx.wallet.update({ where: { id: wallet.id }, data: { balance: { decrement: plan.result.deducted } } });
+    if (plan.result.deducted) {
+      await tx.wallet.update({ where: { id: wallet.id }, data: { balance: { decrement: plan.result.deducted } } });
+      const cursor = +new Date(chat.lastDeductedAt || chat.startedAt);
+      await tx.$executeRaw`SELECT mobile.record_minutes(${chat.id}::integer, ${cursor}::bigint, ${plan.result.deducted}::integer)`;
+    }
     if (plan.update) await tx.chatSession.update({ where: { id: chat.id }, data: plan.update });
     return plan.result;
   });

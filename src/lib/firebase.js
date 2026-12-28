@@ -10,7 +10,7 @@ const firebaseConfig = {
   appId: "1:649288027186:web:379c940bddd36ec8c8402b",
 };
 
-const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const app = getApps().find(app=>app.name==="[DEFAULT]") || initializeApp(firebaseConfig);
 
 export const auth = getAuth(app);
 export { RecaptchaVerifier };

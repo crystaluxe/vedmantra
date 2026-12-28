@@ -5,7 +5,7 @@ import { useSiteDialog } from "@/components/DialogProvider";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-export default function StartChatButton({ astrologerId }) {
+export default function StartChatButton({ astrologerId, rate }) {
   const { notify, confirm: confirmDialog } = useSiteDialog();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
@@ -49,7 +49,7 @@ export default function StartChatButton({ astrologerId }) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          astrologerId,
+          astrologerId, rate,
           userId: user.id,
         }),
       });

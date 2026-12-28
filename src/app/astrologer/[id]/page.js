@@ -112,7 +112,7 @@ export default async function AstrologerProfilePage({ params }) {
           </div>
           <div className="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-40 mx-auto max-w-md border-t border-[#E9D9C4] bg-[#FFF9F0]/95 px-4 py-3 shadow-[0_-6px_24px_rgba(74,16,42,.08)] backdrop-blur-lg md:sticky md:bottom-0 md:mt-8 md:rounded-3xl md:border">
             {astrologer.online ? (
-              <StartChatButton astrologerId={astrologer.id} />
+              <StartChatButton rate={astrologer.price} astrologerId={astrologer.id} />
             ) : (
               <button
                 disabled

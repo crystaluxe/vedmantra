@@ -1,0 +1,312 @@
+.vdesk {
+  --ink: #312613;
+  --honey: #ffda37;
+  --edge: #e9e2cf;
+  color: var(--ink);
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at top right, #fff3b0, transparent 53%), #fcfaf3;
+  font:
+    14px/1.55 var(--font-body),
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.vdesk header,
+.vdesk header > div,
+.vdesk .line,
+.vdesk nav,
+.vdesk button,
+.vdesk .total {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.vdesk header,
+.vdesk .line,
+.vdesk .total {
+  justify-content: space-between;
+}
+.vdesk header {
+  padding: 16px max(4%, (100% - 1140px)/2);
+  background: #fffef9df;
+  border-bottom: 1px solid var(--edge);
+}
+.vdesk header > div {
+  font: 700 23px var(--font-heading);
+}
+.vdesk .vm-seal {
+  width: 40px;
+  height: 40px;
+}
+.vdesk section {
+  width: min(1140px, 92%);
+  margin: auto;
+  padding: 30px 0 60px;
+}
+.vdesk h1,
+.vdesk h2 {
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+}
+.vdesk h1 {
+  font-size: clamp(24px, 4vw, 35px);
+  margin: 8px 0;
+}
+.vdesk h2 {
+  font-size: 22px;
+  margin: 5px 0;
+}
+.vdesk small {
+  color: #92600f;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+.vdesk p,
+.vdesk time {
+  color: #746851;
+  font-size: 13px;
+  margin: 5px 0;
+}
+.vdesk a {
+  text-decoration: underline;
+  color: #835103;
+}
+.vdesk button {
+  cursor: pointer;
+  border: 1px solid #ded7c4;
+  min-height: 43px;
+  border-radius: 25px;
+  background: white;
+  font-weight: 600;
+  padding: 9px 17px;
+  justify-content: center;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+.vdesk button:hover {
+  background: #fff5be;
+}
+.vdesk button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.vdesk button.gold,
+.vdesk .gold:hover {
+  background: var(--honey);
+  border-color: #f3c729;
+  box-shadow: 0 5px 15px #b48c1421;
+}
+.vdesk nav {
+  margin-bottom: 18px;
+  gap: 6px;
+}
+.vdesk nav button[aria-pressed="true"] {
+  color: #fff7c5;
+  background: var(--ink);
+  border-color: transparent;
+}
+.vdesk .desk-card {
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 22px;
+  box-shadow: 0 6px 22px #5d431208;
+  padding: 23px;
+  min-width: 0;
+}
+.vdesk .desk-card + .desk-card:not(.metrics *, .inbox *) {
+  margin-top: 15px;
+}
+.vdesk .entry,
+.vdesk .editor {
+  display: grid;
+  gap: 15px;
+  max-width: 680px;
+  margin: 12px auto;
+}
+.vdesk .entry {
+  max-width: 450px;
+  margin: 6vh auto;
+  padding: clamp(22px, 5vw, 40px);
+  background: linear-gradient(150deg, #fff6ce, white 38%);
+  box-shadow: 0 20px 75px #74520012;
+}
+.vdesk .entry > svg {
+  color: #b57913;
+}
+.vdesk input:not([type="checkbox"]),
+.vdesk select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  background: #fffef9;
+  color: var(--ink);
+  font-size: 16px;
+  border: 1px solid #ddd4be;
+  border-radius: 13px;
+  font-weight: 400;
+}
+.vdesk label {
+  font-weight: 600;
+  font-size: 13px;
+}
+.vdesk label input {
+  margin-top: 6px;
+  accent-color: #8f6300;
+}
+.vdesk .pair,
+.vdesk .metrics,
+.vdesk .person,
+.vdesk .inbox {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+.vdesk .metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 20px 0;
+}
+.vdesk .total {
+  background: #fff6cb;
+  padding: 15px;
+  border-radius: 13px;
+}
+.vdesk .row {
+  border-top: 1px solid #eee9dc;
+  margin-top: 16px;
+  padding-top: 15px;
+}
+.vdesk .person {
+  grid-template-columns: 2fr 1fr 1.15fr auto;
+  align-items: center;
+}
+.vdesk .on {
+  color: #19704b;
+  font-weight: 600;
+}
+.vdesk button.on {
+  background: #e6f9ec;
+  border-color: #95d2ac;
+}
+.vdesk [role="alert"],
+.vdesk .danger {
+  color: #9d3122;
+  background: #fff2ed;
+  border-radius: 12px;
+  padding: 12px;
+}
+.vdesk .inbox {
+  grid-template-columns: minmax(285px, 32%) 1fr;
+  margin-top: 21px;
+}
+.vdesk .inbox > * {
+  height: clamp(425px, 65dvh, 840px);
+  overflow: auto;
+}
+.vdesk aside select {
+  margin-bottom: 16px;
+}
+.vdesk button.conversation {
+  display: grid;
+  gap: 4px;
+  justify-content: stretch;
+  text-align: left;
+  width: 100%;
+  padding: 14px;
+  border-radius: 13px;
+  margin: 8px 0;
+  font-weight: 400;
+}
+.vdesk .conversation[aria-pressed="true"] {
+  border-color: #e6bf3c;
+  background: #fff8cf;
+}
+.vdesk .room,
+.vdesk .empty {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.vdesk .empty {
+  align-items: center;
+  justify-content: center;
+  color: #806016;
+  text-align: center;
+}
+.vdesk .thread {
+  flex: 1;
+  min-height: 115px;
+  overflow: auto;
+  background: #fcfaf2;
+  padding: 14px;
+  border-radius: 16px;
+}
+.vdesk .thread > div {
+  white-space: pre-wrap;
+  padding: 11px 15px;
+  width: fit-content;
+  max-width: 85%;
+  margin: 8px 0;
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 16px 16px 16px 2px;
+}
+.vdesk .thread .mine {
+  margin-left: auto;
+  background: #fff1a5;
+  border-radius: 16px 16px 2px;
+}
+.vdesk time {
+  display: block;
+  font-size: 10px;
+  text-align: right;
+  margin: 4px 0 0;
+}
+@media (max-width: 750px) {
+  .vdesk .metrics,
+  .vdesk .person {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .vdesk header > div {
+    font-size: 19px;
+    gap: 6px;
+  }
+  .vdesk header small {
+    display: none;
+  }
+  .vdesk .desk-card {
+    padding: 15px;
+  }
+  .vdesk .entry {
+    padding: 22px;
+  }
+  .vdesk .line {
+    gap: 7px;
+  }
+  .vdesk button {
+    padding: 9px 12px;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .vdesk .intro {
+    align-items: start;
+    flex-direction: column;
+  }
+  .vdesk .inbox {
+    display: block;
+  }
+  .vdesk .empty,
+  .vdesk .opened aside {
+    display: none;
+  }
+  .vdesk .room {
+    padding: 10px;
+  }
+  .vdesk .room .line b {
+    font-size: 12px;
+  }
+}

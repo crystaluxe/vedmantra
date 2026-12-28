@@ -8,7 +8,7 @@ export async function POST(request) {
     if (!Number.isSafeInteger(userId) || userId < 1 || !Number.isSafeInteger(astrologerId) || astrologerId < 1) return Response.json({ success: false, error: "Valid user and astrologer IDs are required" }, { status: 400 });
     const denied = await chatAccess(request,{userId});
     if (denied) return denied;
-    const result = await beginConsultation(prisma, { userId, astrologerId });
+    const result = await beginConsultation(prisma, { userId, astrologerId, rate:body.rate });
     return Response.json(result, { status: result.httpStatus || 200 });
   } catch (error) {
     console.error("START_CHAT_ERROR", error);

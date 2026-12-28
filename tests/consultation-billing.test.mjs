@@ -72,6 +72,10 @@ function fakeDatabase({ history = 0, balance = 0 } = {}) {
   const user = { id: 1, freeChatUsed: false, wallet, _count: { chatSessions: history } };
   const astro = { id: 22, name: "Guru Vashisht", online: true, price: 5 };
   const tx = {
+    $queryRaw: async () => [],
+    $executeRaw: async (_, id, cursor, amount) => {
+      assert.equal(id,1); assert.equal(cursor,+at(3600)); assert.equal(amount,5);
+    },
     user: { findUnique: async () => user, updateMany: async () => { if (user.freeChatUsed || user._count.chatSessions) return { count: 0 }; user.freeChatUsed = true; return { count: 1 }; } },
     astrologer: { findUnique: async () => astro },
     wallet: { update: async ({ data }) => { wallet.balance -= data.balance.decrement; return wallet; } },
@@ -114,3 +118,8 @@ test("service survives reload/repeated billing calls and expires once without wa
   assert.equal((await billConsultation(db, 1, { now: at(3660) })).deducted, 0);
   assert.equal(wallet.balance, 94);
 });
+test("a stale displayed price cannot start a website consultation",async()=>{
+ const {db,chats}=fakeDatabase()
+ assert.equal((await beginConsultation(db,{userId:1,astrologerId:22,rate:2})).httpStatus,409)
+ assert.equal(chats.length,0)
+})

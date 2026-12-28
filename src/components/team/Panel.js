@@ -262,14 +262,13 @@ function Workspace({ user, admin, delegated }) {
           </button>
           <button aria-pressed={tab === "chat"} onClick={() => {setFocus("");setTab("chat")}}>
             <FiMessageCircle />
-            Inbox {waiting?.length || ""}
+            Inbox <span className="desk-count">{waiting?.length ?? "…"}</span>
           </button>
           {canManage&&<button aria-pressed={tab==="access"} onClick={()=>setTab("access")}>Team access</button>}
         </nav>
       )}
-      {admin&&!waiting&&<p role="alert">Queue unavailable. Reconnecting…</p>}
-      {admin&&["overview","chat"].includes(tab)&&waiting?.length>0&&<div className="vm-wait">
-        {Object.values(waiting.reduce((groups,c)=>{
+      {admin&&["overview","chat"].includes(tab)&&<div className="vm-wait">
+        {!waiting?<span role="status">Queue unavailable. Reconnecting…</span>:waiting.length===0?<span>No chats waiting</span>:Object.values(waiting.reduce((groups,c)=>{
           const id=c.canonical||c.astrologerId;
           const row=groups["a"+id]??={id,name:c.name,q:0,m:0};
           if(c.status==="QUEUED")row.q++;else row.m++;

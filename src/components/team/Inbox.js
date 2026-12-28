@@ -11,6 +11,7 @@ function Room({ call, chat, back }) {
   const seq = useRef(0),
     retry = useRef(null),
     log = useRef(null),
+    follow = useRef(true),
     locked = useRef(false);
   const action = useCallback(
     async (op, extra = {}) => {
@@ -31,7 +32,7 @@ function Room({ call, chat, back }) {
         setRoom(result);
         if (writing) setError("");
         if (op === "staffSend") {
-          setBody("");
+          follow.current=true;setBody("");
           retry.current = null;
         }
       } catch (e) {
@@ -62,7 +63,7 @@ function Room({ call, chat, back }) {
     };
   }, [action]);
   useEffect(() => {
-    if (log.current) log.current.scrollTop = log.current.scrollHeight;
+    if (log.current && follow.current) log.current.scrollTop = log.current.scrollHeight;
   }, [room?.messages.length]);
   function send(e) {
     e.preventDefault();
@@ -105,7 +106,7 @@ function Room({ call, chat, back }) {
           ].join(" · ")}
         </details>
       )}
-      <div ref={log} className="thread" role="log">
+      <div ref={log} onScroll={({currentTarget:t})=>{follow.current=t.scrollHeight-t.scrollTop-t.clientHeight<48}} className="thread" role="log">
         {room?.messages.map((m) => (
           <div key={m.id} className={m.role === "advisor" ? "mine" : ""}>
             {m.body}

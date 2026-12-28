@@ -43,7 +43,7 @@ export default function Insights({call,tab,navigate,initial={},limited=false}){
   const [filters,set]=useState(()=>({from:day(6),to:day(),mode:overview?"overview":customers?"customers":"payments",page:0,query:"",status:"",...initial})),
     [data,load]=useState(null),[error,fail]=useState(""),[person,select]=useState(null),[message,say]=useState("");
   const {from,to,mode,page,query,status}=filters;
-  const change=patch=>{load(null);fail("");set(prev=>({...prev,page:0,...patch}))};
+  const change=patch=>{if(!overview)load(null);fail("");set(prev=>({...prev,page:0,...patch}))};
   const go=(mode,status="")=>change({mode,status,query:""});
   useEffect(()=>{
     let live=true;
@@ -60,11 +60,11 @@ export default function Insights({call,tab,navigate,initial={},limited=false}){
   return <div className="vm-insights">
     <div className="line"><div><small>Vedmantra · India time</small><h1>{overview?"Overview":customers?"Customers":"Recharges"}</h1></div>
       <button onClick={()=>change({page})}><FiRefreshCw/> Refresh</button></div>
-    {mode!=="customers"&&<div className="dates">{[["Today",0],["Yesterday",1],["7 days",6],["30 days",29]].map(([title,n])=>
+    <div className="dates" hidden={mode==="customers"}>{[["Today",0],["Yesterday",1],["7 days",6],["30 days",29]].map(([title,n])=>
       <button key={title} onClick={()=>change({from:day(n),to:day(n===1?1:0)})}>{title}</button>)}
       <label>From<input type="date" value={from} onChange={e=>change({from:e.target.value})}/></label>
       <label>Through<input type="date" value={to} onChange={e=>change({to:e.target.value})}/></label>
-    </div>}
+    </div>
     {message&&<p role="status">{message}</p>}
     {(!from||!to||from>to)&&<p role="alert">Choose a valid start and end date.</p>}
     {error&&<p role="alert">{error}</p>}
@@ -96,7 +96,7 @@ export default function Insights({call,tab,navigate,initial={},limited=false}){
         {mode==="attempts"&&<select aria-label="Outcome" value={status} onChange={e=>change({status:e.target.value})}>{["","Dropped","Abandoned","Cancelled","Failed","In progress","Pending","Paid"].map(x=><option key={x} value={x}>{x||"All outcomes"}</option>)}</select>}
         <b>{data?data.count+" records":"—"}</b></div>
       <p>{mode==="customers"?"All signup dates":mode==="attempts"?"By start date · last recorded step and outcome":"Selected dates"} · Times in IST</p>
-      <div className="vm-grid"><table><thead><tr><th>Customer</th><th>{["customers","signups"].includes(mode)?"Signed up":mode==="attempts"?"Started":"Date"}</th>
+      <div className="desk-records-grid"><table><thead><tr><th>Customer</th><th>{["customers","signups"].includes(mode)?"Signed up":mode==="attempts"?"Started":"Date"}</th>
       {mode==="attempts"&&<><th>Channel</th><th>Last step</th><th>Outcome</th></>}
       {mode==="payments"&&<th>Provider</th>}{mode==="credits"&&<><th>Admin</th><th>Reason & reference</th></>}
       <th>{["customers","signups"].includes(mode)?"Balance":"Amount"}</th><th>Wallet</th></tr></thead>

@@ -30,7 +30,7 @@ export default function Access({call}){
   }
   return <div className="vm-insights vm-access">
     <div className="line"><h1>Team access</h1><button className="gold" disabled={busy||!!draft} onClick={()=>open()}>+ Add user</button></div>
-    <p>Team members sign in with their own phone at <a href="/partner/desk">vedmantra.one/partner/desk</a>.</p>
+    <p>Sign in with your own phone at <a href="/partner/desk">vedmantra.one/partner/desk</a>.</p>
     <div className="vm-roles">{Object.values(roles).map(([label,text])=><div key={label}><b>{label}</b><p>{text}</p></div>)}</div>
     {error&&<p role="alert">{error}</p>}{notice&&<p role="status">{notice}</p>}
     {draft&&<form className="desk-card" onSubmit={save}>
@@ -45,9 +45,9 @@ export default function Access({call}){
       {!confirming&&draft.previous&&<button type="button" className="remove" onClick={()=>{edit({...draft,permission:null});review(true)}}>Remove access</button>}
       <button className="gold" type="submit" disabled={busy||draft.permission===draft.previous}>{busy?"Saving…":confirming?"Confirm change":"Review change"}</button></div>
     </form>}
-    <div className="desk-card">{members?.map(m=><div className="line member" key={m.phone}>
+    <div className="desk-card desk-members"><h2>Team members</h2>{members?.map(m=><div className="desk-member" key={m.phone}>
       <div><b>{m.name||m.phone}{m.self?" (you)":""}</b>{m.name&&<p>{m.phone}</p>}</div>
-      <strong>{roles[m.permission]?.[0]||"Owner"}</strong>
+      <strong className="desk-badge">{roles[m.permission]?.[0]||"Owner"}</strong>
       {m.self||m.permission==="owner"?<small>Protected</small>:<button disabled={busy||!!draft} onClick={()=>open(m)}>Edit access</button>}
     </div>)}{!members&&!error&&"Loading members…"}{error&&<button onClick={()=>{fail("");refresh()}}>Refresh</button>}</div>
   </div>

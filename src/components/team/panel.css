@@ -329,11 +329,11 @@
 .vm-bars b{text-align:right}
 .vm-records .line select{max-width:190px}
 .vm-records label.line{flex-wrap:nowrap}
-.vm-grid{overflow:auto;margin:14px 0}
-.vm-grid table{width:100%;text-align:left;white-space:nowrap;border-collapse:collapse;font-size:13px}
-.vm-grid td,.vm-grid th{padding:10px 14px;border-bottom:1px solid var(--edge)}
-.vm-grid th{background:#fbf8ed}
-.vm-grid td p{font-size:12px}
+.desk-records-grid{overflow:auto;margin:14px 0}
+.desk-records-grid table{width:100%;text-align:left;white-space:nowrap;border-collapse:collapse;font-size:13px}
+.desk-records-grid td,.desk-records-grid th{padding:10px 14px;border-bottom:1px solid var(--edge)}
+.desk-records-grid th{background:#fbf8ed}
+.desk-records-grid td p{font-size:12px}
 .vm-credit{margin:auto;width:min(480px,94%);border:0;background:transparent;color:inherit}
 .vm-credit::backdrop{background:#25170880}
 .vdesk .vm-credit .editor{margin:0;width:100%}
@@ -348,11 +348,38 @@
 .vdesk .vm-insights button:disabled:not(.gold){opacity:1;cursor:default}
 .vm-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
 .vm-roles>div{border:1px solid var(--edge);background:#fffdf5;border-radius:16px;padding:18px}
-.vm-access .member{padding:14px 0;border-bottom:1px solid var(--edge)}
-.vm-access .member>div{flex:1;min-width:140px}
-.vm-access .member strong{min-width:80px}
-.vm-access .member p,.vm-roles p{margin:4px 0;color:#715f45}
+.vm-access .desk-member{padding:14px 0;border-bottom:1px solid var(--edge)}
+.vm-access .desk-member>div{flex:1;min-width:140px}
+.vm-access .desk-member strong{min-width:80px}
+.vm-access .desk-member p,.vm-roles p{margin:4px 0;color:#715f45}
 .vm-access form label{display:grid;gap:6px;max-width:360px;margin-bottom:14px}
 .vdesk .vm-access .remove{color:#ae2929}
 .vdesk .vm-wait{max-height:118px;overflow:auto}
 @media(max-width:720px){.vm-roles{grid-template-columns:1fr;gap:6px}.vm-roles>div{padding:10px}.vdesk .desk-nav{flex-wrap:nowrap;overflow:auto}.vdesk .desk-nav button{min-height:44px}}
+
+/* Reserve a single row while attention counts refresh. */
+.vdesk .vm-wait{height:60px;align-items:center;white-space:nowrap;overflow-x:auto;overflow-y:hidden;padding:0 0 10px;scrollbar-width:thin}
+.vdesk .vm-wait span{font-size:13px;color:#746851}
+.vdesk .desk-count{display:inline-grid;place-items:center;min-width:3ch;font-variant-numeric:tabular-nums}
+.vdesk .desk-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.vdesk .desk-nav button{min-width:0;padding:8px;gap:5px}
+.vdesk .desk-member{display:grid;grid-template-columns:minmax(0,1fr) 110px 136px;align-items:center;gap:14px;min-height:68px}
+.vdesk .desk-member:last-child{border:0;padding-bottom:0}
+.vdesk .desk-member>:last-child{justify-self:end}
+.vdesk .desk-member .desk-badge{justify-self:start;min-width:0;padding:4px 12px;background:#fff4c5;color:#6a4903;border-radius:20px;font-size:13px}
+.vdesk .desk-members h2{font-size:18px;margin:0 0 8px}
+.vdesk .desk-records-grid{display:block;max-height:60vh;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.vdesk .desk-records-grid th{position:sticky;top:0;z-index:1}
+.vdesk .vm-insights .dates[hidden]{display:none}
+.vdesk .vm-records{min-height:320px}
+.vdesk .vm-insights button:disabled:not(.gold){cursor:default}
+.vdesk .vm-records button:disabled:not(.gold){opacity:.45}
+.vdesk .vm-access .desk-member>div{min-width:0}
+@media(max-width:1000px){.vdesk .desk-nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:570px){
+ .vdesk .desk-nav{grid-template-columns:repeat(2,minmax(0,1fr));font-size:13px}
+ .vdesk .desk-member{grid-template-columns:minmax(0,1fr) auto;gap:6px}
+ .vdesk .desk-member>div{grid-column:1/-1}
+ .vdesk .desk-member button{padding:8px 12px}
+ .vdesk .vm-insights .dates input[type=date]{width:138px}
+}

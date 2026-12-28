@@ -1,4 +1,5 @@
 "use client";
+import WhatsAppAlerts from "@/components/WhatsAppAlerts";
 import AccountShell, { MemberBanner } from "@/components/AccountShell";
 import { FiArrowRight, FiCreditCard, FiEdit2, FiMessageCircle, FiLogOut, FiSun, FiHelpCircle } from "react-icons/fi";
 import { chatRequest } from "@/lib/chat-request";
@@ -119,6 +120,7 @@ export default function ProfilePage() {
       <a href="/wallet"><FiCreditCard/>Wallet balance<strong>₹{walletBalance}</strong><b>Recharge <FiArrowRight/></b></a>
       <a href="/chat"><FiMessageCircle/>Consultations<strong>{chatCount}</strong><b>View chats <FiArrowRight/></b></a>
     </div>
+    <WhatsAppAlerts/>
     <div className="member-links">
       <a href="/#astrologers"><FiMessageCircle/>Find an astrologer<FiArrowRight/></a>
       <a href="/#daily-horoscope"><FiSun/>Daily horoscope<FiArrowRight/></a>

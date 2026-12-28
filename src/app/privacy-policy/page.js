@@ -12,6 +12,9 @@ export default function PrivacyPolicyPage() {
             personal information.
           </p>
 
+          <h2 className="text-xl text-[#342103]">Optional WhatsApp alerts</h2>
+          <p>If you opt in, we use your verified phone number to send service notifications through Crystaluxe’s SuperTalk and WhatsApp (Meta). Customers can receive recharge confirmations and chat join alerts. Astrologers can receive new consultation requests. The messages do not contain wallet amounts, birth details or chat content. Turn alerts off in your website profile or astrologer inbox. We keep a delivery queue for up to 30 days.</p>
+
           <h2 className="text-xl text-[#342103]">Live consultations</h2>
           <p>We temporarily store messages to deliver new paid consultations. When the session ends, messages are deleted from the active database. You can finish reading delivered messages until you leave or reload the chat screen. Backup copies may remain until they expire. Session details, transaction records, ratings and report identifiers remain available separately. Earlier and free-only conversations may still have readable history.</p>
 

@@ -1,3 +1,4 @@
+import WhatsAppAlerts from "../WhatsAppAlerts";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { FiMessageCircle, FiSend, FiPower } from "react-icons/fi";
 
@@ -252,6 +253,7 @@ export default function Inbox({ call, admin }) {
           out.
         </p>
       )}
+      {!admin && <WhatsAppAlerts call={call} partner/>}
       {error && <p role="alert">{error}</p>}
       <div className={"inbox " + (current ? "opened" : "")}>
         <aside className="desk-card">

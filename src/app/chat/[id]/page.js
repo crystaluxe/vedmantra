@@ -1,8 +1,9 @@
+import {portrait} from "@/lib/portrait.mjs";
 import ChatWindow from "@/components/ChatWindow";
 import SolarArt from "@/components/SolarArt";
 import { Suspense } from "react";
 import AdvisorDirectory from "@/components/AdvisorDirectory";
-import { directory, historicalNames } from "@/lib/consultants";
+import { publicDirectory, historicalNames } from "@/lib/consultants";
 import { prisma } from "@/lib/prisma";
 import ChatBox from "@/components/ChatBox";
 import ChatHeaderStatus from "@/components/ChatHeaderStatus";
@@ -10,7 +11,7 @@ import ChatHeaderStatus from "@/components/ChatHeaderStatus";
 // The directory is secondary. Its loading or failure must never block the room.
 async function BrowseDuringChat() {
   try {
-    const advisors = await directory();
+    const advisors = await publicDirectory();
     return <div className="vm-browse"><AdvisorDirectory keepChat uniqueAstrologers={advisors}/></div>;
   } catch {
     return null;
@@ -57,7 +58,7 @@ export default async function LiveChatPage({ params }) {
               </a>
 
               <img
-                src={astrologer.image}
+                src={portrait(astrologer.image)} decoding="async"
                 alt={astrologer.name}
                 className="w-10 h-10 rounded-full object-cover border border-[#E1CFB8] shrink-0"
               />

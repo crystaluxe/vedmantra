@@ -1,3 +1,5 @@
+import {portrait} from "@/lib/portrait.mjs";
+import RouteLink from "@/components/RouteLink";
 import { directory } from "@/lib/consultants";
 import StartChatButton from "@/components/StartChatButton";
 
@@ -13,12 +15,12 @@ export default async function AstrologerProfilePage({ params }) {
         <div className="text-center">
           <h1 className="text-2xl font-bold">Astrologer Not Found</h1>
 
-          <a
+          <RouteLink
             href="/"
             className="inline-block mt-4 px-6 py-3 rounded-xl bg-[#24110A] text-white"
           >
             Go Home
-          </a>
+          </RouteLink>
         </div>
       </main>
     );
@@ -32,7 +34,7 @@ export default async function AstrologerProfilePage({ params }) {
       <div className="max-w-md mx-auto min-h-screen bg-gradient-to-br from-[#FFF8EF] via-[#F7E9D9] to-[#EED8BE]">
         <div className="relative h-[360px] overflow-hidden">
           <img
-            src={astrologer.image}
+            src={portrait(astrologer.image, 960)} decoding="async"
             alt={astrologer.name}
             className="w-full h-full object-cover"
           />
@@ -40,12 +42,12 @@ export default async function AstrologerProfilePage({ params }) {
           <div className="absolute inset-0 bg-gradient-to-t from-[#1A0E09] via-[#1A0E0920] to-transparent" />
 
           <div className="absolute top-5 left-4">
-            <a
+            <RouteLink
               href="/"
               className="w-11 h-11 rounded-full bg-white/25 backdrop-blur-xl border border-white/30 flex items-center justify-center text-white text-xl"
             >
               ←
-            </a>
+            </RouteLink>
           </div>
 
           <div className="absolute bottom-5 left-5 right-5 text-white">

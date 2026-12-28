@@ -22,3 +22,17 @@ export async function historicalNames(chats) {
     return {...c, astrologer:{...c.astrologer, name:(past.automated?"Archived automated chat · ":"")+past.original_name}};
   });
 }
+
+// Share only the public listing. Detail, availability checks and billing stay fresh.
+let snapshot, expires = 0, flight;
+export async function publicDirectory() {
+  if (snapshot && Date.now() < expires) return snapshot;
+  if (!flight) {
+    flight = directory().then(rows => {
+      snapshot = rows;
+      expires = Date.now() + 4000;
+      return rows;
+    }).finally(() => { flight = undefined; });
+  }
+  return flight;
+}

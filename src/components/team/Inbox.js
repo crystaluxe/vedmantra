@@ -1,3 +1,4 @@
+import useRoomSignals from "../useRoomSignals";
 import BirthChart from "./BirthChart";
 import ChartMessage from "../ChartMessage";
 import WhatsAppAlerts from "../WhatsAppAlerts";
@@ -15,6 +16,7 @@ function Room({ call, chat, back }) {
     log = useRef(null),
     follow = useRef(true),
     locked = useRef(false);
+  const {binding,typing,signal} = useRoomSignals(chat.id, !room?.ended && !error, () => action("staffRead"));
   const action = useCallback(
     async (op, extra = {}, chartReply = false) => {
       const writing = op !== "staffRead";
@@ -29,7 +31,7 @@ function Room({ call, chat, back }) {
           id: chat.id,
           astrologerId: chat.astrologerId,
           ...extra,
-        });
+        }, op === "staffRead" ? binding.current : null);
         if (seq.current !== turn) return;
         setRoom(result);
         if (writing) setError("");
@@ -49,7 +51,7 @@ function Room({ call, chat, back }) {
         }
       }
     },
-    [call, chat.id, chat.astrologerId],
+    [call, chat.id, chat.astrologerId, binding],
   );
   useEffect(() => {
     let stop = false,
@@ -124,6 +126,7 @@ function Room({ call, chat, back }) {
             </time>
           </div>
         ))}
+        {active && typing && <p role="status" className="vm-writing">Customer is typing</p>}
         {!room && !error && "Opening chat…"}
         {room && !room.messages.length && (
           <p>{room.ended ? "No retained messages." : "No messages yet."}</p>
@@ -152,7 +155,7 @@ function Room({ call, chat, back }) {
             disabled={busy}
             placeholder="Write a reply…"
             value={body}
-            onChange={(e) => setBody(e.target.value)}
+            onChange={(e) => {setBody(e.target.value);signal(e.target.value);}}
           />
           <button disabled={!body.trim() || busy} className="gold">
             <FiSend />

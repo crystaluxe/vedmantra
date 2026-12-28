@@ -52,3 +52,10 @@
  .plans-head button,.plans button p+p{font-size:12px}.member-links a{padding:16px}
 }
 @media(prefers-reduced-motion:reduce){.member *{animation:none!important;transition:none!important}}
+
+@media (prefers-reduced-motion:no-preference) {
+  .member-body > * {animation-duration:180ms;animation-delay:0s}
+}
+@media (prefers-reduced-motion:reduce) {
+  .member-body > * {animation:none}
+}

@@ -21,7 +21,7 @@ export function LiveAdvisors({ initial, children }) {
         if (!response.ok) return;
         const result = await response.json();
         if (!stopped && result.success && Array.isArray(result.astrologers)) {
-          setSnapshot({ initial, items: result.astrologers });
+          setSnapshot(prev => prev.initial === initial && JSON.stringify(prev.items) === JSON.stringify(result.astrologers) ? prev : { initial, items: result.astrologers });
         }
       } catch {
         // Retain the last working directory during a transient outage.

@@ -1,4 +1,5 @@
 "use client";
+import RouteLink from "@/components/RouteLink";
 import { useState } from "react";
 import {
   FiSearch,
@@ -95,20 +96,20 @@ export default function CalculatorIndex() {
               </h2>
               <div>
                 {subset.map((t) => (
-                  <a key={t.slug} href={"/calculators/" + t.slug}>
+                  <RouteLink key={t.slug} href={"/calculators/" + t.slug}>
                     <FiArrowUpRight />
                     <h3>{t.title}</h3>
                     <p>{t.description}</p>
-                  </a>
+                  </RouteLink>
                 ))}
               </div>
             </div>
           );
         })}
         <nav aria-label="More tools">
-          <a href="/kundli">Free Kundli</a>
-          <a href="/kundli-matching">Kundli matching</a>
-          <a href="/panchang">Panchang</a>
+          <RouteLink href="/kundli">Free Kundli</RouteLink>
+          <RouteLink href="/kundli-matching">Kundli matching</RouteLink>
+          <RouteLink href="/panchang">Panchang</RouteLink>
         </nav>
       </div>
     </main>

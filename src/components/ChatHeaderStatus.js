@@ -1,37 +1,10 @@
 "use client";
-import { chatRequest } from "@/lib/chat-request";
+import {useContext} from "react";
+import {RoomStatus} from "./ChatWindow";
 
-import { useEffect, useState } from "react";
-
-export default function ChatHeaderStatus({ chatSessionId, initialStatus }) {
-  const [status, setStatus] = useState(initialStatus || "ACTIVE");
-
-  useEffect(() => {
-    if (!chatSessionId) return;
-
-    const fetchStatus = async () => {
-      try {
-        const res = await chatRequest(
-          `/api/chat/status?chatSessionId=${chatSessionId}`,
-          { cache: "no-store" }
-        );
-
-        const data = await res.json();
-
-        if (data.success && data.chat?.status) {
-          setStatus(data.chat.status);
-        }
-      } catch (error) {
-        console.error("FETCH_HEADER_CHAT_STATUS_ERROR", error);
-      }
-    };
-
-    fetchStatus();
-
-    const interval = setInterval(fetchStatus, 3000);
-    return () => clearInterval(interval);
-  }, [chatSessionId]);
-
+export default function ChatHeaderStatus({initialStatus}) {
+  const [current] = useContext(RoomStatus);
+  const status = current || initialStatus || "ACTIVE";
   const normalizedStatus = String(status || "").toUpperCase();
   const isQueued = normalizedStatus === "QUEUED";
   const isEnded = normalizedStatus === "ENDED";

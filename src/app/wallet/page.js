@@ -226,7 +226,7 @@ export default function WalletPage() {
         </a>}
         <MemberBanner>
           <small>Available balance</small>
-          <h2>{loading ? "…" : `₹${balance}`}</h2>
+          <h2 className="vm-balance" key={loading ? "loading" : balance}>{loading ? "…" : `₹${balance}`}</h2>
           <p>Use your balance for one-on-one chats.</p>
         </MemberBanner>
         <div className="plans-head"><h3>Recharge wallet</h3><button onClick={recover}>Check recent payments</button></div>

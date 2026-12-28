@@ -22,6 +22,8 @@ export async function handleMessages(request,staff=false) {
       await prisma.$queryRaw`SELECT mobile.recharge(${chatSessionId}::integer,'check')`;
       return Response.json({success:true,discarded:true,messages:[]},{headers:{"Cache-Control":"private, no-store"}});
     }
+    if (!staff && ["ACTIVE","QUEUED"].includes(chat.status))
+      globalThis.vedmantraSignals?.bind(request.headers.get("x-vm-signal"),chatSessionId,"customer");
     return Response.json({success:true,...roomResponse(chat)}, {headers:{"Cache-Control":"private, no-store"}});
   } catch (error) {
     console.error(error);

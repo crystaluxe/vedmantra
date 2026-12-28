@@ -1,4 +1,5 @@
 "use client";
+import RouteLink from "@/components/RouteLink";
 import KundliMap from "./KundliMap";
 import { useState, useEffect } from "react";
 import { FiArrowRight, FiPrinter, FiLock } from "react-icons/fi";
@@ -448,13 +449,13 @@ export default function VedicTools({ tool, slug }) {
       <div className="vedic-wrap">
         <nav aria-label="Astrology tools">
           {Object.entries(pages).map(([path, label]) => (
-            <a
+            <RouteLink
               key={path}
               href={"/" + path}
               aria-current={path === tool ? "page" : undefined}
             >
               {label}
-            </a>
+            </RouteLink>
           ))}
         </nav>
         <div className="vedic-banner">

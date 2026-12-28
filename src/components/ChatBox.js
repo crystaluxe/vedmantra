@@ -1,4 +1,5 @@
 "use client";
+import useRoomSignals from "./useRoomSignals";
 import { metric } from "@/lib/metrics";
 import { chatRequest } from "@/lib/chat-request";
 import ChatIntake from "./ChatIntake";
@@ -9,7 +10,8 @@ import { lowBalance } from "@/lib/live-chat";
 import SiteDialog from "@/components/SiteDialog";
 import { useSiteDialog } from "@/components/DialogProvider";
 
-import { useEffect, useRef, useState } from "react";
+import {RoomStatus} from "./ChatWindow";
+import { useContext, useEffect, useRef, useState } from "react";
 
 function isEndedStatus(status) {
   return ["ENDED", "CLOSED", "COMPLETED", "INACTIVE"].includes(
@@ -40,6 +42,9 @@ export default function ChatBox({
   const [chatEnded, setChatEnded] = useState(isEndedStatus(initialStatus));
   const [chatPaused, setChatPaused] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(true);
+
+  const [,publishStatus] = useContext(RoomStatus);
+  useEffect(() => { publishStatus(chatEnded ? "ENDED" : chatStatus); }, [chatStatus,chatEnded,publishStatus]);
 
   const messagesEndRef = useRef(null);
   const lastMessageIdRef = useRef(null);
@@ -199,18 +204,26 @@ export default function ChatBox({
     }
   };
 
+  const {binding,typing,signal} = useRoomSignals(chatSessionId, !chatEnded && !chatPaused, () => {
+    fetchMessages();
+    fetchStatus();
+  });
+  const messageRead = useRef(0);
+  const appliedRead = useRef(0);
   const fetchMessages = async () => {
     if (!chatSessionId) return;
 
     try {
+      const serial = ++messageRead.current;
       const res = await chatRequest(
         `/api/chat/messages?chatSessionId=${chatSessionId}`,
-        { cache: "no-store" }
+        { cache: "no-store", headers:binding.current ? {"x-vm-signal":binding.current} : {} }
       );
 
       const data = await safeJson(res);
-
       if (data.success) {
+        if (serial < appliedRead.current) return;
+        appliedRead.current = serial;
         if (data.discarded) return;
         const newMessages = data.messages || [];
         const latestMessage =
@@ -240,7 +253,10 @@ export default function ChatBox({
           }
         }
 
-        setMessages(newMessages);
+        if (serial < appliedRead.current) return;
+        setMessages(prev => prev.length === newMessages.length && prev.every((m,i) =>
+          m.id === newMessages[i].id && m.message === newMessages[i].message && m.sender === newMessages[i].sender &&
+          m.createdAt === newMessages[i].createdAt && !m.pending) ? prev : newMessages);
       }
     } catch (error) {
       console.error("FETCH_MESSAGES_ERROR", error);
@@ -344,7 +360,13 @@ export default function ChatBox({
       fetchStatus();
     }
 
-    const messageInterval = setInterval(fetchMessages, 2000);
+    // Coalesce slow background reads, without delaying a send or a socket update.
+    let reading = false;
+    const messageInterval = setInterval(async () => {
+      if (reading) return;
+      reading = true;
+      try { await fetchMessages(); } finally { reading = false; }
+    }, 2000);
     const walletInterval = setInterval(fetchWallet, 5000);
     const statusInterval = setInterval(fetchStatus, 3000);
 
@@ -375,7 +397,7 @@ export default function ChatBox({
   }, [chatSessionId, chatEnded, chatPaused, chatQueued, soundEnabled, liveOnly]);
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    messagesEndRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   }, [messages.length]);
 
   const postMessageToServer = async (payload) => {
@@ -589,7 +611,7 @@ export default function ChatBox({
         )}
 
         {chatQueued && !chatEnded && messages.length > 0 && (
-          <div className="flex justify-center py-2">
+          <div className="vm-wait flex justify-center py-2">
             <div className="bg-white border border-[#E3D5C4] text-[#3A1D12] px-4 py-2 rounded-full text-[11px] font-extrabold shadow-sm">
               Astrologer will join this chat shortly
             </div>
@@ -602,7 +624,7 @@ export default function ChatBox({
           return (
             <div
               key={msg.id}
-              className={`flex ${isUser ? "justify-end" : "justify-start"}`}
+              className={`vm-bubble flex ${isUser ? "justify-end" : "justify-start"}`}
             >
               <div
                 className={`max-w-[78%] px-3 py-2 shadow-sm border ${
@@ -659,6 +681,7 @@ export default function ChatBox({
 
         <div ref={messagesEndRef} />
       </section>
+      {typing && !chatQueued && !holding && <div role="status" className="vm-writing">Astrologer is typing</div>}
 
       <SiteDialog open={showRechargePopup && !chatEnded} title="Please recharge to continue" message="Your first 5 free minutes are complete. Add wallet balance to continue this consultation." onDismiss={() => setShowRechargePopup(false)}>
         <p className="mb-5 rounded-2xl border border-[#E8D7DC] bg-[#F8EEF2] px-4 py-3 text-sm text-[#482f07]">Choose a wallet pack to continue</p>
@@ -683,7 +706,7 @@ export default function ChatBox({
               type="text"
               value={input}
               disabled={busy || holding || chatPaused || chatQueued}
-              onChange={(e) => setInput(e.target.value)}
+              onChange={(e) => {setInput(e.target.value);signal(e.target.value);}}
               onFocus={unlockSound}
               onKeyDown={(e) => {
                 if (e.key === "Enter") sendMessage();

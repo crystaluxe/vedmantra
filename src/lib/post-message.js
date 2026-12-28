@@ -100,6 +100,7 @@ export async function postMessage(request, role) {
       },
     });
 
+    globalThis.vedmantraSignals?.changed(Number(chatSessionId), role==="ADMIN"?"customer":"staff");
     if (role === "ADMIN") {
       await sendPushToUser({ session, message });
     }

@@ -1,4 +1,5 @@
 "use client";
+import RouteLink from "@/components/RouteLink";
 
 import { FiCreditCard,FiUser } from "react-icons/fi";
 import { useEffect, useState } from "react";
@@ -38,7 +39,7 @@ export default function HomeWalletBalance() {
 
       const data = await res.json();
 
-      console.log("HOME WALLET RESPONSE:", data);
+
 
       if (data.success) {
         const currentBalance =
@@ -61,16 +62,19 @@ export default function HomeWalletBalance() {
   useEffect(() => {
     fetchWallet();
 
-    const interval = setInterval(fetchWallet, 5000);
+    const refresh = () => { if (!document.hidden) fetchWallet(); };
+    const interval = setInterval(refresh, 5000);
+    document.addEventListener("visibilitychange",refresh);
 
     window.addEventListener("vm-customer-ready",fetchWallet);
     return () => {
       window.removeEventListener("vm-customer-ready",fetchWallet);
+      document.removeEventListener("visibilitychange",refresh);
       clearInterval(interval);
     };
   }, []);
 
   return isSignedIn
-    ? <a href="/wallet" data-signed-in aria-label={`Wallet ₹${balance}`}><FiCreditCard/> ₹{balance}</a>
-    : <a href="/login"><FiUser/> Sign in</a>;
+    ? <RouteLink href="/wallet" data-signed-in aria-label={`Wallet ₹${balance}`}><FiCreditCard/> <span key={balance} className="vm-balance">₹{balance}</span></RouteLink>
+    : <RouteLink href="/login"><FiUser/> Sign in</RouteLink>;
 }

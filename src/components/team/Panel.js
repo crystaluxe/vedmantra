@@ -126,12 +126,13 @@ function Workspace({ user, admin, delegated }) {
     [tab, setTab] = useState(admin ? "overview" : "chat"),
     [busy, setBusy] = useState(false);
   const call = useCallback(
-    async (op, data) => {
+    async (op, data, signalKey) => {
       const response = await fetch(delegated ? "/api/desk" : admin ? "/admin/api/team" : "/api/team", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           "x-team-token": await user.getIdToken(),
+          ...(signalKey ? {"x-vm-signal":signalKey} : {}),
         },
         body: JSON.stringify({ op, data }),
       });

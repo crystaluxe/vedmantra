@@ -12,6 +12,7 @@ export default function PublicScripts() {
       <Script
         src="https://www.googletagmanager.com/gtag/js?id=G-EYJL0RXSV6"
         strategy="afterInteractive"
+        fetchPriority="low"
       />
       <Script id="google-analytics" strategy="afterInteractive">
         {`

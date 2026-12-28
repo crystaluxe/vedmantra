@@ -1,4 +1,6 @@
 "use client";
+import Skeleton from "@/components/Skeleton";
+import RouteLink from "@/components/RouteLink";
 import {signOut} from "firebase/auth";
 import {auth} from "@/lib/firebase";
 import WhatsAppAlerts from "@/components/WhatsAppAlerts";
@@ -108,7 +110,7 @@ export default function ProfilePage() {
   const phone = user?.phone || "+91 XXXXX XXXXX";
   const firstLetter = name?.charAt(0)?.toUpperCase() || "V";
 
-  if (!user) return <AccountShell page="/profile"><p>Loading account…</p></AccountShell>;
+  if (!user) return <AccountShell page="/profile"><Skeleton label="Loading account"/></AccountShell>;
   return <AccountShell page="/profile">
     <MemberBanner>
       <div className="identity">
@@ -125,15 +127,15 @@ export default function ProfilePage() {
       </div>
     </MemberBanner>
     <div className="member-stats">
-      <a href="/wallet"><FiCreditCard/>Wallet balance<strong>₹{walletBalance}</strong><b>Recharge <FiArrowRight/></b></a>
-      <a href="/chat"><FiMessageCircle/>Consultations<strong>{chatCount}</strong><b>View chats <FiArrowRight/></b></a>
+      <RouteLink href="/wallet"><FiCreditCard/>Wallet balance<strong>₹{walletBalance}</strong><b>Recharge <FiArrowRight/></b></RouteLink>
+      <RouteLink href="/chat"><FiMessageCircle/>Consultations<strong>{chatCount}</strong><b>View chats <FiArrowRight/></b></RouteLink>
     </div>
     <WhatsAppAlerts/>
     <WhatsAppAlerts recovery/>
     <div className="member-links">
-      <a href="/#astrologers"><FiMessageCircle/>Find an astrologer<FiArrowRight/></a>
-      <a href="/#daily-horoscope"><FiSun/>Daily horoscope<FiArrowRight/></a>
-      <a href="/support"><FiHelpCircle/>Help & support<FiArrowRight/></a>
+      <RouteLink href="/#astrologers"><FiMessageCircle/>Find an astrologer<FiArrowRight/></RouteLink>
+      <RouteLink href="/#daily-horoscope"><FiSun/>Daily horoscope<FiArrowRight/></RouteLink>
+      <RouteLink href="/support"><FiHelpCircle/>Help & support<FiArrowRight/></RouteLink>
     </div>
     <button className="member-exit" onClick={handleLogout}><FiLogOut/> Sign out</button>
   </AccountShell>;

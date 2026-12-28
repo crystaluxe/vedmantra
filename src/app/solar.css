@@ -276,3 +276,35 @@ body:has(.vm-install-gap) .vm-nav{top:52px}
 .vm-free a:hover{background:#ffdf44;transform:translateY(-2px)}
 .vm-free svg{color:#92600a}
 @media(max-width:680px){.vm-home .vm-free{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}.vm-free a{font-size:12px;padding:11px 9px;justify-content:center}}
+
+/* Keep headings readable from first paint and defer layout below the directory. */
+.vm-home .vm-copy > * {animation-duration:220ms;animation-delay:0s}
+.vm-home .vm-copy h1 {animation:none}
+.vm-hero.vm-rest :is(.vm-art,.vm-art *,.orbit-light *,.vm-gold) {animation-play-state:paused}
+.vm-home > section:not(.vm-hero,.vm-directory),.vm-home > footer {
+  content-visibility:auto;
+  contain-intrinsic-block-size:auto 420px;
+}
+.vm-skeleton {width:min(100%,760px);margin:12px auto;display:grid;gap:16px}
+.vm-skeleton div {height:94px;border-radius:20px;background:linear-gradient(105deg,#f9f1d5 25%,#fffbed 48%,#f9f1d5 70%);background-size:240% 100%}
+.vm-skeleton div:first-child {height:30px;width:50%}
+.vm-balance {font-variant-numeric:tabular-nums}
+.vm-writing {color:#705008;font-size:12px;padding:4px 12px}
+.vm-writing::after {content:"•••";letter-spacing:3px;margin-left:6px;display:inline-block}
+@keyframes vmShine {to{background-position:-175% 0}}
+@keyframes vmEnter {from{opacity:.35;transform:translateY(6px)}}
+@keyframes vmProfile {from{opacity:.6;transform:translateY(10px) scale(.975)}}
+@keyframes vmCheck {from{transform:scale(.72)}65%{transform:scale(1.1)}}
+@keyframes vmPulse {to{opacity:.52}}
+@media (prefers-reduced-motion:no-preference) {
+  .vm-skeleton div {animation:vmShine 1.35s linear infinite}
+  .vm-panel.vm-advisor>div:first-child {animation:vmProfile 220ms ease-out;transform-origin:top center}
+  .member-body,.vm-balance,.thread>div:last-child,
+  .vm-mobile a[aria-current=page],.vm-home .vm-directory>div:first-child,main.vedic {
+    animation:vmEnter 180ms ease-out;
+  }
+  .vm-bubble {animation:vmEnter 160ms ease-out}
+  .vm-writing::after,.vm-wait>div {animation:vmPulse .8s ease-in-out alternate infinite}
+  dialog[open] [data-tone=success] {animation:vmCheck 320ms ease-out}
+  :is(.vm-home,.member,.vm-mobile,.vm-nav,.vm-panel,.vm-session) :is(a,button):active {scale:.98}
+}

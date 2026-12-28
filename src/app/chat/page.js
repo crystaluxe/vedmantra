@@ -1,4 +1,6 @@
 "use client";
+import Skeleton from "@/components/Skeleton";
+import {portrait} from "@/lib/portrait.mjs";
 import AccountShell from "@/components/AccountShell";
 import { FiMessageCircle } from "react-icons/fi";
 import { chatRequest } from "@/lib/chat-request";
@@ -61,11 +63,7 @@ export default function ChatsPage() {
 
   return <AccountShell page="/chat">
         {loading ? (
-          <div className="bg-white/45 backdrop-blur-2xl rounded-[30px] p-6 shadow-xl border border-white/65 text-center">
-            <p className="text-sm font-bold text-[#7A5A45]">
-              Loading chats...
-            </p>
-          </div>
+          <Skeleton label="Loading chats"/>
         ) : chats.length === 0 ? (
           <div className="bg-white/45 backdrop-blur-2xl rounded-[30px] p-8 shadow-xl border border-white/65 text-center mt-10">
             <div className="w-16 h-16 mx-auto rounded-full bg-[#FFF8EF] border border-[#EAD8C2] flex items-center justify-center text-2xl mb-4">
@@ -101,7 +99,7 @@ export default function ChatsPage() {
                 >
                   <div className="flex gap-4">
                     <img
-                      src={astrologer?.image}
+                      src={portrait(astrologer?.image)} decoding="async"
                       alt={astrologer?.name || "Astrologer"}
                       className="w-16 h-16 rounded-full object-cover"
                     />

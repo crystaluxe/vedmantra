@@ -1,4 +1,5 @@
 "use client";
+import RouteLink from "@/components/RouteLink";
 
 import { usePathname } from "next/navigation";
 import { FiUser,FiMessageCircle,FiArrowUpRight,FiArrowRight,FiHome,FiCompass,FiCreditCard } from "react-icons/fi";
@@ -17,24 +18,24 @@ export default function SiteNavigation(){
   return <>
     <header className={`vm-nav ${room?"room-nav":""}`}>
       <div className="vm-wrap">
-        <a target={room?"_blank":undefined} rel="noopener" href="/" className="vm-brand"><SunSeal/>Vedmantra</a>
+        <RouteLink target={room?"_blank":undefined} rel="noopener" href="/" className="vm-brand"><SunSeal/>Vedmantra</RouteLink>
         <nav aria-label="Main">
-          <a target={room?"_blank":undefined} rel="noopener" href="/#astrologers">Consultations</a>
-          <a target={room?"_blank":undefined} rel="noopener" href="/#daily-horoscope">Horoscope</a>
-          <a target={room?"_blank":undefined} rel="noopener" href="/calculators">Free tools</a>
-          <a target={room?"_blank":undefined} rel="noopener" href="/panchang">Panchang</a>
-          <a href="https://crystaluxe.in" target="_blank" rel="noopener noreferrer">Shop <FiArrowUpRight/></a>
+          <RouteLink target={room?"_blank":undefined} rel="noopener" href="/#astrologers">Consultations</RouteLink>
+          <RouteLink target={room?"_blank":undefined} rel="noopener" href="/#daily-horoscope">Horoscope</RouteLink>
+          <RouteLink target={room?"_blank":undefined} rel="noopener" href="/calculators">Free tools</RouteLink>
+          <RouteLink target={room?"_blank":undefined} rel="noopener" href="/panchang">Panchang</RouteLink>
+          <RouteLink href="https://crystaluxe.in" target="_blank" rel="noopener noreferrer">Shop <FiArrowUpRight/></RouteLink>
         </nav>
         <div className="vm-tools">
-          {path==="/" ? <HomeWalletBalance/> : <a target={room?"_blank":undefined} rel="noopener" href="/wallet"><FiCreditCard/> Wallet</a>}
-          <a target={room?"_blank":undefined} rel="noopener" href="/chat" aria-label="My chats"><FiMessageCircle/></a>
-          <a target={room?"_blank":undefined} rel="noopener" href="/profile" aria-current={path==="/profile"?"page":undefined} aria-label="Profile"><FiUser/></a>
-          <a target={room?"_blank":undefined} rel="noopener" href="/#astrologers" className="vm-gold">Talk now <FiArrowRight/></a>
+          {path==="/" ? <HomeWalletBalance/> : <RouteLink target={room?"_blank":undefined} rel="noopener" href="/wallet"><FiCreditCard/> Wallet</RouteLink>}
+          <RouteLink target={room?"_blank":undefined} rel="noopener" href="/chat" aria-label="My chats"><FiMessageCircle/></RouteLink>
+          <RouteLink target={room?"_blank":undefined} rel="noopener" href="/profile" aria-current={path==="/profile"?"page":undefined} aria-label="Profile"><FiUser/></RouteLink>
+          <RouteLink target={room?"_blank":undefined} rel="noopener" href="/#astrologers" className="vm-gold">Talk now <FiArrowRight/></RouteLink>
         </div>
       </div>
     </header>
     {!room && path!=="/login" && <nav aria-label="Mobile navigation" className="vm-mobile">
-      {items.map(([href,label,Icon])=><a key={href} href={href} aria-current={path===href?"page":undefined}><Icon/>{label}</a>)}
+      {items.map(([href,label,Icon])=><RouteLink key={href} href={href} aria-current={path===href?"page":undefined}><Icon/>{label}</RouteLink>)}
     </nav>}
   </>
 }

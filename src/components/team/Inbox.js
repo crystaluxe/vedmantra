@@ -166,11 +166,11 @@ function Room({ call, chat, back }) {
     </article>
   );
 }
-export default function Inbox({ call, admin, focus = "" }) {
+export default function Inbox({ call, admin, initialChat=null, focus = "" }) {
   const [profiles, setProfiles] = useState([]),
     [selected, setSelected] = useState(focus),
     [list, setList] = useState(null),
-    [current, setCurrent] = useState(null),
+    [current, setCurrent] = useState(initialChat),
     [history, setHistory] = useState(false),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);

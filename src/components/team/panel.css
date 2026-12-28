@@ -383,3 +383,59 @@
  .vdesk .desk-member button{padding:8px 12px}
  .vdesk .vm-insights .dates input[type=date]{width:138px}
 }
+
+/* Keep operator layout separate from the astrologer workspace. */
+.vdesk:has(.ops-layout){background:#f8f7f2}
+.vdesk:has(.ops-layout) header{padding:12px 3%;background:#fff}
+.vdesk section:has(.ops-layout){width:min(94%,1560px);padding-top:22px}
+.vdesk .ops-layout{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start}
+.vdesk .ops-nav{position:sticky;top:14px;width:216px;border-radius:20px;padding:10px;background:white;border:1px solid var(--edge);max-height:calc(100dvh - 28px);overflow:auto}
+.vdesk .ops-nav nav{display:grid;gap:3px;margin:0}
+.vdesk .ops-nav button{justify-content:start;border:0;border-radius:11px;padding:11px 12px;gap:10px;white-space:nowrap;min-height:43px;width:100%;font-size:14px}
+.vdesk .ops-nav button svg{width:18px;height:18px;flex:none}
+.vdesk .ops-nav button b{margin-left:auto;background:#ffdf66;color:#382702;min-width:24px;padding:2px 4px;border-radius:8px}
+.vdesk .ops-nav nav button[aria-pressed=true]{color:#fff;background:#302713;box-shadow:inset 4px 0 #ffcf26}
+.vdesk .ops-nav nav button:nth-child(4),.vdesk .ops-nav nav button:nth-child(8){margin-top:14px}
+.vdesk .ops-nav form,.vdesk .ops-note{display:flex;align-items:center;gap:6px;margin:10px 0 18px}
+.vdesk .ops-nav form button{width:36px;padding:8px}
+.vdesk .ops-nav input,.vdesk .ops-note input{min-width:0;flex:1;font-size:13px}
+.vdesk .ops-small{width:68px}
+.vdesk .ops-small :is(span,b,form){display:none}
+.vdesk .ops-body{min-width:0}
+.vdesk .ops-layout h2{font-size:19px;letter-spacing:-.025em;margin:4px 0 12px}
+.vdesk .ops-layout h3{font-size:15px;margin:14px 0 8px}
+.vdesk .ops-layout .vm-kpis button{min-width:0;padding:14px;border-radius:14px}
+.vdesk .ops-layout .vm-kpis button[aria-pressed=false]{background:white}
+.vdesk .ops-layout .vm-kpis button[aria-pressed=true]{background:#ffdf66;border-color:#e3b930}
+.vdesk .ops-layout .vm-bars{max-height:285px;overflow:auto}
+.vdesk .ops-layout .ops-link{font-size:14px;background:none;text-decoration:underline;text-underline-offset:4px;border:none;padding:6px 0}
+.vdesk .ops-live{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:start}
+.vdesk .ops-live .desk-card:nth-child(2){margin:0}
+.vdesk button.ops-case,.vdesk .ops-event{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;width:100%;padding:14px 6px;border:0;border-top:1px solid var(--edge);border-radius:0;font-size:14px}
+.vdesk .ops-case span:last-child{text-align:right;color:#906000;font-variant-numeric:tabular-nums}
+.vdesk .ops-case em{display:block;font-size:12px;font-style:normal;color:#75684a}
+.vdesk dialog.crm-sheet{position:fixed;inset:0;margin:auto;width:min(760px,96vw);max-height:90dvh;overflow:auto;border:1px solid var(--edge);border-radius:20px;background:white;color:var(--ink);padding:24px;box-shadow:0 24px 90px #241a0938}
+.vdesk dialog.crm-sheet::backdrop{background:#221a0c63}
+.vdesk .crm-sheet nav{display:flex;flex-wrap:wrap;margin:16px 0}
+.vdesk .crm-sheet nav button{padding:8px 12px;font-size:13px}
+.vdesk .ops-values{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}
+.vdesk .ops-values div{background:#fff8de;padding:12px;border-radius:12px;font-size:13px}
+.vdesk .ops-values b{display:block;font-size:19px}
+.vdesk .ops-event p{white-space:pre-wrap;margin:4px 0}
+@media(max-width:1100px){
+ .vdesk .ops-layout{gap:14px}
+ .vdesk .ops-nav{width:192px}
+ .vdesk .ops-small{width:68px}
+ .vdesk .ops-layout .vm-breakdown,.vdesk .ops-live{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:850px){
+ .vdesk .ops-layout{display:block}
+ .vdesk .ops-nav{position:static;width:auto;margin-bottom:16px;max-height:none}
+ .vdesk .ops-nav nav{display:flex;flex-wrap:nowrap;overflow:auto}
+ .vdesk .ops-nav nav button:nth-child(n){width:auto;flex:none;margin:0}
+ .vdesk .ops-nav .ops-toggle{display:none}
+ .vdesk .ops-nav form{display:flex;margin:0 0 8px}
+ .vdesk .ops-nav nav button span,.vdesk .ops-nav nav button b{display:block}
+ .vdesk .ops-values{grid-template-columns:repeat(2,1fr)}
+ .vdesk dialog.crm-sheet{padding:14px}
+}

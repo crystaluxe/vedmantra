@@ -1,7 +1,8 @@
+import Customer,{Analysis} from './Customer'
 import { useEffect, useState, useRef } from "react";
 import { FiRefreshCw, FiSearch, FiPlus, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 const cash = value => "₹" + Number(value || 0).toLocaleString("en-IN");
-const when = value => new Date(value).toLocaleString("en-IN", {timeZone:"Asia/Kolkata",day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"});
+const when = value => !value?"—":new Date(value).toLocaleString("en-IN", {timeZone:"Asia/Kolkata",day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"});
 const day = (offset=0) => new Date(Date.now()+19800000-offset*86400000).toISOString().slice(0,10);
 const labels = {customers:"All customers",signups:"Signups",attempts:"Checkout attempts",payments:"Payments",credits:"Manual credits"};
 function Credit({person,call,close}) {
@@ -39,8 +40,9 @@ function Credit({person,call,close}) {
   </dialog>;
 }
 export default function Insights({call,tab,navigate,initial={},limited=false}){
+  const [profile,show]=useState(null),recovery=tab==="recovery",audit=tab==="audit";
   const overview=tab==="overview",customers=tab==="customers";
-  const [filters,set]=useState(()=>({from:day(6),to:day(),mode:overview?"overview":customers?"customers":"payments",page:0,query:"",status:"",...initial})),
+  const [filters,set]=useState(()=>({from:day(6),to:day(),mode:overview?"overview":customers?"customers":recovery?"recovery":audit?"ledger":"payments",page:0,query:"",status:"",...initial})),
     [data,load]=useState(null),[error,fail]=useState(""),[person,select]=useState(null),[message,say]=useState("");
   const {from,to,mode,page,query,status}=filters;
   const change=patch=>{if(!overview)load(null);fail("");set(prev=>({...prev,page:0,...patch}))};
@@ -58,7 +60,7 @@ export default function Insights({call,tab,navigate,initial={},limited=false}){
     ["Customers",s.users,"customers"],["Checkout starts",s.attempts,"attempts"],["Dropped",s.dropped,"attempts",null,"Dropped"],["Manual credits",cash(s.manual),"credits"]
   ];
   return <div className="vm-insights">
-    <div className="line"><div><small>Vedmantra · India time</small><h1>{overview?"Overview":customers?"Customers":"Recharges"}</h1></div>
+    <div className="line"><div><small>Vedmantra · India time</small><h1>{overview?"Overview":customers?"Customers":recovery?"Recharge recovery":audit?"Financial log":"Recharges"}</h1></div>
       <button onClick={()=>change({page})}><FiRefreshCw/> Refresh</button></div>
     <div className="dates" hidden={mode==="customers"}>{[["Today",0],["Yesterday",1],["7 days",6],["30 days",29]].map(([title,n])=>
       <button key={title} onClick={()=>change({from:day(n),to:day(n===1?1:0)})}>{title}</button>)}
@@ -89,28 +91,30 @@ export default function Insights({call,tab,navigate,initial={},limited=false}){
         <p>Includes cancellations, failures and attempts inactive for 30 minutes. Pending payments stay separate. Older builds may record only successful payments.</p>
       </div>
     </div>
+    <Analysis data={data}/>
     </>}
     {!overview&&<div className="desk-card vm-records">
-      <nav>{Object.entries(labels).filter(([key])=>customers===["customers","signups"].includes(key)).map(([key,name])=><button key={key} aria-pressed={key===mode} onClick={()=>go(key)}>{name}</button>)}</nav>
+      {recovery?<p>Latest failed, cancelled or abandoned checkout per customer. Newer payments and attempts are excluded. Open a customer to review. No messages are sent.</p>:audit?<p>Recharges, reversals, manual credits and billed minutes · Negative amounts are debits.</p>:<nav>{Object.entries(labels).filter(([key])=>customers===["customers","signups"].includes(key)).map(([key,name])=><button key={key} aria-pressed={key===mode} onClick={()=>go(key)}>{name}</button>)}</nav>}
       <div className="line"><label className="line"><FiSearch/><input aria-label="Search customers" placeholder="Name, phone or ID" value={query} onChange={e=>change({query:e.target.value})}/></label>
         {mode==="attempts"&&<select aria-label="Outcome" value={status} onChange={e=>change({status:e.target.value})}>{["","Dropped","Abandoned","Cancelled","Failed","In progress","Pending","Paid"].map(x=><option key={x} value={x}>{x||"All outcomes"}</option>)}</select>}
         <b>{data?data.count+" records":"—"}</b></div>
       <p>{mode==="customers"?"All signup dates":mode==="attempts"?"By start date · last recorded step and outcome":"Selected dates"} · Times in IST</p>
-      <div className="desk-records-grid"><table><thead><tr><th>Customer</th><th>{["customers","signups"].includes(mode)?"Signed up":mode==="attempts"?"Started":"Date"}</th>
-      {mode==="attempts"&&<><th>Channel</th><th>Last step</th><th>Outcome</th></>}
-      {mode==="payments"&&<th>Provider</th>}{mode==="credits"&&<><th>Admin</th><th>Reason & reference</th></>}
-      <th>{["customers","signups"].includes(mode)?"Balance":"Amount"}</th><th>Wallet</th></tr></thead>
+      <div className="desk-records-grid"><table><thead><tr><th>Customer</th><th>{["customers","signups"].includes(mode)?"Signed up":(mode==="attempts"||recovery)?"Started":"Date"}</th>
+      {(mode==="attempts"||recovery)&&<><th>Channel</th><th>Last step</th><th>Outcome</th></>}
+      {audit&&<><th>Entry</th><th>Details</th></>}{mode==="payments"&&<th>Provider</th>}{mode==="credits"&&<><th>Admin</th><th>Reason & reference</th></>}
+      <th>{["customers","signups"].includes(mode)?"Balance":"Amount"}</th>{!audit&&<th>Wallet</th>}</tr></thead>
       <tbody>{data?.items.map((x,index)=><tr key={index}>
-        <td><b>{x.name||"Customer"} · #{x.id}</b><p>{x.phone||"No phone"}</p></td><td>{when(x.at)}</td>
-        {mode==="attempts"&&<><td>{x.channel}</td><td>{x.stage}<p>{when(x.updated)}</p></td><td><span className={x.outcome==="Paid"?"on":""}>{x.outcome}</span></td></>}
-        {mode==="payments"&&<td>{x.provider}</td>}{mode==="credits"&&<><td>#{x.actor}</td><td>{x.reason}<p>{x.ref}</p>{cash(x.prior)} → {cash(x.prior+x.amount)}</td></>}
-        <td><b>{cash(x.amount??x.balance)}</b></td><td><button onClick={()=>{select(x);say("")}}><FiPlus/> Credit</button></td>
+        <td><button className="ops-link" onClick={()=>show(x)}>{x.name||"Customer"} · #{x.id}</button><p>{x.phone||"No phone"}</p></td><td>{when(x.at)}</td>
+        {(mode==="attempts"||recovery)&&<><td>{x.channel}</td><td>{x.stage}<p>{when(x.updated)}</p></td><td><span className={x.outcome==="Paid"?"on":""}>{x.outcome}</span></td></>}
+        {audit&&<><td>{x.source}</td><td>{x.detail}</td></>}{mode==="payments"&&<td>{x.provider}</td>}{mode==="credits"&&<><td>#{x.actor}</td><td>{x.reason}<p>{x.ref}</p>{cash(x.prior)} → {cash(x.prior+x.amount)}</td></>}
+        <td><b>{cash(x.amount??x.balance)}</b></td>{!audit&&<td><button onClick={()=>{select(x);say("")}}><FiPlus/> Credit</button></td>}
       </tr>)}</tbody></table></div>
       {data&&!data.items.length&&<p>No matching records.</p>}
       {!data&&!error&&from&&to&&from<=to&&<p>Loading report…</p>}
       {data&&<div className="line"><button disabled={!page} onClick={()=>change({page:page-1})}><FiChevronLeft/> Previous</button>
       Page {page+1} of {Math.max(1,Math.ceil(data.count/25))}<button disabled={(page+1)*25>=data.count} onClick={()=>change({page:page+1})}>Next <FiChevronRight/></button></div>}
     </div>}
+    {profile&&<Customer call={call} person={profile} recovery={recovery} credit={x=>{show(null);select(x)}} close={updated=>{show(null);if(updated)change({page})}}/>}
     {person&&<Credit person={person} call={call} close={msg=>{select(null);if(msg){say(msg);change({page})}}}/>}
   </div>
 }

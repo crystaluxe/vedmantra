@@ -14,6 +14,7 @@ import {
 import { auth } from "@/lib/firebase";
 import { SunSeal } from "../SolarArt";
 import { FiLogOut, FiMessageCircle, FiUsers, FiSun } from "react-icons/fi";
+import {Navigation,Live,useOperations} from './Operations'
 import Access from "./Access";
 import Insights from "./Insights";
 import Inbox from "./Inbox";
@@ -155,22 +156,10 @@ function Workspace({ user, admin, delegated }) {
   const [report,setReport]=useState({});
   const limited=session?.permission==="limited";
   const canManage=["admin","owner"].includes(session?.permission);
-  const navigate=(target,filters={})=>{setReport(filters);setTab(target)};
-  const [waiting,setWaiting]=useState([]);
-  const [focus,setFocus]=useState("");
-  useEffect(()=>{
-    if(!admin||session?.role!=="admin")return;
-    let timer,stop=false;
-    async function refreshQueue(){
-      try{
-        const {chats}=await call("staffList",{attention:true});
-        if(!stop)setWaiting(chats);
-      }catch{if(!stop)setWaiting(null)}
-      if(!stop)timer=setTimeout(refreshQueue,8000);
-    }
-    refreshQueue();
-    return ()=>{stop=true;clearTimeout(timer)};
-  },[call,admin,session?.role]);
+  const [focus,setFocus]=useState(""),[conversation,open]=useState(null),[revision,bump]=useState(0);
+  const navigate=(target,filters={})=>{open(null);setFocus("");setReport(filters);setTab(target);bump(x=>x+1)};
+  const ops=useOperations(call,admin&&!limited&&session?.role==="admin")
+  const waiting=ops.chats?.filter(x=>x.status==="QUEUED"||x.incoming)
   async function apply(e) {
     e.preventDefault();
     setBusy(true);
@@ -250,39 +239,25 @@ function Workspace({ user, admin, delegated }) {
       </form>
     );
   return (
-    <>
-      {admin && (
-        <nav className="desk-nav" aria-label="Dashboard sections">
-          <button aria-pressed={tab==="overview"} onClick={()=>setTab("overview")}>Overview</button>
-          <button aria-pressed={tab==="customers"} onClick={()=>navigate("customers")}>Customers</button>
-          <button aria-pressed={tab==="wallet"} onClick={()=>navigate("wallet")}>Recharges</button>
-          <button aria-pressed={tab === "team"} onClick={() => setTab("team")}>
-            <FiUsers />
-            Astrologers
-          </button>
-          <button aria-pressed={tab === "chat"} onClick={() => {setFocus("");setTab("chat")}}>
-            <FiMessageCircle />
-            Inbox <span className="desk-count">{waiting?.length ?? "…"}</span>
-          </button>
-          {canManage&&<button aria-pressed={tab==="access"} onClick={()=>setTab("access")}>Team access</button>}
-        </nav>
-      )}
+    <div className={admin?"ops-layout":undefined}>
+      {admin&&<Navigation tab={tab} go={navigate} count={waiting?.length} canManage={canManage}/>}
+      <div className={admin?"ops-body":undefined}>
       {admin&&["overview","chat"].includes(tab)&&<div className="vm-wait">
         {!waiting?<span role="status">Queue unavailable. Reconnecting…</span>:waiting.length===0?<span>No chats waiting</span>:Object.values(waiting.reduce((groups,c)=>{
           const id=c.canonical||c.astrologerId;
           const row=groups["a"+id]??={id,name:c.name,q:0,m:0};
           if(c.status==="QUEUED")row.q++;else row.m++;
           return groups;
-        },{})).map(p=><button key={p.id} onClick={()=>{setFocus(String(p.id));setTab("chat")}}>
+        },{})).map(p=><button key={p.id} onClick={()=>{open(null);setFocus(String(p.id));setTab("chat")}}>
           {p.name} · {p.q} waiting · {p.m} to reply
         </button>)}
       </div>}
-      {tab==="access"&&canManage?<Access call={call}/>:["overview","customers","wallet"].includes(tab)?<Insights key={tab} call={call} tab={tab} navigate={navigate} initial={tab==="overview"?{}:report}/>:tab === "team" ? (
+      {tab==="live"?<Live {...ops} open={x=>{open(x);setFocus(String(x.canonical));setTab("chat")}}/>:tab==="access"&&canManage?<Access call={call}/>:["overview","customers","wallet","recovery","audit"].includes(tab)?<Insights key={tab+revision} call={call} tab={tab} navigate={navigate} initial={tab==="overview"?{}:report}/>:tab === "team" ? (
         <Roster call={call} />
       ) : (
-        <Inbox key={focus} focus={focus} call={call} admin={admin} />
+        <Inbox initialChat={conversation} key={focus} focus={focus} call={call} admin={admin} />
       )}
-    </>
+    </div></div>
   );
 }
 export default function Panel({ admin, delegated=false }) {

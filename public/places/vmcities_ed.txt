@@ -1,0 +1,250 @@
+Edattala, Ernakulam, Kerala
+Edappal, Malappuram, Kerala
+Edaccheri, Kozhikode, Kerala
+Edavai, Thiruvananthapuram, Kerala
+Edaicode, Kanniyakumari, Tamil Nadu
+Edavilangu, Thrissur, Kerala
+Edakkazhiyur, Thrissur, Kerala
+Edakkode, Thiruvananthapuram, Kerala
+Edattirutti, Thrissur, Kerala
+Edakkalathur, Thrissur, Kerala
+Edirkottai, Virudhunagar, Tamil Nadu
+Edayur, Malappuram, Kerala
+Edavanna, Malappuram, Kerala
+Edappalli, Ernakulam, Kerala
+Edalabad, Jalgaon, Maharashtra
+Edanbagh, Dehradun, Uttarakhand
+Edularepaku, Yadadri Bhuvanagiri, Telangana
+Edmpalaiyam, Thiruvallur, Tamil Nadu
+Edugurallapalle, Khammam, Telangana
+Edalki, Sawai Madhopur, Rajasthan
+Edara, Sirohi, Rajasthan
+Edulabandam, Mancherial, Telangana
+Edapalli, Bijapur, Chhattisgarh
+Edalpur, Aligarh, Uttar Pradesh
+Edalgarhi, Mathura, Uttar Pradesh
+Edbid, Nirmal, Telangana
+Edal Ki Thar, Firozabad, Uttar Pradesh
+Edalpur, Hathras, Uttar Pradesh
+Edbid Tanda, Nirmal, Telangana
+Edulabhavigudem, Nalgonda, Telangana
+Edilpur, Ghazipur, Uttar Pradesh
+Edilpur, Kaimur, Bihar
+Edi Bazar, Hyderabad, Telangana
+Edulbhavi, Nagarkurnool, Telangana
+Edlabad, Wardha, Maharashtra
+Edilpur, Ambedkar Nagar, Uttar Pradesh
+Educherlapalle, Mulugu, Telangana
+Edrana, Banas Kantha, Gujarat
+Edenga, Uttar Bastar Kanker, Chhattisgarh
+Edmagondi, Gondiya, Maharashtra
+Edlakonda, Alluri Sitharama Raju, Andhra Pradesh
+Eduvani, Shimoga, Karnataka
+Edira, Mulugu, Telangana
+Edilpur, Amethi, Uttar Pradesh
+Edilpur Khurd, Amethi, Uttar Pradesh
+Edakunram, Chengalpattu district, Tamil Nadu
+Edailyur, Chengalpattu district, Tamil Nadu
+Edalyattur, Chengalpattu district, Tamil Nadu
+Edaiyur, Chengalpattu district, Tamil Nadu
+Edrupalle, Anakapalli, Andhra Pradesh
+Edavalli, Eluru, Andhra Pradesh
+Edulapalem, Alluri Sitharama Raju, Andhra Pradesh
+Edavalli, Palnadu, Andhra Pradesh
+Edlapadu, Palnadu, Andhra Pradesh
+Edubadu Agraharam, Bapatla, Andhra Pradesh
+Edugummalavalasa, Koraput, Odisha
+Eduruvada, Parvathipuram Manyam, Andhra Pradesh
+Eddanapudi, Bapatla, Andhra Pradesh
+Eduru, Nellore, Andhra Pradesh
+Edur, Thiruvallur, Tamil Nadu
+Edapalaiyam, Thiruvallur, Tamil Nadu
+Edakuppam, Thiruvallur, Tamil Nadu
+Edamani, Thiruvallur, Tamil Nadu
+Edalli, Khammam, Telangana
+Eduvadalapalem, Eluru, Andhra Pradesh
+Edward Samand, Dungarpur, Rajasthan
+Edalwara, Dohad, Gujarat
+Edwari, Siwan, Bihar
+Edwardpeta, Palnadu, Andhra Pradesh
+Edla, Chatra, Jharkhand
+Edla, Hazaribag, Jharkhand
+Edugurallapalle, Sri Sathya Sai, Andhra Pradesh
+Edulapalle, Sri Sathya Sai, Andhra Pradesh
+Eddulavandlapalle, Sri Sathya Sai, Andhra Pradesh
+Edehalli, Hassan, Karnataka
+Edanad, Puducherry
+Edatilvid, Kannur, Kerala
+Edavalli, Raichur, Karnataka
+Edavalli, Kurnool, Andhra Pradesh
+Edlapur, Raichur, Karnataka
+Edduladoddi, Kurnool, Andhra Pradesh
+Edururu, Kurnool, Andhra Pradesh
+Eddupenta, Nandyal, Andhra Pradesh
+Edachova, Kannur, Kerala
+Edakkad, Kannur, Kerala
+Eden Vale Grant, Sitapur, Uttar Pradesh
+Edayanur, Kannur, Kerala
+Edakanam, Kannur, Kerala
+Edannur, Kannur, Kerala
+Edakkulam, Kozhikode, Kerala
+Edalayil, Wayanad, Kerala
+Edattil, Wayanad, Kerala
+Edavaga, Wayanad, Kerala
+Edacheri, Wayanad, Kerala
+Edakkara, Kozhikode, Kerala
+Edakkulam, Malappuram, Kerala
+Edakkanad, Malappuram, Kerala
+Edekkara, Thrissur, Kerala
+Edakkara, Thrissur, Kerala
+Edorem, North Goa, Goa
+Edapalli, Jagitial, Telangana
+Edupalli, Karimnagar, Telangana
+Edlapur, Peddapalli, Telangana
+Ednur, Dakshina Kannada, Karnataka
+Edalbhavihatti, Belgaum, Karnataka
+Edilpur, Saran, Bihar
+Ederakpur, Birbhum, West Bengal
+Edulapalli, Medak, Telangana
+Edumotlabhavi, Yadadri Bhuvanagiri, Telangana
+Edamalaipatti Pudur, Tiruchirappalli, Tamil Nadu
+Edayar, Ernakulam, Kerala
+Edathara, Palakkad district, Kerala
+Edigarpalya, Tumkur, Karnataka
+Edakura, Chamrajnagar, Karnataka
+Edavattumalai, Chamrajnagar, Karnataka
+Edahalli, Chamrajnagar, Karnataka
+Eddulayapalle, YSR district, Andhra Pradesh
+Edapalle, Annamayya, Andhra Pradesh
+Eddulanallayyagaripalle, Annamayya, Andhra Pradesh
+Edurudona, Sri Sathya Sai, Andhra Pradesh
+Edalavandlapalle, Sri Sathya Sai, Andhra Pradesh
+Eddulavarikota, Annamayya, Andhra Pradesh
+Edumadakalapalle, Annamayya, Andhra Pradesh
+Eddulavandlapalle, Annamayya, Andhra Pradesh
+Edegapalle, Annamayya, Andhra Pradesh
+Eddulavaripalle, Annamayya, Andhra Pradesh
+Eddapalle, Annamayya, Andhra Pradesh
+Edaganapalli, Kolar, Karnataka
+Eddanapalle, Annamayya, Andhra Pradesh
+Edaguriki, Chittoor, Andhra Pradesh
+Edapalli, Krishnagiri, Tamil Nadu
+Edenallur, Krishnagiri, Tamil Nadu
+Edahatti, Krishnagiri, Tamil Nadu
+Edurukottai, Krishnagiri, Tamil Nadu
+Ederepalli, Krishnagiri, Tamil Nadu
+Eddulapalli, Chittoor, Andhra Pradesh
+Edurukettai, Krishnagiri, Tamil Nadu
+Edayampatti, Tirupattur district, Tamil Nadu
+Edayankottayi, Vellore, Tamil Nadu
+Edayapalaiyam, Vellore, Tamil Nadu
+Edavalli, Prakasam, Andhra Pradesh
+Edattanur, Tiruvannamalai, Tamil Nadu
+Edavanapalli, Krishnagiri, Tamil Nadu
+Eddulavandlapalle, YSR district, Andhra Pradesh
+Edava, Thiruvananthapuram, Kerala
+Edlurupadu, Prakasam, Andhra Pradesh
+Edalapallam, Chittoor, Andhra Pradesh
+Edayanpet, Ranipet district, Tamil Nadu
+Edem, Tirupati, Andhra Pradesh
+Edierikhandigal, Thiruvallur, Tamil Nadu
+Edakhandigai, Ranipet district, Tamil Nadu
+Edambedu, Thiruvallur, Tamil Nadu
+Edapparai, Tiruvannamalai, Tamil Nadu
+Edappattu, Villupuram, Tamil Nadu
+Edakkal, Tiruvannamalai, Tamil Nadu
+Edirampattu, Villupuram, Tamil Nadu
+Edapalaiyam, Ranipet district, Tamil Nadu
+Edakuppam, Ranipet district, Tamil Nadu
+Edaiyantangal, Ranipet district, Tamil Nadu
+Edayantanga, Tiruvannamalai, Tamil Nadu
+Edaiyankolattur, Tiruvannamalai, Tamil Nadu
+Edaiyalam, Villupuram, Tamil Nadu
+Edapalaiyam, Tiruvannamalai, Tamil Nadu
+Edapettai, Tiruvannamalai, Tamil Nadu
+Edatteruvu, Tiruvannamalai, Tamil Nadu
+Edamalai, Villupuram, Tamil Nadu
+Edayappattu, Villupuram, Tamil Nadu
+Edappalaiyam, Villupuram, Tamil Nadu
+Edapalaiyam, Kancheepuram, Tamil Nadu
+Edamichi, Kancheepuram, Tamil Nadu
+Edayampudur, Kancheepuram, Tamil Nadu
+Edaiyankodumantangal, Chengalpattu district, Tamil Nadu
+Edaiyalam, Chengalpattu district, Tamil Nadu
+Edachcheri, Villupuram, Tamil Nadu
+Edapadi, Wayanad, Kerala
+Edathil, Wayanad, Kerala
+Edakod, Wayanad, Kerala
+Edappalam, Malappuram, Kerala
+Edayattur, Malappuram, Kerala
+Edatori, Wayanad, Kerala
+Edappatta, Malappuram, Kerala
+Edattanattukara, Palakkad district, Kerala
+Edaiyarpalaiyam, Coimbatore, Tamil Nadu
+Edassheri, Malappuram, Kerala
+Edappalam, Palakkad district, Kerala
+Edakalattur, Thrissur, Kerala
+Edavanakad, Ernakulam, Kerala
+Edattara, Malappuram, Kerala
+Edakkodpavukkonam, Palakkad district, Kerala
+Edappalam, Thrissur, Kerala
+Edathingalpadam, Thrissur, Kerala
+Edayikunnam, Ernakulam, Kerala
+Edappallitekkumbagam, Ernakulam, Kerala
+Edavur, Ernakulam, Kerala
+Edattaragramam, Palakkad district, Kerala
+Edattuva, Alappuzha, Kerala
+Edamaruku, Kottayam, Kerala
+Edakkunnam, Kottayam, Kerala
+Edatitta, Pattanamtitta, Kerala
+Edathora, Kollam, Kerala
+Edamon, Kollam, Kerala
+Edattara, Thiruvananthapuram, Kerala
+Edattar, Thiruvananthapuram, Kerala
+Edasseri, Thiruvananthapuram, Kerala
+Edavanacheri, Kollam, Kerala
+Edanattuseri, Kollam, Kerala
+Edavattam, Kollam, Kerala
+Edakanji, Erode, Tamil Nadu
+Edaiyankattuvalasu, Erode, Tamil Nadu
+Edakattuvalasu, Erode, Tamil Nadu
+Edakkuppam, Cuddalore, Tamil Nadu
+Edaikkattu, Ariyalur, Tamil Nadu
+Edai, Nayagarh, Odisha
+Edaldih, Khunti, Jharkhand
+Edla, Ramgarh, Jharkhand
+Edelhatu, Ranchi, Jharkhand
+Edeldih, Ranchi, Jharkhand
+Edaldih, Ranchi, Jharkhand
+Edaldih, Saraikela, Jharkhand
+Edayankulam, Virudhunagar, Tamil Nadu
+Edakkudi, Tirunelveli Kattabo, Tamil Nadu
+Edalakudi, Kanniyakumari, Tamil Nadu
+Edakkadupudur, Tirunelveli Kattabo, Tamil Nadu
+Edachattupattu, Kanniyakumari, Tamil Nadu
+Edaiyapatti, Tiruchirappalli, Tamil Nadu
+Edayavalasai, Madurai, Tamil Nadu
+Edakkudi, Tiruchirappalli, Tamil Nadu
+Edangundu, Madurai, Tamil Nadu
+Ediramaraichchan, Sivaganga, Tamil Nadu
+Eddiyavayal, Sivaganga, Tamil Nadu
+Edambadi, Ramanathapuram, Tamil Nadu
+Edayarkudiyiruppu, Tirunelveli Kattabo, Tamil Nadu
+Edachivila, Thoothukkudi, Tamil Nadu
+Edakkudi, Thoothukkudi, Tamil Nadu
+Eduttanur, Kallakurichi district, Tamil Nadu
+Edakkalpadi, Tiruppur, Tamil Nadu
+Edalavadi, Kallakurichi district, Tamil Nadu
+Edakkiyam, Mayiladuthurai district, Tamil Nadu
+Eduttukkatti, Mayiladuthurai district, Tamil Nadu
+Edaiyarteru, Thanjavur, Tamil Nadu
+Edaiyan, Pudukkottai, Tamil Nadu
+Edatteru, Thanjavur, Tamil Nadu
+Edaiyankadu, Thanjavur, Tamil Nadu
+Edappulinadu, Namakkal, Tamil Nadu
+Edateruvu, Salem, Tamil Nadu
+Edumalai, Tiruchirappalli, Tamil Nadu
+Eduttavaynattam, Kallakurichi district, Tamil Nadu
+Eddulapalle, Anantapur, Andhra Pradesh
+Edelbera, Pashchim Singhbhum, Jharkhand
+Edappadi, Salem, Tamil Nadu

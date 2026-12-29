@@ -1,5 +1,5 @@
 "use client";
-import {useEffect} from "react";
+import {useEffect,useState} from "react";
 
 // A restored browser history entry must get fresh session state before it can display text.
 export function useRoomLifetime() {
@@ -15,9 +15,25 @@ export function useRoomLifetime() {
   },[]);
 }
 
-export default function LiveNotice({ended,hasMessages}) {
-  return <div role="status" className="shrink-0 bg-[#ffed99] border-t border-[#eac44b] px-5 py-2.5 text-center text-xs leading-5 font-semibold text-[#352908]">
-    {ended ? hasMessages ? "Read your last messages here. Leaving or refreshing this page discards them." : "Session details only · Messages discarded"
-      : "We don’t keep a chat history for this session. After it ends, messages disappear when you leave or refresh this page."}
+export default function LiveNotice({roomId,ended}) {
+  const [visible,setVisible]=useState(null);
+  useEffect(()=>{
+    if(ended || !roomId)return;
+    const key='vm:privacy:'+roomId;
+    const now=Date.now();
+    let until=now+6000;
+    try {
+      const previous=sessionStorage.getItem(key);
+      if(previous!==null)until=Number(previous);
+      else sessionStorage.setItem(key,String(until));
+    } catch { /* Private browsing can disable storage. */ }
+    if(until<=now)return;
+    setVisible(roomId);
+    const timer=setTimeout(()=>setVisible(null),Math.min(6000,until-now));
+    return ()=>clearTimeout(timer);
+  },[roomId,ended]);
+  if(ended || !roomId || visible!==roomId)return null;
+  return <div role="status" className="shrink-0 bg-[#ffed99] px-5 py-2 text-center text-xs leading-5 font-semibold text-[#352908]">
+    After the chat ends, messages disappear when you leave or refresh.
   </div>;
 }

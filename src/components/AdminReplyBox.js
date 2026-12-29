@@ -459,7 +459,7 @@ export default function AdminReplyBox({ chatId, initialMessages }) {
         )}
       </section>
 
-      {chatMeta?.liveOnly && <LiveNotice ended={isChatEnded} hasMessages={!!messages.length} />}
+      {chatMeta?.liveOnly && <LiveNotice ended={isChatEnded} roomId={chatId} />}
       <footer className="bg-[#F0F2F5] border-t border-[#d9d9d9] p-3 md:p-4">
         {chatMeta?.status==="RECHARGING" && <p className="text-center py-3 font-bold">Customer recharging · Billing and messages paused</p>}
         {isChatEnded && (

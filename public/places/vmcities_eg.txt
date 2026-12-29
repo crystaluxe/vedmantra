@@ -1,0 +1,93 @@
+Egra, Purba Medinipur, West Bengal
+Egarkunr, Dhanbad, Jharkhand
+Egmore, Chennai, Tamil Nadu
+Eghra, Chatra, Jharkhand
+Egattur, Thiruvallur, Tamil Nadu
+Egpalli, Bijapur, Chhattisgarh
+Egola, Banas Kantha, Gujarat
+Egaon, Gondiya, Maharashtra
+Eguvagolluru, Koraput, Odisha
+Egrudi, Alluri Sitharama Raju, Andhra Pradesh
+Eguva Sonaba, Alluri Sitharama Raju, Andhra Pradesh
+Eggadigudem, Bhadradri Kothagudem, Telangana
+Eguva Sajja, Rayagada, Odisha
+Eguvaguda, Rayagada, Odisha
+Egumetta, Alluri Sitharama Raju, Andhra Pradesh
+Eguva Rega, Koraput, Odisha
+Eguva Gummadi, Koraput, Odisha
+Eguva Medangi, Koraput, Odisha
+Eguva Dabaru, Koraput, Odisha
+Eguva Kuntigam, Koraput, Odisha
+Eguva Medangi, Parvathipuram Manyam, Andhra Pradesh
+Eguva Sembi, Parvathipuram Manyam, Andhra Pradesh
+Eguva Dagarivalasa, Parvathipuram Manyam, Andhra Pradesh
+Eguva Pottesu, Koraput, Odisha
+Eguva Gunada, Parvathipuram Manyam, Andhra Pradesh
+Eguva Manda, Parvathipuram Manyam, Andhra Pradesh
+Egulavada, Parvathipuram Manyam, Andhra Pradesh
+Eggireddipeta, Vizianagaram, Andhra Pradesh
+Egakandigai, Thiruvallur, Tamil Nadu
+Egayalasa, Alluri Sitharama Raju, Andhra Pradesh
+Eghara, Rohtas, Bihar
+Eguvapalle, Anantapur, Andhra Pradesh
+Eguvagangampalle, Sri Sathya Sai, Andhra Pradesh
+Egnasettipalle, Sri Sathya Sai, Andhra Pradesh
+Eguvabandlacheruvu, Chikkaballapur, Karnataka
+Egalkeri, Koppal, Karnataka
+Egana, Gaya, Bihar
+Egharia, Khargone, Madhya Pradesh
+Eguvatamballapalle, YSR district, Andhra Pradesh
+Eguvapalle, YSR district, Andhra Pradesh
+Eguvapalle, Sri Sathya Sai, Andhra Pradesh
+Eguvapatravandlapalle, Sri Sathya Sai, Andhra Pradesh
+Eguvanelaturu, YSR district, Andhra Pradesh
+Eguvapalle, Annamayya, Andhra Pradesh
+Eguvapalem, Annamayya, Andhra Pradesh
+Eguvaratchapalle, Annamayya, Andhra Pradesh
+Eguvakadapalavandlapalle, Sri Sathya Sai, Andhra Pradesh
+Eguvachakkavandlapalle, Sri Sathya Sai, Andhra Pradesh
+Eguvatotlapalle, Sri Sathya Sai, Andhra Pradesh
+Eguvakukkalupalle, Annamayya, Andhra Pradesh
+Eguvagopiguttapalle, Annamayya, Andhra Pradesh
+Eguvachinnamarri, Annamayya, Andhra Pradesh
+Eguvakorivaripalle, Annamayya, Andhra Pradesh
+Eguvachintapalli, Kolar, Karnataka
+Egopalle, Annamayya, Andhra Pradesh
+Eguvakammapalle, Annamayya, Andhra Pradesh
+Eguvamittapalle, Chittoor, Andhra Pradesh
+Eguvakurmayi, Chittoor, Andhra Pradesh
+Egapalle, Chittoor, Andhra Pradesh
+Eguvacherlopalle, Prakasam, Andhra Pradesh
+Egavamittapalli, Chittoor, Andhra Pradesh
+Egur, Krishnagiri, Tamil Nadu
+Eguvapottireddipalle, Prakasam, Andhra Pradesh
+Egayapalle, Sri Sathya Sai, Andhra Pradesh
+Eguvagottivedu, Annamayya, Andhra Pradesh
+Egavapalle, Nellore, Andhra Pradesh
+Eguvasettivaripalli, YSR district, Andhra Pradesh
+Eguvachenduvayi, YSR district, Andhra Pradesh
+Eguvapalli, YSR district, Andhra Pradesh
+Eguvapalli, Annamayya, Andhra Pradesh
+Eguvareddipalli, Annamayya, Andhra Pradesh
+Eguvaratsapalli, Annamayya, Andhra Pradesh
+Eguvakadiyalapalli, Annamayya, Andhra Pradesh
+Eguvakammapalli, Annamayya, Andhra Pradesh
+Eguvamodulapalli, Chittoor, Andhra Pradesh
+Eguvakandigai, Chittoor, Andhra Pradesh
+Eguvakapakhandriga, Tirupati, Andhra Pradesh
+Egavanadurgapuram, Chittoor, Andhra Pradesh
+Egavanedivadu, Chittoor, Andhra Pradesh
+Egavamuddikuppam, Chittoor, Andhra Pradesh
+Egavakalpattada, Andhra Pradesh
+Egyapuram, Thiruvallur, Tamil Nadu
+Eguvakonataneri, Tirupati, Andhra Pradesh
+Eguvakalavakuru, Tirupati, Andhra Pradesh
+Eguvavidhi, Tirupati, Andhra Pradesh
+Eguvagullur, Tirupati, Andhra Pradesh
+Eguvaputturu, Tirupati, Andhra Pradesh
+Eguvatageli, Tirupati, Andhra Pradesh
+Eguvamelupaka, Tirupati, Andhra Pradesh
+Eguvapundi, Tirupati, Andhra Pradesh
+Eggiyankuppam, Villupuram, Tamil Nadu
+Egapuram, Salem, Tamil Nadu
+Egirimangalam, Tiruchirappalli, Tamil Nadu

@@ -1,0 +1,362 @@
+Ayodhya, Uttar Pradesh
+Aymanam, Kottayam, Kerala
+Aya Nagar, South Delhi, Delhi
+Ayakudi, Dindigul, Tamil Nadu
+Ayancheri, Kozhikode, Kerala
+Ayanavelikulangara Vadakku, Kollam, Kerala
+Ayyalur, Dindigul, Tamil Nadu
+Ayyampettai, Thanjavur, Tamil Nadu
+Ayikudi, Tenkasi district, Tamil Nadu
+Ayyampalaiyam, Dindigul, Tamil Nadu
+Ayodhyapattanam, Salem, Tamil Nadu
+Ayakod, Kanniyakumari, Tamil Nadu
+Ayyanur Teppakkuttai, Salem, Tamil Nadu
+Ayana, Kota, Rajasthan
+Ayyanthopu, Ramanathapuram, Tamil Nadu
+Ayyanapuram, Thoothukkudi, Tamil Nadu
+Ayur, Kollam, Kerala
+Ayodhya, Mayurbhanj, Odisha
+Aymangala, Chitradurga, Karnataka
+Ayirala, Chittoor, Andhra Pradesh
+Ayanur, Shimoga, Karnataka
+Ayan, Hugli, West Bengal
+Ayanavaram, Chennai, Tamil Nadu
+Ayalcheri, Thiruvallur, Tamil Nadu
+Ayattur, Thiruvallur, Tamil Nadu
+Ayara, Jhansi, Uttar Pradesh
+Ayara Lohia, District Etawah, Uttar Pradesh
+Ayana, Auraiya, Uttar Pradesh
+Ayyampet, Thanjavur, Tamil Nadu
+Ayalapur, Jayashankar Bhupalapally, Telangana
+Ayanur, Davanagere, Karnataka
+Ayatapur, Khordha, Odisha
+Ayatan, Kendrapara, Odisha
+Ayalki, Fatehabad, Haryana
+Ayog, Shimla, Himachal Pradesh
+Ayani, Kota, Rajasthan
+Ayali Khurd, Ludhiana, Punjab
+Ayali Kalan, Ludhiana, Punjab
+Ayadnagar Shumali, Hapur, Uttar Pradesh
+Ayajpur, Raichur, Karnataka
+Ayyavarupalli, Narayanpet, Telangana
+Ayyavaripalli, Narayanpet, Telangana
+Ayyavarupalli, Mahbubnagar, Telangana
+Ayyawaruppalli, Rangareddi, Telangana
+Ayodhyapur, Rangareddi, Telangana
+Ayyawarupalli, Rangareddi, Telangana
+Ayawarpali, Rangareddi, Telangana
+Ayyawaripalli, Wanaparthy, Telangana
+Ayubpur, Kannauj, Uttar Pradesh
+Ayar, Etah, Uttar Pradesh
+Ayyawarigudem, Jangoan, Telangana
+Ayodhyapur, Mahabubabad, Telangana
+Ayyagarupalli, Mahabubabad, Telangana
+Ayodhya, Mahabubabad, Telangana
+Ayyagarpalli, Mahabubabad, Telangana
+Ayodhaya ka Dera, Fatehpur, Uttar Pradesh
+Ayah, Fatehpur, Uttar Pradesh
+Ayilapur, Sangareddy, Telangana
+Ayyawarigudam, Rangareddi, Telangana
+Ayyavaripalli, Mahbubnagar, Telangana
+Ayyawarpalli, Nagarkurnool, Telangana
+Ayar, Jaunpur, Uttar Pradesh
+Ayaz Mau, Kaushambi, Uttar Pradesh
+Ayai, Bhadohi, Uttar Pradesh
+Ayar, Varanasi, Uttar Pradesh
+Ayna, Dhule, Maharashtra
+Ayah, Gonda, Uttar Pradesh
+Ayorkhal, Garhwal, Uttarakhand
+Aylapuram, Jagitial, Telangana
+Ayubpur, District Sultanpur, Uttar Pradesh
+Ayun, Anantnag, Jammu and Kashmir
+Ayyavaripeta, Mulugu, Telangana
+Ayalapuram, Mulugu, Telangana
+Ayodhya ka Purwa, Kaushambi, Uttar Pradesh
+Ayan, Shimla, Himachal Pradesh
+Ayyapur, Shajapur, Madhya Pradesh
+Ayapur, District Pratapgarh, Uttar Pradesh
+Ayappakkam, Chengalpattu district, Tamil Nadu
+Ayyapparajugudem, Eluru, Andhra Pradesh
+Ayyavarirudravaram, Eluru, Andhra Pradesh
+Ayodyapuram, Eluru, Andhra Pradesh
+Ayyavaram, East Godavari, Andhra Pradesh
+Ayyagarpet, Khammam, Telangana
+Ayyarakalasarabhavaram, Anakapalli, Andhra Pradesh
+Ayappapalem, Anakapalli, Andhra Pradesh
+Ayyallapalem, Anakapalli, Andhra Pradesh
+Ayyarkalpalem, Anakapalli, Andhra Pradesh
+Ayyargudem, Khammam, Telangana
+Ayyanki, Krishna, Andhra Pradesh
+Ayanada, Visakhapatnam, Andhra Pradesh
+Ayyannapeta, Vizianagaram, Andhra Pradesh
+Ayyavaripeta, Srikakulam, Andhra Pradesh
+Ayyavarigudem, Khammam, Telangana
+Ayyannapalem, Anakapalli, Andhra Pradesh
+Ayyavari Polavaram, Eluru, Andhra Pradesh
+Ayyavarappakhandrika, Nellore, Andhra Pradesh
+Ayothipettai, Thiruvallur, Tamil Nadu
+Ayanallurkandigai, Thiruvallur, Tamil Nadu
+Ayanllur, Thiruvallur, Tamil Nadu
+Ayar Mundar, Nainital, Uttarakhand
+Ayartoli, Bageshwar, Uttarakhand
+Ayarkhali, Bageshwar, Uttarakhand
+Ayyanahalli, Vijayanagar, Karnataka
+Ayyaganabail, Shimoga, Karnataka
+Ayyaparsanapalle, Anantapur, Andhra Pradesh
+Ayyampalle, Anantapur, Andhra Pradesh
+Ayyavaripalle, Anantapur, Andhra Pradesh
+Aynahalli, Tumkur, Karnataka
+Ayyanapalya, Tumkur, Karnataka
+Ayyavaripalli, Chikkaballapur, Karnataka
+Ayyur, Chikmagalur, Karnataka
+Ayagarpalli, Kumuram Bheem Asifabad, Telangana
+Ayambare, Kasaragod, Kerala
+Ayankadavu, Kasaragod, Kerala
+Ayinahalli, Vijayanagar, Karnataka
+Ayyagala Mallapuram, Vijayanagar, Karnataka
+Ayyanahalli, Davanagere, Karnataka
+Ayitolalu, Chitradurga, Karnataka
+Ayyatanahalli, Anantapur, Andhra Pradesh
+Ayyagarlapalle, Anantapur, Andhra Pradesh
+Ayappanahalli, Mandya, Karnataka
+Ayichanahalli, Mysore, Karnataka
+Ayathanahalli, Mandya, Karnataka
+Ayarahalli, Hassan, Karnataka
+Ayichanhalli, Mysore, Karnataka
+Ayyarahalli, Mysore, Karnataka
+Ayrahalli, Mandya, Karnataka
+Ayyanuru, Raichur, Karnataka
+Ayyanakallu, Kurnool, Andhra Pradesh
+Ayyavarigokulapadu, Kurnool, Andhra Pradesh
+Ayipur, Kannur, Kerala
+Ayinikkad, Kozhikode, Kerala
+Ayyaya, Malappuram, Kerala
+Ayirani, Malappuram, Kerala
+Ayankalam, Malappuram, Kerala
+Ayilakkad, Malappuram, Kerala
+Ayirur, Malappuram, Kerala
+Ayethuwarpet, Peddapalli, Telangana
+Ayabatpalli, Hanamkonda, Telangana
+Ayodhya, Koppal, Karnataka
+Ayodi, Koppal, Karnataka
+Aymangala, Kodagu, Karnataka
+Ayas, Birbhum, West Bengal
+Ayra, Murshidabad, West Bengal
+Ayyambhotlapalle, Prakasam, Andhra Pradesh
+Ayyapareddipalle, Prakasam, Andhra Pradesh
+Ayyanapalem, Palnadu, Andhra Pradesh
+Ayari, Hardoi, Uttar Pradesh
+Ayandur, Villupuram, Tamil Nadu
+Ayathil, Kollam, Kerala
+Ayyavaripalle, Andhra Pradesh
+Ayyavarikambaladinne, YSR district, Andhra Pradesh
+Ayyavaripalle, YSR district, Andhra Pradesh
+Ayaluru, Nandyal, Andhra Pradesh
+Ayitandahalli, Kolar, Karnataka
+Ayyavaripalle, Annamayya, Andhra Pradesh
+Ayipalli, Kolar, Karnataka
+Ayanpuramdoddi, Krishnagiri, Tamil Nadu
+Aythandapalli, Dharmapuri, Tamil Nadu
+Ayilampalli, Krishnagiri, Tamil Nadu
+Ayambadi, Tiruvannamalai, Tamil Nadu
+Ayinamukkala, Prakasam, Andhra Pradesh
+Ayyavaripalle, Prakasam, Andhra Pradesh
+Ayyagaripalle, YSR district, Andhra Pradesh
+Ayalurivaripalle, Prakasam, Andhra Pradesh
+Ayyavaripalle, Nellore, Andhra Pradesh
+Ayyanapalle, Prakasam, Andhra Pradesh
+Ayyavaripalem, Prakasam, Andhra Pradesh
+Ayyanapalem, Prakasam, Andhra Pradesh
+Ayyaparajupalem, Prakasam, Andhra Pradesh
+Ayyanakota, Prakasam, Andhra Pradesh
+Ayalapalem, Prakasam, Andhra Pradesh
+Ayyappavaripalem, Prakasam, Andhra Pradesh
+Ayyavaripalli, Nellore, Andhra Pradesh
+Ayyaparazupalli, Annamayya, Andhra Pradesh
+Ayyalarazupalli, Annamayya, Andhra Pradesh
+Ayyapureddipalli, Annamayya, Andhra Pradesh
+Ayyagaripalem, Nellore, Andhra Pradesh
+Ayitampadu, Nellore, Andhra Pradesh
+Ayyavaripalem, Tirupati, Andhra Pradesh
+Ayyappasettivandlapalli, Tirupati, Andhra Pradesh
+Ayyavandlapalli, Chittoor, Andhra Pradesh
+Ayyavaripalli, Chittoor, Andhra Pradesh
+Ayappagaripalli, Chittoor, Andhra Pradesh
+Ayakulam, Vellore, Tamil Nadu
+Ayanavedu, Chittoor, Andhra Pradesh
+Ayigavundanur, Vellore, Tamil Nadu
+Ayyaparajukhandriga, Tamil Nadu
+Ayyaneri, Thiruvallur, Tamil Nadu
+Ayalampedu, Ranipet district, Tamil Nadu
+Ayapedu, Ranipet district, Tamil Nadu
+Ayyantangal, Ranipet district, Tamil Nadu
+Ayal, Ranipet district, Tamil Nadu
+Ayanambakkam, Chittoor, Andhra Pradesh
+Ayyappanaidukhandigai, Ranipet district, Tamil Nadu
+Ayyapareddipalem, Tirupati, Andhra Pradesh
+Ayyapalem, Tirupati, Andhra Pradesh
+Ayyavaripalaiyam, Tirupati, Andhra Pradesh
+Ayyappanayakankhandrika, Tirupati, Andhra Pradesh
+Ayalur, Thiruvallur, Tamil Nadu
+Ayyampalaiyam, Tiruvannamalai, Tamil Nadu
+Ayilam, Ranipet district, Tamil Nadu
+Ayyampettai, Ranipet district, Tamil Nadu
+Ayappadi, Ranipet district, Tamil Nadu
+Ayyavadi, Tiruvannamalai, Tamil Nadu
+Ayilavadi, Tiruvannamalai, Tamil Nadu
+Ayyantoppu, Villupuram, Tamil Nadu
+Ayyanpettai, Kancheepuram, Tamil Nadu
+Ayamachcheri, Kancheepuram, Tamil Nadu
+Ayakalattur, Kancheepuram, Tamil Nadu
+Ayikunnam, Chengalpattu district, Tamil Nadu
+Ayinithara, Wayanad, Kerala
+Aynimala, Wayanad, Kerala
+Aylamola, Wayanad, Kerala
+Ayanikkod, Malappuram, Kerala
+Ayinikkad, Malappuram, Kerala
+Ayyankol, Wayanad, Kerala
+Ayrediboti, Wayanad, Kerala
+Ayinur, Thrissur, Kerala
+Ayyanthol, Thrissur, Kerala
+Ayanikkad, Thrissur, Kerala
+Ayyappankavu, Palakkad district, Kerala
+Ayyazhi, Thrissur, Kerala
+Ayakkurusshi, Palakkad district, Kerala
+Ayakkad, Palakkad district, Kerala
+Ayirapuram, Ernakulam, Kerala
+Ayyampalaiyam, Coimbatore, Tamil Nadu
+Ayaparambu, Alappuzha, Kerala
+Ayappankandam, Kollam, Kerala
+Ayanjikonam, Thiruvananthapuram, Kerala
+Ayiranallur, Kollam, Kerala
+Ayanikattukonam, Thiruvananthapuram, Kerala
+Ayilattu, Thiruvananthapuram, Kerala
+Ayirurpara, Thiruvananthapuram, Kerala
+Ayyanpura, Chamrajnagar, Karnataka
+Ayyakavundanpurur, Coimbatore, Tamil Nadu
+Ayyampalaiyam, Tiruppur, Tamil Nadu
+Ayikkad, Ernakulam, Kerala
+Ayirur, Ernakulam, Kerala
+Ayam, Ernakulam, Kerala
+Ayiramtayilbhagam, Alappuzha, Kerala
+Ayyankoikkal, Pattanamtitta, Kerala
+Ayanavelikulangara Kesavapuram, Kollam, Kerala
+Ayanavelikulangara Tekku, Kollam, Kerala
+Ayippulabhagam, Kollam, Kerala
+Ayirantenguseri, Kollam, Kerala
+Ayattilaseri, Kollam, Kerala
+Ayirur, Thiruvananthapuram, Kerala
+Ayalur, Erode, Tamil Nadu
+Ayyampudur, Erode, Tamil Nadu
+Ayyampalaiyam, Erode, Tamil Nadu
+Ayipalaiyam, Erode, Tamil Nadu
+Ayikavundanpalaiyam, Tiruppur, Tamil Nadu
+Ayarapalaiyam, Tiruppur, Tamil Nadu
+Ayyampudur, Salem, Tamil Nadu
+Ayanayakkanur, Erode, Tamil Nadu
+Ayyanparappu, Erode, Tamil Nadu
+Ayikavundanpalaiyam, Erode, Tamil Nadu
+Ayikkattuvalasu, Erode, Tamil Nadu
+Ayyanpalaiyam, Salem, Tamil Nadu
+Ayyankattuvalavu, Salem, Tamil Nadu
+Ayittasanur, Salem, Tamil Nadu
+Ayyampalaiyam, Namakkal, Tamil Nadu
+Ayyakavundanpalaiyam, Namakkal, Tamil Nadu
+Ayyanur, Karur, Tamil Nadu
+Ayyampalaiyam, Karur, Tamil Nadu
+Ayyappanayakkanpalaiyam, Tiruppur, Tamil Nadu
+Ayyampalaiyampudur, Tiruppur, Tamil Nadu
+Ayyur, Ariyalur, Tamil Nadu
+Ayyappanayakkanpettai, Ariyalur, Tamil Nadu
+Ayirakkalavan, Ariyalur, Tamil Nadu
+Ayyavadi, Thanjavur, Tamil Nadu
+Ayyampettai, Thiruvarur, Tamil Nadu
+Aykkudi, Thiruvarur, Tamil Nadu
+Ayyur, Nagapattinam, Tamil Nadu
+Aymur, Nagapattinam, Tamil Nadu
+Ayyanpatti, Thanjavur, Tamil Nadu
+Ayakkarambalam, Nagapattinam, Tamil Nadu
+Ayiradharmam, Virudhunagar, Tamil Nadu
+Ayarppattinatham, Tenkasi district, Tamil Nadu
+Ayapuram, Tenkasi district, Tamil Nadu
+Ayyanarkulam, Tenkasi district, Tamil Nadu
+Ayubkhanpuram, Tirunelveli Kattabo, Tamil Nadu
+Ayyanaruttu, Thoothukkudi, Tamil Nadu
+Ayaneri, Tirunelveli Kattabo, Tamil Nadu
+Ayarkulam, Tirunelveli Kattabo, Tamil Nadu
+Ayyapparajapuram, Thoothukkudi, Tamil Nadu
+Ayyanarkulampatti, Thoothukkudi, Tamil Nadu
+Ayyanakkavundanur, Dindigul, Tamil Nadu
+Ayilur, Dindigul, Tamil Nadu
+Ayyapatti, Dindigul, Tamil Nadu
+Ayyur, Madurai, Tamil Nadu
+Ayinappatti, Tiruchirappalli, Tamil Nadu
+Ayattampatti, Tiruchirappalli, Tamil Nadu
+Ayyappatti, Sivaganga, Tamil Nadu
+Ayyanperuvai, Tiruchirappalli, Tamil Nadu
+Ayyapatti, Sivaganga, Tamil Nadu
+Ayitapati, Tiruppur, Tamil Nadu
+Ayyapatti, Madurai, Tamil Nadu
+Ayyannattevanpatti, Theni, Tamil Nadu
+Ayettampatti, Tiruchirappalli, Tamil Nadu
+Ayilappettai, Karur, Tamil Nadu
+Ayyampalaiyam, Tiruchirappalli, Tamil Nadu
+Ayyanapuram, Tiruchirappalli, Tamil Nadu
+Ayyankovilpatti, Tiruchirappalli, Tamil Nadu
+Ayyankulattuppatti, Tiruchirappalli, Tamil Nadu
+Ayyakkavundanpatti, Karur, Tamil Nadu
+Ayyantoppu, Tiruchirappalli, Tamil Nadu
+Ayyampatti, Tiruchirappalli, Tamil Nadu
+Ayangudippatti, Pudukkottai, Tamil Nadu
+Ayipatti, Pudukkottai, Tamil Nadu
+Ayikkudi, Tiruchirappalli, Tamil Nadu
+Ayinapuram, Thanjavur, Tamil Nadu
+Ayyampettai, Tiruchirappalli, Tamil Nadu
+Ayyaswamipatti, Thanjavur, Tamil Nadu
+Ayoddippatti, Thanjavur, Tamil Nadu
+Ayppatti, Thanjavur, Tamil Nadu
+Ayikudivayal, Pudukkottai, Tamil Nadu
+Ayyappatti, Pudukkottai, Tamil Nadu
+Ayyampatti, Pudukkottai, Tamil Nadu
+Ayangudi, Pudukkottai, Tamil Nadu
+Ayyanarpatti, Pudukkottai, Tamil Nadu
+Ayinippatti, Sivaganga, Tamil Nadu
+Ayyanapuram, Madurai, Tamil Nadu
+Ayilangudi, Madurai, Tamil Nadu
+Ayanpappakudi, Madurai, Tamil Nadu
+Ayyanarkulappatti, Ramanathapuram, Tamil Nadu
+Ayyanarkulam, Ramanathapuram, Tamil Nadu
+Ayyanarkulam, Sivaganga, Tamil Nadu
+Aykkudi, Ramanathapuram, Tamil Nadu
+Ayappadikulam, Tirunelveli Kattabo, Tamil Nadu
+Aymudi Paracheri, Tirunelveli Kattabo, Tamil Nadu
+Ayikkavundanpalaiyam, Tiruppur, Tamil Nadu
+Ayithirapakkam, Kallakurichi district, Tamil Nadu
+Ayyampatti, Karur, Tamil Nadu
+Ayyanarpalaiyam, Cuddalore, Tamil Nadu
+Ayikkudi, Perambalur, Tamil Nadu
+Ayyampatti, Dindigul, Tamil Nadu
+Ayichchavadi, Ariyalur, Tamil Nadu
+Ayanampalaiyam, Villupuram, Tamil Nadu
+Ayyampettai, Kallakurichi district, Tamil Nadu
+Ayyur Agaram, Villupuram, Tamil Nadu
+Ayyankovilpattu, Villupuram, Tamil Nadu
+Ayyanur Akkaramangalam, Cuddalore, Tamil Nadu
+Ayippettai, Cuddalore, Tamil Nadu
+Ayipuram, Cuddalore, Tamil Nadu
+Ayangudi, Cuddalore, Tamil Nadu
+Ayyankuttipalaiyam, Puducherry
+Ayyampatti, Theni, Tamil Nadu
+Ayyanapuram, Theni, Tamil Nadu
+Ayyampatti, Madurai, Tamil Nadu
+Ayippalli, Mayiladuthurai district, Tamil Nadu
+Ayipalaiyam, Namakkal, Tamil Nadu
+Ayattakuttai, Namakkal, Tamil Nadu
+Ayakkuttaipalaiyam, Namakkal, Tamil Nadu
+Ayyampudur, Namakkal, Tamil Nadu
+Ayalpatti, Namakkal, Tamil Nadu
+Ayyanarpalaiyam, Salem, Tamil Nadu
+Ayinarpalaiyam, Perambalur, Tamil Nadu
+Ayinapuram, Perambalur, Tamil Nadu
+Ayilur, Perambalur, Tamil Nadu
+Ayinavalli, Konaseema, Andhra Pradesh

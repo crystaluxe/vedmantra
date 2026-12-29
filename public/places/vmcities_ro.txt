@@ -1,0 +1,979 @@
+Rohini, North Delhi, Delhi
+Rohtak, Haryana
+Rourkela, Sundargarh, Odisha
+Robertsonpet, Kolar, Karnataka
+Roorkee, Haridwar, Uttarakhand
+Roha, Raigarh, Maharashtra
+Roshanpura, South West Delhi, Delhi
+Ropar, Rupnagar, Punjab
+Robertsganj, Sonbhadra, Uttar Pradesh
+Rosera, Samastipur, Bihar
+Ron, Gadag, Karnataka
+Roing, Lower Dibang Valley, Arunachal Pradesh
+Roha, Kutch, Gujarat
+Rohru, Shimla, Himachal Pradesh
+Rosera, Narsimhapur, Madhya Pradesh
+Ror, Rewa, Madhya Pradesh
+Rozi Mata, Jamnagar, Gujarat
+Royapuram, Chennai, Tamil Nadu
+Rowta, Udalguri, Assam
+Rotung, Siang, Arunachal Pradesh
+Rosia, Jodhpur, Rajasthan
+Roshanganj, Gaya, Bihar
+Roshan, Sikar, Rajasthan
+Roro, Pashchim Singhbhum, Jharkhand
+Rori, Sirsa, Haryana
+Rorawad, Sawai Madhopur, Rajasthan
+Rora Bhatpura, Jhansi, Uttar Pradesh
+Rora, Bikaner, Rajasthan
+Rople, Solapur, Maharashtra
+Ropla Buzurg, Solapur, Maharashtra
+Roogee, Bijapur, Karnataka
+Ronvel, Valsad, Gujarat
+Rontha, Sundargarh, Odisha
+Rongsanggiri, South West Garo Hills, Meghalaya
+Rongrenggiri, East Garo Hills, Meghalaya
+Rongram, West Garo Hills, Meghalaya
+Rongra, South Garo Hills, Meghalaya
+Rongmachokgiri, West Garo Hills, Meghalaya
+Rongjeng, East Garo Hills, Meghalaya
+Rongdu, Leh, Ladakh
+Rongchugiri, West Garo Hills, Meghalaya
+Rongat, Andaman and Nicobar Islands
+Rong, Leh, Ladakh
+Rondapolli, Koraput, Odisha
+Rombha, Ganjam, Odisha
+Rollapenta, Prakasam, Andhra Pradesh
+Rolla, Sri Sathya Sai, Andhra Pradesh
+Rohal, Sikar, Rajasthan
+Rol, Nagaur, Rajasthan
+Rojri, Ganganagar, Rajasthan
+Rojhava, Nandurbar, Maharashtra
+Roida, Kendujhar, Odisha
+Rohti, Patiala, Punjab
+Rohrabandh, Dhanbad, Jharkhand
+Rohoni, Anand, Gujarat
+Rohna Kalan, Chhindwara, Madhya Pradesh
+Rohna, Wardha, Maharashtra
+Rohla, Barmer, Rajasthan
+Rohisa, Amreli, Gujarat
+Rohini, Nagaur, Rajasthan
+Rohini, Deogarh, Jharkhand
+Rohini, Jhargram, West Bengal
+Rohina, Nagaur, Rajasthan
+Rohera, Sirohi, Rajasthan
+Rohat, Pali, Rajasthan
+Rohankhed, Buldhana, Maharashtra
+Rohania, Umaria, Madhya Pradesh
+Rohania, Shahdol, Madhya Pradesh
+Rohana, Muzaffarnagar, Uttar Pradesh
+Rodhain, Karauli, Rajasthan
+Roddam, Sri Sathya Sai, Andhra Pradesh
+Roang, Leh, Ladakh
+Rohand, North 24 Parganas, West Bengal
+Rohiranwali Satharan, Ganganagar, Rajasthan
+Rohiranwali Rathan, Ganganagar, Rajasthan
+Roual, Rajauri, Jammu and Kashmir
+Rotan Singh Ki Dhani, Jaisalmer, Rajasthan
+Rowchha, Baramula, Jammu and Kashmir
+Rohno Khurd, Ludhiana, Punjab
+Rohat, Sonipat, Haryana
+Rohi, Jammu, Jammu and Kashmir
+Rosinar, Kupwara, Jammu and Kashmir
+Roshanpur, District Saharanpur, Uttar Pradesh
+Roni Harjipur, Muzaffarnagar, Uttar Pradesh
+Ronija, Bundi, Rajasthan
+Rosanda, Bundi, Rajasthan
+Rohni, Garhwal, Uttarakhand
+Royapettah, Chennai, Tamil Nadu
+Rokha ki Dhani, Jhunjhunu, Rajasthan
+Rodha, Bhiwani, Haryana
+Roshanpura, Jhunjhunu, Rajasthan
+Rohno Kalan, Ludhiana, Punjab
+Roshanpur, Ambala, Haryana
+Rohar Jagir, Patiala, Punjab
+Rohti, Kurukshetra, Haryana
+Rotele ka Khirk, Tikamgarh, Madhya Pradesh
+Ronda, Sagar, Madhya Pradesh
+Rorai, Tikamgarh, Madhya Pradesh
+Ronra, Sagar, Madhya Pradesh
+Rora, Budaun, Uttar Pradesh
+Rota, Budaun, Uttar Pradesh
+Ropalpur, Kannauj, Uttar Pradesh
+Rora, Bhind, Madhya Pradesh
+Roshangpur, Auraiya, Uttar Pradesh
+Romai Diwara, District Jalaun, Uttar Pradesh
+Romai Mustaqil, District Jalaun, Uttar Pradesh
+Rotanpura, Jhansi, Uttar Pradesh
+Ronaha, Auraiya, Uttar Pradesh
+Rondapur, Auraiya, Uttar Pradesh
+Rohaniya, Tikamgarh, Madhya Pradesh
+Roherewala, Jaisalmer, Rajasthan
+Rola ki Dhani, Jodhpur, Rajasthan
+Rohida, Sirohi, Rajasthan
+Rolasar, Churu, Rajasthan
+Romgiri, West Garo Hills, Meghalaya
+Rongra Asimgiri, South Garo Hills, Meghalaya
+Rosekandi, Cachar, Assam
+Roisa, Nagaur, Rajasthan
+Roja, Nagaur, Rajasthan
+Rohina, Jodhpur, Rajasthan
+Roriawan, Ajmer, Rajasthan
+Rollapadu, Kurnool, Andhra Pradesh
+Rodappanayakkanpatti, Mizoram
+Rohoda, Yavatmal, Maharashtra
+Roshangaon, Jalna, Maharashtra
+Rogda, Janjgir-Champa, Chhattisgarh
+Rohda, Janjgir-Champa, Chhattisgarh
+Rola, Ratlam, Madhya Pradesh
+Roda, Mahasamund, Chhattisgarh
+Rowmari, Darrang, Assam
+Romai, Dibrugarh, Assam
+Rojhala, Jind, Haryana
+Rodh, Jind, Haryana
+Rojhpur, Rewari, Haryana
+Rohna, Sonipat, Haryana
+Ropa, Mandi, Himachal Pradesh
+Ror, Mandi, Himachal Pradesh
+Ropru, Mandi, Himachal Pradesh
+Rojani, Churu, Rajasthan
+Rodwal, Alwar, Rajasthan
+Roh, Rajauri, Jammu and Kashmir
+Rohandah, Mandi, Himachal Pradesh
+Roharah, Mandi, Himachal Pradesh
+Rohni, Mandi, Himachal Pradesh
+Rohal, Mandi, Himachal Pradesh
+Ropri, Shimla, Himachal Pradesh
+Ropli, Mandi, Himachal Pradesh
+Rosinar Baihk, Kupwara, Jammu and Kashmir
+Ropri, Mandi, Himachal Pradesh
+Ropra, Mandi, Himachal Pradesh
+Rokhlu, Mandi, Himachal Pradesh
+Ropa, Kulu, Himachal Pradesh
+Roha, Kulu, Himachal Pradesh
+Ropla, Mandi, Himachal Pradesh
+Rorha, Kulu, Himachal Pradesh
+Rohchha, Kulu, Himachal Pradesh
+Ropli, Kulu, Himachal Pradesh
+Ropri, Kulu, Himachal Pradesh
+Ropi, Shimla, Himachal Pradesh
+Roplu, Kulu, Himachal Pradesh
+Rogehr, Kulu, Himachal Pradesh
+Roheranwali, Fazilka, Punjab
+Roranwala, Fazilka, Punjab
+Roranwala, Muktsar, Punjab
+Roni, Shimla, Himachal Pradesh
+Rowan, Shimla, Himachal Pradesh
+Roti, Shimla, Himachal Pradesh
+Rohalti, Shimla, Himachal Pradesh
+Ropru, Kulu, Himachal Pradesh
+Rohila, Shimla, Himachal Pradesh
+Ronthi, Shimla, Himachal Pradesh
+Rog, Solan, Himachal Pradesh
+Rotla, Solan, Himachal Pradesh
+Rohar, Solan, Himachal Pradesh
+Rohi, Sirmaur, Himachal Pradesh
+Roja, Yamunanagar, Haryana
+Ror Chhappar, Yamunanagar, Haryana
+Rori, Sirmaur, Himachal Pradesh
+Rohari, Sirmaur, Himachal Pradesh
+Rohru, Sirmaur, Himachal Pradesh
+Rowada, Sirmaur, Himachal Pradesh
+Roranwali, Sirmaur, Himachal Pradesh
+Roj, Sirmaur, Himachal Pradesh
+Roiya, Sirmaur, Himachal Pradesh
+Rolagarh, Sirmaur, Himachal Pradesh
+Roja, Alwar, Rajasthan
+Rohana, Sirmaur, Himachal Pradesh
+Ror Lani, Sirmaur, Himachal Pradesh
+Roara, Sirmaur, Himachal Pradesh
+Ronijo, Alwar, Rajasthan
+Roshanpur Pelon, District Saharanpur, Uttar Pradesh
+Ronpur, Alwar, Rajasthan
+Ronijapahar, Alwar, Rajasthan
+Ronija Jat, Alwar, Rajasthan
+Roshanabad, Haridwar, Uttarakhand
+Rohalki, Haridwar, Uttarakhand
+Ronsara Ghati, Raisen, Madhya Pradesh
+Ronsara, Raisen, Madhya Pradesh
+Roria Nala, Narsimhapur, Madhya Pradesh
+Rorha, Raisen, Madhya Pradesh
+Ronsi ka Barapura, Karauli, Rajasthan
+Ronsi, Karauli, Rajasthan
+Rolana, Kota, Rajasthan
+Rojhra, Betul, Madhya Pradesh
+Rojhni, Chhindwara, Madhya Pradesh
+Rohna, Chhindwara, Madhya Pradesh
+Rohnadhana, Chhindwara, Madhya Pradesh
+Rohna, Betul, Madhya Pradesh
+Roshankheda, Amravati Division, Maharashtra
+Rohna, Nagpur Division, Maharashtra
+Rohirawala, Hanumangarh, Rajasthan
+Rojgata, Sabarkantha, Gujarat
+Rothau, Sabarkantha, Gujarat
+Ro, Sabarkantha, Gujarat
+Roda, Moga, Punjab
+Rov, Udaipur, Rajasthan
+Rorda, Udaipur, Rajasthan
+Roshanwala, Moga, Punjab
+Rohalki Dayalpur, Haridwar, Uttarakhand
+Ror, Ludhiana, Punjab
+Roopnagar, Central Delhi, Delhi
+Rohtasnagar, Shahdara, Delhi
+Rohillapur, Gautam Buddha Nagar, Uttar Pradesh
+Rohtasgarhi, Ghaziabad, Uttar Pradesh
+Rori, Ghaziabad, Uttar Pradesh
+Roshanpur, Gautam Buddha Nagar, Uttar Pradesh
+Roni, Gautam Buddha Nagar, Uttar Pradesh
+Rori Kapura, Faridkot, Punjab
+Romblawala, Hoshiarpur, Punjab
+Ror, Hoshiarpur, Punjab
+Rodhiana, Ajmer, Rajasthan
+Rojron ka Baria, Rajsamand, Rajasthan
+Rora, Udaipur, Rajasthan
+Rojri, Bhilwara, Rajasthan
+Roshanwala, Sangrur, Punjab
+Rohan, Sirsa, Haryana
+Rogla, Sangrur, Punjab
+Rojhanwali, Punjab
+Rockselwa, Kinnaur, Himachal Pradesh
+Roghi, Kinnaur, Himachal Pradesh
+Roshan Zamirpur, Bijnor, Uttar Pradesh
+Rotapur, Bareilly, Uttar Pradesh
+Roja Kalan, Jhalawar, Rajasthan
+Rohilapalli, Mancherial, Telangana
+Rohi, Gautam Buddha Nagar, Uttar Pradesh
+Rompalli, Gadchiroli, Maharashtra
+Rokdanda, Namchi, Sikkim
+Rong, Namchi, Sikkim
+Rorathang, Pakyong, Sikkim
+Rojara, Jhunjhunu, Rajasthan
+Rohala, Ludhiana, Punjab
+Rohina, Jalna, Maharashtra
+Rohti Basta Singhwali, Patiala, Punjab
+Rohta, Patiala, Punjab
+Rohti Mauran, Patiala, Punjab
+Roshanpuri, Bid, Maharashtra
+Rokadwadi, Parbhani, Maharashtra
+Ror Majri, Ludhiana, Punjab
+Rorgarh, Patiala, Punjab
+Rode Majra, Rupnagar, Punjab
+Roi, Latur, Maharashtra
+Rohina, Latur, Maharashtra
+Ronchhi, Mathura, Uttar Pradesh
+Roj Khera, Jind, Haryana
+Roherian, Kaithal, Haryana
+Rohera, Kaithal, Haryana
+Rojagiribawachiwadi, Osmanabad, Maharashtra
+Ronda, Bulandshahr, Uttar Pradesh
+Rosangi, Gulbarga, Karnataka
+Rolla, Bidar, Karnataka
+Rohasi, Baloda Bazar, Chhattisgarh
+Rogadih, Kondagaon, Chhattisgarh
+Rodalbandi, Raichur, Karnataka
+Rodra, Bemetara, Chhattisgarh
+Rohi Pimpalgaon Tanda, Nanded, Maharashtra
+Roshangaon, Nanded, Maharashtra
+Rohta, Agra, Uttar Pradesh
+Rohna, Etah, Uttar Pradesh
+Rohani, Wardha, Maharashtra
+Rohtek, Yavatmal, Maharashtra
+Rotha, Wardha, Maharashtra
+Rohankhera, Wardha, Maharashtra
+Rohpat, Yavatmal, Maharashtra
+Ron, Sagar, Madhya Pradesh
+Ronra, Damoh, Madhya Pradesh
+Ronsra, Damoh, Madhya Pradesh
+Rojha, Jabalpur, Madhya Pradesh
+Roshannagar, Kasganj, Uttar Pradesh
+Rorawar, Aligarh, Uttar Pradesh
+Rohna Singhpur, Aligarh, Uttar Pradesh
+Ronsra, Narsimhapur, Madhya Pradesh
+Ronsri, Narsimhapur, Madhya Pradesh
+Rohiya, Narsimhapur, Madhya Pradesh
+Roriyapura, Morena, Madhya Pradesh
+Rowat ka Pura, Morena, Madhya Pradesh
+Ronra, Lalitpur, Uttar Pradesh
+Rolmamda, Adilabad, Telangana
+Rohana, Nagpur Division, Maharashtra
+Rohan, Mainpuri, Uttar Pradesh
+Rohilla, Ferrukhabad, Uttar Pradesh
+Rohai, Dhaulpur, Rajasthan
+Rohra, Hardoi, Uttar Pradesh
+Rohli, Kannauj, Uttar Pradesh
+Rori, Kannauj, Uttar Pradesh
+Roda, Shivpuri, Madhya Pradesh
+Roshanpur, Shajahanpur, Uttar Pradesh
+Rohni, Khandwa district, Madhya Pradesh
+Rorakheri, Guna, Madhya Pradesh
+Roriya, Guna, Madhya Pradesh
+Rolpura, Vidisha, Madhya Pradesh
+Rohal, Hathras, Uttar Pradesh
+Rodduli, Hathras, Uttar Pradesh
+Rohi, Hathras, Uttar Pradesh
+Rollakall Tanda, Warangal Rural, Telangana
+Rollakall, Warangal Rural, Telangana
+Roza Alipet, Mahabubabad, Telangana
+Roshnapur, Auraiya, Uttar Pradesh
+Rohini, Kanpur Dehat, Uttar Pradesh
+Rollakallu, Nalgonda, Telangana
+Roshanmau, Kanpur Dehat, Uttar Pradesh
+Rohansi, Firozabad, Uttar Pradesh
+Rohinia, Mahoba, Uttar Pradesh
+Roshnabad, District Banda, Uttar Pradesh
+Roshanpur, Fatehpur, Uttar Pradesh
+Rosar, Khandwa district, Madhya Pradesh
+Roh Khurd, District Pratapgarh, Uttar Pradesh
+Roh Kalan, District Pratapgarh, Uttar Pradesh
+Rohiaon, Jaunpur, Uttar Pradesh
+Roni, Jhansi, Uttar Pradesh
+Rohani, Khandwa district, Madhya Pradesh
+Roshiya, Khargone, Madhya Pradesh
+Roshiya, Khandwa district, Madhya Pradesh
+Roshanpura, Mahoba, Uttar Pradesh
+Rohi Khas, Agra, Uttar Pradesh
+Roshanhar, Khandwa district, Madhya Pradesh
+Rohni, Burhanpur, Madhya Pradesh
+Ronda, Khargone, Madhya Pradesh
+Rojhara, Raisen, Madhya Pradesh
+Rora, Chhatarpur, Madhya Pradesh
+Roanpar, Azamgarh, Uttar Pradesh
+Ronki ka Pura, Agra, Uttar Pradesh
+Rose ka Pura, Morena, Madhya Pradesh
+Rohanda, Bhind, Madhya Pradesh
+Roai ka Pura, Bhind, Madhya Pradesh
+Roshnahar, Mirzapur, Uttar Pradesh
+Ronija, Shivpuri, Madhya Pradesh
+Rohna, Buldhana, Maharashtra
+Ronsara, Damoh, Madhya Pradesh
+Rolgaon, Harda, Madhya Pradesh
+Rohankhi, Bihar
+Ronija, Jhansi, Uttar Pradesh
+Rohda, Ghazipur, Uttar Pradesh
+Rohinikhera, Betul, Madhya Pradesh
+Rora, Amravati Division, Maharashtra
+Rozrikhera, Betul, Madhya Pradesh
+Rondha, Betul, Madhya Pradesh
+Rohnibhan, Buxar, Bihar
+Rohdaspatti, Rohtas, Bihar
+Rohana, Yavatmal, Maharashtra
+Rohana, Amravati Division, Maharashtra
+Rohankhed, Amravati Division, Maharashtra
+Ronga, Bhandara, Maharashtra
+Rohankheda, Akola, Maharashtra
+Rohana, Akola, Maharashtra
+Rohana, Washim, Maharashtra
+Rohan, Akola, Maharashtra
+Rohanitola, Bhandara, Maharashtra
+Roha, Bhandara, Maharashtra
+Rohana, Bhandara, Maharashtra
+Ropadandi, Sonbhadra, Uttar Pradesh
+Rohinwan, Sonbhadra, Uttar Pradesh
+Rorwa, Sonbhadra, Uttar Pradesh
+Rohiniyan, Garhwa, Jharkhand
+Rohiniyandamar, Sonbhadra, Uttar Pradesh
+Ropar, Kaimur, Bihar
+Rohila, Garhwa, Jharkhand
+Rohni, Bhandara, Maharashtra
+Rowi, Gadchiroli, Maharashtra
+Rokarwadi, Parbhani, Maharashtra
+Roza, Yadgir, Karnataka
+Roshanganj, Vidisha, Madhya Pradesh
+Royyapalli, Sangareddy, Telangana
+Rora, Vidisha, Madhya Pradesh
+Rotyana, Niwari, Madhya Pradesh
+Rollabanda Penta, Nagarkurnool, Telangana
+Rosalya, Kota, Rajasthan
+Rojri, Agar Malwa, Madhya Pradesh
+Rodgi, Bijapur, Karnataka
+Rohopetti, Yavatmal, Maharashtra
+Rohilla, Mainpuri, Uttar Pradesh
+Rojhauhi, Rewa, Madhya Pradesh
+Rojawah, Rewa, Madhya Pradesh
+Rojhaha, Sidhi, Madhya Pradesh
+Rojhawan, Sidhi, Madhya Pradesh
+Rorighat, Narmadapuram district, Madhya Pradesh
+Rora, Chhindwara, Madhya Pradesh
+Rohni, Yavatmal, Maharashtra
+Rohinia, Panna, Madhya Pradesh
+Rohinia, Satna, Madhya Pradesh
+Rohri, District Pratapgarh, Uttar Pradesh
+Rohni, Narsimhapur, Madhya Pradesh
+Rohni, Damoh, Madhya Pradesh
+Rond, Damoh, Madhya Pradesh
+Rohanbari, Panna, Madhya Pradesh
+Rongwa, Satna, Madhya Pradesh
+Rohi, Bhadohi, Uttar Pradesh
+Rohania, Panna, Madhya Pradesh
+Roh, Varanasi, Uttar Pradesh
+Rohania, Varanasi, Uttar Pradesh
+Rohelapur, Mirzapur, Uttar Pradesh
+Rohania Khurd, Satna, Madhya Pradesh
+Rohanla, Satna, Madhya Pradesh
+Rojohin, Mirzapur, Uttar Pradesh
+Rohinahwan, Sonbhadra, Uttar Pradesh
+Roni, Prayagraj, Uttar Pradesh
+Roshan Khera, District Unnao, Uttar Pradesh
+Roshanganj, District Unnao, Uttar Pradesh
+Rohad, Jhajjar, Haryana
+Roshan Mandi, South West Delhi, Delhi
+Roshan Vihar, South West Delhi, Delhi
+Ropra, Meerut, Uttar Pradesh
+Roshanpur, Bijnor, Uttar Pradesh
+Rothia, Kheri, Uttar Pradesh
+Roha Chandi Khera, Sitapur, Uttar Pradesh
+Rodain, Sitapur, Uttar Pradesh
+Rohna, Ballia, Uttar Pradesh
+Roshan Chak, Bahraich, Uttar Pradesh
+Rosik Purwa, Gonda, Uttar Pradesh
+Rohni Purwa, Gonda, Uttar Pradesh
+Rosan, Seoni, Madhya Pradesh
+Rojhain, Rohtas, Bihar
+Rohna, Bhandara, Maharashtra
+Roshanpur Jagir, Bijnor, Uttar Pradesh
+Rounderi Chhoti, Garhwal, Uttarakhand
+Roshan Singh Purwa, District Raebareli, Uttar Pradesh
+Roshanpur, Moradabad, Uttar Pradesh
+Rotipur, Amethi, Uttar Pradesh
+Roghnathpur, District Sultanpur, Uttar Pradesh
+Ronian Dakhin, District Sultanpur, Uttar Pradesh
+Ronjan Pachchhim, District Sultanpur, Uttar Pradesh
+Ronian Purab, District Sultanpur, Uttar Pradesh
+Rohnian, Umaria, Madhya Pradesh
+Roshanpur Tikari, Fatehpur, Uttar Pradesh
+Rohod, Dhule, Maharashtra
+Rojgaon, Dhule, Maharashtra
+Rohaniya, Chitrakoot, Uttar Pradesh
+Rodepur, Lucknow, Uttar Pradesh
+Rotan, Gonda, Uttar Pradesh
+Rohnibhari, Bahraich, Uttar Pradesh
+Rora Dip, Sambhal, Uttar Pradesh
+Rohanian, District Pilibhit, Uttar Pradesh
+Rohela, Shajahanpur, Uttar Pradesh
+Rohinia, District Raebareli, Uttar Pradesh
+Rohna Miranpur, Bara Banki, Uttar Pradesh
+Roghnathpur, Amethi, Uttar Pradesh
+Ronda, Moradabad, Uttar Pradesh
+Robwala, Punch, Jammu and Kashmir
+Rohida, Chamoli, Uttarakhand
+Rohnibhari, Siddharthnagar, Uttar Pradesh
+Rohuwa, Siddharthnagar, Uttar Pradesh
+Ropur, Badgam, Jammu and Kashmir
+Romu, Pulwama, Jammu and Kashmir
+Rohari, Ayodhya, Uttar Pradesh
+Roli Kalns, Reasi, Jammu and Kashmir
+Rowan, Azamgarh, Uttar Pradesh
+Roal, Jammu, Jammu and Kashmir
+Rowa Babu, Basti, Uttar Pradesh
+Roshannagar, Ayodhya, Uttar Pradesh
+Rohtamnagar, Ayodhya, Uttar Pradesh
+Rohanpara, Ambedkar Nagar, Uttar Pradesh
+Rotigaon, District Sultanpur, Uttar Pradesh
+Rozah Purwa, District Sultanpur, Uttar Pradesh
+Rohua Mustafabad, Azamgarh, Uttar Pradesh
+Rohiawan, District Sultanpur, Uttar Pradesh
+Rozah, District Sultanpur, Uttar Pradesh
+Rozah, District Pratapgarh, Uttar Pradesh
+Rohi Patti, District Pratapgarh, Uttar Pradesh
+Rohianwan, District Sultanpur, Uttar Pradesh
+Rohni, District Sultanpur, Uttar Pradesh
+Roshangarh, Ambedkar Nagar, Uttar Pradesh
+Rohsa, Jaunpur, Uttar Pradesh
+Rohra, Jaunpur, Uttar Pradesh
+Rojwa, Basti, Uttar Pradesh
+Rowangowan, Basti, Uttar Pradesh
+Roshanpur, Azamgarh, Uttar Pradesh
+Roshanpur, Ambedkar Nagar, Uttar Pradesh
+Roza Tola, Maharajganj, Uttar Pradesh
+Rohal, Kulgam, Jammu and Kashmir
+Romatpur, District Pratapgarh, Uttar Pradesh
+Roshnapur, Gorakhpur, Uttar Pradesh
+Ronawe, Ambedkar Nagar, Uttar Pradesh
+Rohwa, Gorakhpur, Uttar Pradesh
+Rohari, Gorakhpur, Uttar Pradesh
+Roshanganj, Azamgarh, Uttar Pradesh
+Ronpur, Azamgarh, Uttar Pradesh
+Rojia, Azamgarh, Uttar Pradesh
+Rohuwa, Gorakhpur, Uttar Pradesh
+Roha, Gorakhpur, Uttar Pradesh
+Ronidiha, Gorakhpur, Uttar Pradesh
+Rohua, Kushinagar, Uttar Pradesh
+Rohua Satbharia, Kushinagar, Uttar Pradesh
+Rohi, Kaushambi, Uttar Pradesh
+Rohia, Deoria, Uttar Pradesh
+Ror, District Pratapgarh, Uttar Pradesh
+Rohua, Gorakhpur, Uttar Pradesh
+Roshanpur, Mau, Uttar Pradesh
+Royur, Mulugu, Telangana
+Rora, Jabalpur, Madhya Pradesh
+Rojhan, Katni, Madhya Pradesh
+Rotipadarna, Doda, Jammu and Kashmir
+Rokali, Doda, Jammu and Kashmir
+Rojhin, Umaria, Madhya Pradesh
+Roganda, Kishtwar, Jammu and Kashmir
+Ronambal Ler, Kathua, Jammu and Kashmir
+Rolyal, Kathua, Jammu and Kashmir
+Rohna, District Pratapgarh, Uttar Pradesh
+Rohi, Prayagraj, Uttar Pradesh
+Rohera, Prayagraj, Uttar Pradesh
+Rokri, Prayagraj, Uttar Pradesh
+Rojwa, Chhotaudepur, Gujarat
+Rorda, Alirajpur, Madhya Pradesh
+Roja, Dhar, Madhya Pradesh
+Rohro, Chamba, Himachal Pradesh
+Rohru, Chamba, Himachal Pradesh
+Roshmal Khurd, Nandurbar, Maharashtra
+Roshmal Budrukh, Nandurbar, Maharashtra
+Roj, Nashik Division, Maharashtra
+Rojri, Indore, Madhya Pradesh
+Rosyawari, Khargone, Madhya Pradesh
+Ronia, Khargone, Madhya Pradesh
+Rohini, Dhule, Maharashtra
+Roto, Seoni, Madhya Pradesh
+Rojkund, Mandla, Madhya Pradesh
+Rokda, Jalgaon, Maharashtra
+Roala, Kangra, Himachal Pradesh
+Ronah, Kangra, Himachal Pradesh
+Ropra, Kangra, Himachal Pradesh
+Ror, Kangra, Himachal Pradesh
+Roroh, Kangra, Himachal Pradesh
+Roranwala Khurd, Amritsar, Punjab
+Roranwala Kalan, Amritsar, Punjab
+Rowana, Mandla, Madhya Pradesh
+Roho, Banas Kantha, Gujarat
+Rosra, Mandla, Madhya Pradesh
+Ronda, Mandla, Madhya Pradesh
+Rokhe, Amritsar, Punjab
+Rondatola, Balaghat, Madhya Pradesh
+Rodewala, Firozpur, Punjab
+Roshan Shahwala, Firozpur, Punjab
+Rolad Latifpur Khera, Sonipat, Haryana
+Rolad Latifpur, Sonipat, Haryana
+Rol, Balaghat, Madhya Pradesh
+Ror Khera, Gurdaspur, Punjab
+Roshna, Balaghat, Madhya Pradesh
+Rondha, Gondiya, Maharashtra
+Roranwali, Gurdaspur, Punjab
+Roshanwala, Jalandhar, Punjab
+Rodawas, Pali, Rajasthan
+Rotimar, Gaurella Pendra Marwahi, Chhattisgarh
+Rojhimuda, Manendragarh Chirimiri Bharatpur, Chhattisgarh
+Rode, Korba, Chhattisgarh
+Roltola, Kabeerdham, Chhattisgarh
+Rol, Kabeerdham, Chhattisgarh
+Rohini, Jalgaon, Maharashtra
+Rohile Budrukh, Nashik Division, Maharashtra
+Rohile Khurd, Aurangabad, Maharashtra
+Rotvad, Jalgaon, Maharashtra
+Romchichli, Khargone, Madhya Pradesh
+Rogda, Korba, Chhattisgarh
+Rogada, Janjgir-Champa, Chhattisgarh
+Rojhandih, Janjgir-Champa, Chhattisgarh
+Rohina, Sarangarh Bilaigarh, Chhattisgarh
+Rora, Gariyaband, Chhattisgarh
+Ronra, Mahasamund, Chhattisgarh
+Rodan Khera, Lucknow, Uttar Pradesh
+Rodan Khera, Hardoi, Uttar Pradesh
+Rohin, Kheri, Uttar Pradesh
+Rorha, Sitapur, Uttar Pradesh
+Rotha, Gadchiroli, Maharashtra
+Ropa, Gondiya, Maharashtra
+Rorian, Hoshiarpur, Punjab
+Rotdhar, Kishtwar, Jammu and Kashmir
+Rondi, Chamba, Himachal Pradesh
+Rohar, Chamba, Himachal Pradesh
+Rondawahi, Gadchiroli, Maharashtra
+Rod ka Gura, Rajsamand, Rajasthan
+Roli, Kabeerdham, Chhattisgarh
+Roshanpur, Bara Banki, Uttar Pradesh
+Roldahpur, Bara Banki, Uttar Pradesh
+Roshannagar, Bara Banki, Uttar Pradesh
+Rohra, Mungeli, Chhattisgarh
+Ropa, Kangra, Himachal Pradesh
+Ropru, Kangra, Himachal Pradesh
+Rolang, Mandi, Himachal Pradesh
+Rot, Mandi, Himachal Pradesh
+Rori Kori, Kangra, Himachal Pradesh
+Rohra, Baloda Bazar, Chhattisgarh
+Ror Mazara, Hoshiarpur, Punjab
+Rolda Kotha, Shahid Bhagat Singh Nagar, Punjab
+Ropa, Hamirpur, Himachal Pradesh
+Rottian, Hamirpur, Himachal Pradesh
+Rosara, Mahasamund, Chhattisgarh
+Rohina, Mahasamund, Chhattisgarh
+Ropa Padhar, Mandi, Himachal Pradesh
+Rota, Mandi, Himachal Pradesh
+Rohan, Mandi, Himachal Pradesh
+Rora, Mandi, Himachal Pradesh
+Ropa, Bilaspur, Himachal Pradesh
+Rohan, Bilaspur, Himachal Pradesh
+Rora, Ajitgarh, Punjab
+Rogi, Solan, Himachal Pradesh
+Ropara, Jaipur, Rajasthan
+Rohela, Shimla, Himachal Pradesh
+Roura, Solan, Himachal Pradesh
+Rosanda-ki-Jhonpria, Bundi, Rajasthan
+Rola, Banswara, Rajasthan
+Rohinia, Banswara, Rajasthan
+Royania Ramsingh, Banswara, Rajasthan
+Royania Dalpatsingh, Banswara, Rajasthan
+Royania, Banswara, Rajasthan
+Rojia, Banswara, Rajasthan
+Rojia, Jhabua, Madhya Pradesh
+Rotan, Shimla, Himachal Pradesh
+Rohanpadar, Nuapada, Odisha
+Rokal, Nuapada, Odisha
+Rohalka, District Saharanpur, Uttar Pradesh
+Rogla Hathauli, District Saharanpur, Uttar Pradesh
+Rohalki, District Saharanpur, Uttar Pradesh
+Rodo, Garhwa, Jharkhand
+Rohra, Garhwa, Jharkhand
+Rota Khera, Dehradun, Uttarakhand
+Rovvagadda, Alluri Sitharama Raju, Andhra Pradesh
+Rojwas, Ujjain, Madhya Pradesh
+Rongchil Dogri, Kinnaur, Himachal Pradesh
+Rorang Saring Dogri, Kinnaur, Himachal Pradesh
+Rovang Dogri, Kinnaur, Himachal Pradesh
+Rohinapali, Sarangarh Bilaigarh, Chhattisgarh
+Roliyakheri, Shajapur, Madhya Pradesh
+Rotiah, Garhwal, Uttarakhand
+Roidu, Garhwal, Uttarakhand
+Rora, Bulandshahr, Uttar Pradesh
+Roinda, Bulandshahr, Uttar Pradesh
+Roshanpur, Bulandshahr, Uttar Pradesh
+Ronail Khurd, Dewas, Madhya Pradesh
+Rohini, Sundargarh, Odisha
+Rojiya, Rajgarh, Madhya Pradesh
+Rojar Kalan, Rajgarh, Madhya Pradesh
+Roshiya, Rajgarh, Madhya Pradesh
+Rotigaon, Bara Banki, Uttar Pradesh
+Rojhaya Bhikham Shah, District Raebareli, Uttar Pradesh
+Rokha, District Raebareli, Uttar Pradesh
+Rokar, Bara Banki, Uttar Pradesh
+Roshan Lal, Bara Banki, Uttar Pradesh
+Roshanganj, Amethi, Uttar Pradesh
+Rohara, District Pratapgarh, Uttar Pradesh
+Rohnsi Narauli, Amethi, Uttar Pradesh
+Rohnsi Buzurg, Amethi, Uttar Pradesh
+Rolangpadu, Alluri Sitharama Raju, Andhra Pradesh
+Rollagadda, Alluri Sitharama Raju, Andhra Pradesh
+Rolangi, Alluri Sitharama Raju, Andhra Pradesh
+Rompimalla, Khammam, Telangana
+Rolupadu, NTR, Andhra Pradesh
+Robbasingi, Alluri Sitharama Raju, Andhra Pradesh
+Rolugunta, Anakapalli, Andhra Pradesh
+Rongalinayadupalem, Anakapalli, Andhra Pradesh
+Rohinipalli, Kalahandi, Odisha
+Rogaguda, Kalahandi, Odisha
+Rongopiaguda, Malkangiri, Odisha
+Rottakhondi, Koraput, Odisha
+Rongoniaguda, Malkangiri, Odisha
+Rongologuda, Koraput, Odisha
+Ronganiguda, Alluri Sitharama Raju, Andhra Pradesh
+Roddang, Rayagada, Odisha
+Rolaguda, Koraput, Odisha
+Roppa, Rayagada, Odisha
+Rodangi, Rayagada, Odisha
+Rollagadda, Malkangiri, Odisha
+Ronganapuro, Koraput, Odisha
+Ronganiguda, Koraput, Odisha
+Rongomaliguda, Koraput, Odisha
+Ronginiguda, Koraput, Odisha
+Rolangaput, Alluri Sitharama Raju, Andhra Pradesh
+Rongoguda, Koraput, Odisha
+Royyuru, Krishna, Andhra Pradesh
+Rosaiputtu, Koraput, Odisha
+Rochipaka, Rayagada, Odisha
+Rosani, Odisha
+Routhuguda, Rayagada, Odisha
+Routhuranga, Rayagada, Odisha
+Roddavalasa, Parvathipuram Manyam, Andhra Pradesh
+Rompalle, Vizianagaram, Andhra Pradesh
+Rompalle, Parvathipuram Manyam, Andhra Pradesh
+Rongalivanivalasa, Parvathipuram Manyam, Andhra Pradesh
+Rokel, Sukma, Chhattisgarh
+Roddanapalle, Malkangiri, Odisha
+Rompallevalasa, Vizianagaram, Andhra Pradesh
+Rollavaka, Vizianagaram, Andhra Pradesh
+Roagbuta, Sukma, Chhattisgarh
+Rowtipeta, Srikakulam, Andhra Pradesh
+Rolluchappita, Vizianagaram, Andhra Pradesh
+Rosingi, Gajapati, Odisha
+Roliguda, Parvathipuram Manyam, Andhra Pradesh
+Rottavalasa, Srikakulam, Andhra Pradesh
+Ronanki, Srikakulam, Andhra Pradesh
+Rompivalasa, Srikakulam, Andhra Pradesh
+Rongalinayudupalem, Anakapalli, Andhra Pradesh
+Rojar, Rajgarh, Madhya Pradesh
+Rosiya, Rajgarh, Madhya Pradesh
+Rolakheri, Shajapur, Madhya Pradesh
+Ronsala, Rajgarh, Madhya Pradesh
+Ronsla, Shajapur, Madhya Pradesh
+Rolukheri, Sehore, Madhya Pradesh
+Rojawara M., Kheda, Gujarat
+Rojhao, Mahisagar, Gujarat
+Robia, Udaipur, Rajasthan
+Rohan Wara, Dungarpur, Rajasthan
+Rol, Arvalli, Gujarat
+Royania, Mahisagar, Gujarat
+Rohinia Muwara, Mahisagar, Gujarat
+Rohnia, Banswara, Rajasthan
+Ronwari, Banswara, Rajasthan
+Rohat ki Dhani, Pali, Rajasthan
+Rodla, Jalore, Rajasthan
+Roshantola, Bhojpur, Bihar
+Rotapanl, Almora, Uttarakhand
+Ronwara, Pali, Rajasthan
+Roji Para, Dohad, Gujarat
+Rorda, Chhotaudepur, Gujarat
+Rosan, Alirajpur, Madhya Pradesh
+Rotla, Jhabua, Madhya Pradesh
+Ropra, Nainital, Uttarakhand
+Rori, Udaipur, Rajasthan
+Roisa Dhani, Nagaur, Rajasthan
+Roisi, Nagaur, Rajasthan
+Ropaich, Arwal, Bihar
+Roja, Arwal, Bihar
+Rohai, Arwal, Bihar
+Rojhan Bigha, Arwal, Bihar
+Roherakhera, Ajmer, Rajasthan
+Rodpur, Almora, Uttarakhand
+Rojawas, Nagaur, Rajasthan
+Rolyana, Almora, Uttarakhand
+Roari, Pashchim Champaran, Bihar
+Rorawas, Ajmer, Rajasthan
+Rora ka Baria, Bhilwara, Rajasthan
+Rol, Almora, Uttarakhand
+Rolu Piplia, Dewas, Madhya Pradesh
+Roshnabad, Dewas, Madhya Pradesh
+Rojri, Dewas, Madhya Pradesh
+Roshannagar, Budaun, Uttar Pradesh
+Rohania, Bareilly, Uttar Pradesh
+Roheli, Bareilly, Uttar Pradesh
+Rohela, Bareilly, Uttar Pradesh
+Rotha, Bareilly, Uttar Pradesh
+Rokampur, Bareilly, Uttar Pradesh
+Rohri, Budaun, Uttar Pradesh
+Rohua Tal, Gopalganj, Bihar
+Ronmala, Sabarkantha, Gujarat
+Rosar, Barwani, Madhya Pradesh
+Rohinia, Purba Champaran, Bihar
+Rohua, Purba Champaran, Bihar
+Rohua Khas, Purba Champaran, Bihar
+Roshanpura, Khandwa district, Madhya Pradesh
+Rohana, Dhule, Maharashtra
+Rora Ramnagar, District Pilibhit, Uttar Pradesh
+Rohilatola, Patna, Bihar
+Rostampur, Patna, Bihar
+Rohidas Khap, Aurangabad, Bihar
+Rohua, Ballia, Uttar Pradesh
+Rohinya, Dewas, Madhya Pradesh
+Rolagaon, Sehore, Madhya Pradesh
+Rol, Palamu, Jharkhand
+Rohariya, Chatra, Jharkhand
+Rohwe, Gaya, Bihar
+Rompicherla, Palnadu, Andhra Pradesh
+Rohmar, Chatra, Jharkhand
+Rohani Purwa, Chitrakoot, Uttar Pradesh
+Rottigvad, Dharwad, Karnataka
+Roddakampalle, Sri Sathya Sai, Andhra Pradesh
+Roddammapalem, Sri Sathya Sai, Andhra Pradesh
+Rollebetta, Sri Sathya Sai, Andhra Pradesh
+Roppa, Tumkur, Karnataka
+Ropadapalya, Tumkur, Karnataka
+Rojipur, Bangalore Rural, Karnataka
+Rodamvaripalli, Chikkaballapur, Karnataka
+Rotepalli, Mancherial, Telangana
+Rolapahad, Kumuram Bheem Asifabad, Telangana
+Rotta Jabba, Rajauri, Jammu and Kashmir
+Rohua, Samastipur, Bihar
+Rochna, Samastipur, Bihar
+Rohi, Gaya, Bihar
+Rosana, Gaya, Bihar
+Romi, Chatra, Jharkhand
+Rohanyantanr, Kodarma, Jharkhand
+Romi, Hazaribag, Jharkhand
+Roh, Nawada, Bihar
+Rohua, Nawada, Bihar
+Ropnadih, Hazaribag, Jharkhand
+Rohitol, Madhubani, Bihar
+Roppa, Chitradurga, Karnataka
+Rohua, Madhubani, Bihar
+Rohar, Darbhanga, Bihar
+Rohua, Lakhisarai, Bihar
+Rohua, Begusarai, Bihar
+Rohuaman, Saharsa, Bihar
+Rohua, Saharsa, Bihar
+Rohiar, Khagaria, Bihar
+Rohinwa, Khagaria, Bihar
+Royania, Arvalli, Gujarat
+Rodala, Amritsar, Punjab
+Rora, District Jalaun, Uttar Pradesh
+Rolapur, Mancherial, Telangana
+Rompalli, Kumuram Bheem Asifabad, Telangana
+Rodalkundi, Raichur, Karnataka
+Rohan Bigha, Gaya, Bihar
+Rohuatola, Gaya, Bihar
+Roshan Chak, Chatra, Jharkhand
+Rohi Bigha, Gaya, Bihar
+Roshan Chak, Gaya, Bihar
+Roharia, Araria, Bihar
+Rohia, Kishanganj, Bihar
+Rosatampur, Purnia, Bihar
+Rohua, Purnia, Bihar
+Rounia, Katihar, Bihar
+Roharia, Purnia, Bihar
+Routi, Purnia, Bihar
+Roshanpur, Bhagalpur, Bihar
+Rohna, Vaishali, Bihar
+Romantola, Patna, Bihar
+Rohila Chak, Patna, Bihar
+Rotari, Katihar, Bihar
+Roldih, Sahibganj, Jharkhand
+Rohia, Katihar, Bihar
+Roshanganj, Katihar, Bihar
+Roldih, Dumka, Jharkhand
+Rolajiwanpur, Pakur, Jharkhand
+Rolagram, Pakur, Jharkhand
+Rongaipur, Birbhum, West Bengal
+Rohua Shahmian, Vaishali, Bihar
+Rojhani, Barwani, Madhya Pradesh
+Rohua, Vaishali, Bihar
+Rohua, Gaya, Bihar
+Rohariapind, Nalanda, Bihar
+Rosia, Khargone, Madhya Pradesh
+Rojhoda, Jalgaon, Maharashtra
+Rohania, Kishanganj, Bihar
+Rodekhawadi, Jalna, Maharashtra
+Rohilia, Hardoi, Uttar Pradesh
+Rojhai, Hardoi, Uttar Pradesh
+Roda Purwa, Hardoi, Uttar Pradesh
+Roshanpur, Hardoi, Uttar Pradesh
+Roopangarh, Ajmer, Rajasthan
+Rojid, Botad, Gujarat
+Roparlahalli, Chikkaballapur, Karnataka
+Roza, Kurnool, Andhra Pradesh
+Rollampadu, Andhra Pradesh
+Rollapadu, Nandyal, Andhra Pradesh
+Rodamvaripalle, Sri Sathya Sai, Andhra Pradesh
+Ronur, Kolar, Karnataka
+Rollagumpadu, Prakasam, Andhra Pradesh
+Rompidodla, Nellore, Andhra Pradesh
+Rollamadugu, Annamayya, Andhra Pradesh
+Rompicherla, Chittoor, Andhra Pradesh
+Rollavaripalli, Chittoor, Andhra Pradesh
+Rosanuru, Tirupati, Andhra Pradesh
+Roshanagaram, Thiruvallur, Tamil Nadu
+Royaruthupathi, Coimbatore, Tamil Nadu
+Rosnamal, Katihar, Bihar
+Rottikaranur, Coimbatore, Tamil Nadu
+Ronihalli, Dharmapuri, Tamil Nadu
+Rol, Ranchi, Jharkhand
+Ronhe, Khunti, Jharkhand
+Ronhedih, Khunti, Jharkhand
+Rolagutu, Khunti, Jharkhand
+Roro, Khunti, Jharkhand
+Rochap, Ramgarh, Jharkhand
+Roltoli, Ranchi, Jharkhand
+Rongo, Khunti, Jharkhand
+Rotadih, Khunti, Jharkhand
+Rola, Bokaro, Jharkhand
+Rohniatoli, Bokaro, Jharkhand
+Rola, Ranchi, Jharkhand
+Rohinidih, Ranchi, Jharkhand
+Ronredih, Ranchi, Jharkhand
+Rolabera, Ranchi, Jharkhand
+Rohanitanrtoli, Bokaro, Jharkhand
+Rohar, Bokaro, Jharkhand
+Rola, Ramgarh, Jharkhand
+Roria, Bokaro, Jharkhand
+Rogratoli, Khunti, Jharkhand
+Roma, Pashchim Singhbhum, Jharkhand
+Robkera, Pashchim Singhbhum, Jharkhand
+Roladih, Khunti, Jharkhand
+Rowali, Pashchim Singhbhum, Jharkhand
+Roabali, Khunti, Jharkhand
+Roprotoli, Khunti, Jharkhand
+Romba, Khunti, Jharkhand
+Rokab, Khunti, Jharkhand
+Rogodih, Khunti, Jharkhand
+Roriatoli, Chatra, Jharkhand
+Rosna, Chatra, Jharkhand
+Rol, Chatra, Jharkhand
+Rolakuti, Pashchim Singhbhum, Jharkhand
+Robenta, Pashchim Singhbhum, Jharkhand
+Rol, Latehar, Jharkhand
+Rol, Gumla, Jharkhand
+Ropakonatoli, Gumla, Jharkhand
+Roghadih, Gumla, Jharkhand
+Rorettoli, Gumla, Jharkhand
+Rohantoli, Latehar, Jharkhand
+Rohan, Latehar, Jharkhand
+Rorad, Lohardaga, Jharkhand
+Rocho, Lohardaga, Jharkhand
+Rotwatoli, Lohardaga, Jharkhand
+Ronhe, Latehar, Jharkhand
+Rohiniatanrtoli, Ranchi, Jharkhand
+Roliatoli, Latehar, Jharkhand
+Ronihatoli, Lohardaga, Jharkhand
+Rohum, Latehar, Jharkhand
+Roritoli, Gumla, Jharkhand
+Rogo, Ranchi, Jharkhand
+Roghadih, Ranchi, Jharkhand
+Ronrapani, Simdega, Jharkhand
+Rontoli, Simdega, Jharkhand
+Royatoli, Simdega, Jharkhand
+Rokedega, Gumla, Jharkhand
+Roiamunda, Simdega, Jharkhand
+Rodatoli, Gumla, Jharkhand
+Rohga, Simdega, Jharkhand
+Rogini, Ramanathapuram, Tamil Nadu
+Rodavilai, Tirunelveli Kattabo, Tamil Nadu
+Rottuppatti, Theni, Tamil Nadu
+Rosanappatti, Theni, Tamil Nadu
+Rola, Hazaribag, Jharkhand
+Ronhe, Hazaribag, Jharkhand
+Rongo, Pashchim Singhbhum, Jharkhand
+Roam, Pashchim Singhbhum, Jharkhand
+Romkud, Pashchim Singhbhum, Jharkhand
+Rolahatu, Saraikela, Jharkhand
+Roladih, Pashchim Singhbhum, Jharkhand
+Rolamarcha, Pashchim Singhbhum, Jharkhand
+Rochda, Saraikela, Jharkhand
+Rotundih, Ranchi, Jharkhand
+Robga, Pashchim Singhbhum, Jharkhand
+Romara, Pashchim Singhbhum, Jharkhand
+Roladih, Ranchi, Jharkhand
+Ropsinghtoli, Ranchi, Jharkhand
+Rola, Saraikela, Jharkhand
+Roladi, Pashchim Singhbhum, Jharkhand
+Rotebasang, Pashchim Singhbhum, Jharkhand
+Ronjo, Sundargarh, Odisha
+Roradih, Angul, Odisha
+Rohila, Angul, Odisha
+Robo, Kendujhar, Odisha
+Romati, Kendujhar, Odisha
+Rodua, Kendujhar, Odisha
+Rohi, Kendujhar, Odisha
+Roowang, Kinnaur, Himachal Pradesh
+Rodang, Dhenkanal, Odisha
+Rogabad, Nayagarh, Odisha
+Rohisahi, Nayagarh, Odisha
+Rohiniatanr, Giridih, Jharkhand
+Rosoiatanr, Giridih, Jharkhand
+Rojhania, Jamui, Bihar
+Rohniatanr, Giridih, Jharkhand
+Rohania, Jamui, Bihar
+Rohinigadia, Sambalpur, Odisha
+Routmara, Debagarh, Odisha
+Rombha, Kandhamal, Odisha
+Rotingia, Kandhamal, Odisha
+Rodasingi, Kandhamal, Odisha
+Rongomatia, Kandhamal, Odisha
+Rombhapalli, Ganjam, Odisha
+Ronogam, Kandhamal, Odisha
+Rogapadu, Kandhamal, Odisha
+Rongameru, Ganjam, Odisha
+Rodsinga, Angul, Odisha
+Rongkhelan, Karbi Anglong, Assam
+Rohtas, Bihar

@@ -1,0 +1,199 @@
+Ichalkaranji, Kolhapur, Maharashtra
+Icchannur, Kozhikode, Kerala
+Ichchapuram, Srikakulam, Andhra Pradesh
+Ichhawar, Sehore, Madhya Pradesh
+Ichora, Adilabad, Telangana
+Ichchhapor, Surat, Gujarat
+Ichhanagari, Haora, West Bengal
+Ichhapur, Haora, West Bengal
+Ichhapur, Burhanpur, Madhya Pradesh
+Ichchiputtur, Ranipet district, Tamil Nadu
+Ichauli, District Hamirpur, Uttar Pradesh
+Ichapur, North 24 Parganas, West Bengal
+Ichak, Hazaribag, Jharkhand
+Ichchhaipur, Mainpuri, Uttar Pradesh
+Ichhapur, Baragarh, Odisha
+Ichhapur, North 24 Parganas, West Bengal
+Ichhapali, Baragarh, Odisha
+Ichhni, Mandi, Himachal Pradesh
+Ichhla, Dehradun, Uttarakhand
+Ichora, Yavatmal, Maharashtra
+Ichchhna Kherli, Sheopur, Madhya Pradesh
+Ichhapura, Sheopur, Madhya Pradesh
+Ichha, Kalimpong, West Bengal
+Ichhewal, Patiala, Punjab
+Ichhapur, Jalgaon, Maharashtra
+Ichanwara, Vidisha, Madhya Pradesh
+Ichhaura, District Hamirpur, Uttar Pradesh
+Ichchhapur, Khargone, Madhya Pradesh
+Ichawan, Kaimur, Bihar
+Icha, Washim, Maharashtra
+Ichora, Washim, Maharashtra
+Ichhawar, District Banda, Uttar Pradesh
+Ichaukli Qazipur, Kaushambi, Uttar Pradesh
+Ichha, Sitapur, Uttar Pradesh
+Ichha Khera, Lucknow, Uttar Pradesh
+Ichaulia, Lucknow, Uttar Pradesh
+Ichhaulia, Bara Banki, Uttar Pradesh
+Ichol, Satna, Madhya Pradesh
+Ichauli, District Raebareli, Uttar Pradesh
+Icha Khera, District Raebareli, Uttar Pradesh
+Ichhia Khera, District Raebareli, Uttar Pradesh
+Ichhagoz, Pulwama, Jammu and Kashmir
+Ichhauri, Ayodhya, Uttar Pradesh
+Ichhuri, District Sultanpur, Uttar Pradesh
+Ichna, Gonda, Uttar Pradesh
+Ichhupur, Ambedkar Nagar, Uttar Pradesh
+Ichhnapar, Gorakhpur, Uttar Pradesh
+Ichanguda, Gadchiroli, Maharashtra
+Ichauli, Ghazipur, Uttar Pradesh
+Ichhna, Kaushambi, Uttar Pradesh
+Ichaura, Prayagraj, Uttar Pradesh
+Ichkheda, Jalgaon, Maharashtra
+Ichhapur, Uttar Bastar Kanker, Chhattisgarh
+Ichos, Chamba, Himachal Pradesh
+Ichluni, Chamba, Himachal Pradesh
+Ichha Ser, Shimla, Himachal Pradesh
+Icholi, Meerut, Uttar Pradesh
+Ichchha, Sarangarh Bilaigarh, Chhattisgarh
+Ichchhapur, Mahasamund, Chhattisgarh
+Ichhapur, Subarnapur, Odisha
+Ichhapadar, Baragarh, Odisha
+Ichraura, Kheri, Uttar Pradesh
+Ichhwapur, District Raebareli, Uttar Pradesh
+Ichchankaranai, Chengalpattu district, Tamil Nadu
+Ichhapur, Kalahandi, Odisha
+Ichhapur, Rayagada, Odisha
+Ichhapai, Rayagada, Odisha
+Ichchapur, Koraput, Odisha
+Ichchapuram, Parvathipuram Manyam, Andhra Pradesh
+Ichiwara, Shajapur, Madhya Pradesh
+Ichholi, Chamoli, Uttarakhand
+Ichari, Bhojpur, Bihar
+Ichagavhan, Nandurbar, Maharashtra
+Ichipur, Patna, Bihar
+Ichatu, Chatra, Jharkhand
+Ichak Khurd, Chatra, Jharkhand
+Ichak, Chatra, Jharkhand
+Ichlangodu, Kasaragod, Kerala
+Ichlampadi, Kasaragod, Kerala
+Ichalakoppa, Shimoga, Karnataka
+Ichal Yellapur, Haveri, Karnataka
+Ichangi, Haveri, Karnataka
+Ichekere, Chikmagalur, Karnataka
+Ichaladal, Chikmagalur, Karnataka
+Ichlampadi, Dakshina Kannada, Karnataka
+Ichiladka, Dakshina Kannada, Karnataka
+Ichagatta, Davanagere, Karnataka
+Ichoi, Gaya, Bihar
+Ichua, Gaya, Bihar
+Ichua Karna, Nawada, Bihar
+Ichagatta, Chitradurga, Karnataka
+Ichulli Kunnu, Puducherry
+Ichalahalli, Hassan, Karnataka
+Ichalagatta, Mandya, Karnataka
+Ichur, Mysore, Karnataka
+Ichigere, Mandya, Karnataka
+Ichalpur, Hassan, Karnataka
+Ichalapura, Kodagu, Karnataka
+Ichalbid, Hassan, Karnataka
+Ichur, Kodagu, Karnataka
+Ichamari, Kishanganj, Bihar
+Ichalo, Purnia, Bihar
+Ichahos, Nalanda, Bihar
+Ichha Nagar, Pakur, Jharkhand
+Ichnapur, Hardoi, Uttar Pradesh
+Ichchangur, Krishnagiri, Tamil Nadu
+Ichchappadi Kotai, Dharmapuri, Tamil Nadu
+Ichchappadi, Dharmapuri, Tamil Nadu
+Ichchampadi, Dharmapuri, Tamil Nadu
+Ichchampattu, Tirupattur district, Tamil Nadu
+Ichchambadi, Andhra Pradesh
+Ichinur, Ranipet district, Tamil Nadu
+Ichampundi, Tiruvannamalai, Tamil Nadu
+Icchur, Villupuram, Tamil Nadu
+Ichankuppam, Villupuram, Tamil Nadu
+Ichcheri, Villupuram, Tamil Nadu
+Ichangadu, Villupuram, Tamil Nadu
+Icchakunnu, Wayanad, Kerala
+Ichchippatti, Tiruppur, Tamil Nadu
+Ichchanari, Coimbatore, Tamil Nadu
+Ichorabudoddi, Erode, Tamil Nadu
+Ichchippalaiyam, Erode, Tamil Nadu
+Ichchampalaiyam, Tiruppur, Tamil Nadu
+Ichchankadu, Salem, Tamil Nadu
+Ichchikattuvalasu, Namakkal, Tamil Nadu
+Ichchivalasu, Erode, Tamil Nadu
+Ichchippatti, Erode, Tamil Nadu
+Ichikkattuvalasu, Tiruppur, Tamil Nadu
+Ichchangadu, Namakkal, Tamil Nadu
+Ichchikkattur, Karur, Tamil Nadu
+Ichchampundi, Cuddalore, Tamil Nadu
+Ichchangudi, Thanjavur, Tamil Nadu
+Ichchankottai, Thanjavur, Tamil Nadu
+Ichapiri, Ranchi, Jharkhand
+Ichapiri, Ramgarh, Jharkhand
+Ichadag Pandra, Ranchi, Jharkhand
+Ichadag, Ranchi, Jharkhand
+Ichakdih, Ramgarh, Jharkhand
+Ichatu, Ramgarh, Jharkhand
+Ichahatu, Ranchi, Jharkhand
+Ichadih, Ranchi, Jharkhand
+Ichatu, Puruliya, West Bengal
+Ichag, Puruliya, West Bengal
+Ichadih, Saraikela, Jharkhand
+Ichagarh, Saraikela, Jharkhand
+Icha, Khunti, Jharkhand
+Ichapiri, Pashchim Singhbhum, Jharkhand
+Ichagutu, Pashchim Singhbhum, Jharkhand
+Ichadih, Khunti, Jharkhand
+Ichahatu, Khunti, Jharkhand
+Ichahar, Chatra, Jharkhand
+Ichaburu, Pashchim Singhbhum, Jharkhand
+Ichakuti, Pashchim Singhbhum, Jharkhand
+Ichabar, Latehar, Jharkhand
+Ichak, Latehar, Jharkhand
+Ichwatanrtoli, Lohardaga, Jharkhand
+Icha, Gumla, Jharkhand
+Ichri, Lohardaga, Jharkhand
+Ichkela, Jashpur, Chhattisgarh
+Ichagutu, Gumla, Jharkhand
+Ichandavodai, Thoothukkudi, Tamil Nadu
+Ichchikkinattuppatti, Dindigul, Tamil Nadu
+Ichchimarattuppatti, Dindigul, Tamil Nadu
+Ichchampatti, Karur, Tamil Nadu
+Ichchampatti, Tiruchirappalli, Tamil Nadu
+Ichchadiyappatti, Tiruchirappalli, Tamil Nadu
+Ichchiyadippatti, Tiruchirappalli, Tamil Nadu
+Ichchangudi, Pudukkottai, Tamil Nadu
+Ichchikkamalappatti, Pudukkottai, Tamil Nadu
+Ichchampatti, Pudukkottai, Tamil Nadu
+Ichchikkottai, Pudukkottai, Tamil Nadu
+Ichchaneri, Madurai, Tamil Nadu
+Ichchavayal, Sivaganga, Tamil Nadu
+Ichchippatti, Karur, Tamil Nadu
+Ichchangadu, Ariyalur, Tamil Nadu
+Ichchangadu, Villupuram, Tamil Nadu
+Ichchamkattukuppam, Cuddalore, Tamil Nadu
+Ichchanda, Tenkasi district, Tamil Nadu
+Ichaladi, Mayiladuthurai district, Tamil Nadu
+Ichchavari, Namakkal, Tamil Nadu
+Ichchankovilpatti, Namakkal, Tamil Nadu
+Ichchampatti, Namakkal, Tamil Nadu
+Ichchangadu, Kallakurichi district, Tamil Nadu
+Ichchampatti, Salem, Tamil Nadu
+Ichchampattinattam, Perambalur, Tamil Nadu
+Ichangudi, Perambalur, Tamil Nadu
+Ichchampatti, Perambalur, Tamil Nadu
+Ichahatu, Pashchim Singhbhum, Jharkhand
+Ichinda, Pashchim Singhbhum, Jharkhand
+Ichakoti, Pashchim Singhbhum, Jharkhand
+Ichapi, Pashchim Singhbhum, Jharkhand
+Ichahatu, Saraikela, Jharkhand
+Icha, Saraikela, Jharkhand
+Ichapur, Pashchim Singhbhum, Jharkhand
+Ichinda, Kendujhar, Odisha
+Ichhapur, Nayagarh, Odisha
+Ichhapali, Sambalpur, Odisha
+Ichhapur, Baudh, Odisha
+Ichhapur, Angul, Odisha

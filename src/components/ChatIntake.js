@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import {customerCall} from './WhatsAppAlerts';
-import {cities} from '@/lib/jyotish.mjs';
+import {BirthCity,BirthDigits} from './BirthFields';
 
 export default function ChatIntake({id}) {
   const [busy,setBusy]=useState(false);
@@ -10,6 +10,11 @@ export default function ChatIntake({id}) {
     e.preventDefault();
     if(busy)return;
     const data=Object.fromEntries(new FormData(e.currentTarget));
+    data.date=data.date.split('/').reverse().join('-');
+    const stamp=Date.parse(data.date+'T'+data.time+':00Z');
+    if(!Number.isFinite(stamp)||new Date(stamp).toISOString().slice(0,10)!==data.date||data.date<'1900-01-01'||stamp>Date.now()+19800000){
+      setError('Check your birth date and time. Use DD/MM/YYYY and 24-hour time.');return;
+    }
     setBusy(true);
     setError('');
     try {
@@ -25,13 +30,9 @@ export default function ChatIntake({id}) {
     <summary className="cursor-pointer font-semibold">Share birth details for your Kundli (optional)</summary>
     <form onSubmit={submit} className="grid gap-2 mt-2">
       <p>Your consultation team can use these details to prepare your chart.</p>
-      {['name','date','time','place'].map((k,i)=><label key={k} className="grid gap-1">
-        {['Name','Date of birth','Local birth time','Birth city and country'][i]}
-        <input className="border rounded-lg p-2 min-w-0" type={['text','date','time','text'][i]} name={k}
-          required min={i===1?'1900-01-01':undefined} maxLength={i===0?60:100}
-          list={i===3?'birth-cities':undefined} autoComplete="off"/>
-      </label>)}
-      <datalist id="birth-cities">{cities.map(c=><option key={c} value={c+', India'}/>)}</datalist>
+      <label className="grid gap-1">Name<input className="rounded-xl border p-3 bg-[#fffcf4]" name="name" required maxLength={60} autoComplete="name"/></label>
+      <div className="grid grid-cols-[1.3fr_1fr] gap-2"><BirthDigits date/><BirthDigits/></div>
+      <BirthCity/>
       {error&&<p role="alert">{error}</p>}
       <button disabled={busy} className="rounded-xl bg-[#ffda37] p-2 font-semibold">{busy?'Saving…':'Share birth details'}</button>
     </form>

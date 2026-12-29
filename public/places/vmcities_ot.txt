@@ -1,0 +1,130 @@
+Ottapalam, Palakkad district, Kerala
+Othukkungal, Malappuram, Kerala
+Ottakkadai, Madurai, Tamil Nadu
+Ottaikkalmantapam, Coimbatore, Tamil Nadu
+Ottapparai, Erode, Tamil Nadu
+Ottappatti, Madurai, Tamil Nadu
+Otur, Pune Division, Maharashtra
+Ottapidaram, Thoothukkudi, Tamil Nadu
+Otta, Jammu, Jammu and Kashmir
+Otind, Garhwal, Uttarakhand
+Otteri, Chennai, Tamil Nadu
+Ottiyanbakkam, Chengalpattu district, Tamil Nadu
+Otakpura, Kannauj, Uttar Pradesh
+Oting, Mon, Nagaland
+Othaka, Cuttack, Odisha
+Othal, Sirmaur, Himachal Pradesh
+Otu, Sirsa, Haryana
+Othani, Mahendragarh, Haryana
+Otebandh, Khairgarh Chhuikhadan Gandai, Chhattisgarh
+Oteband, Baloda Bazar, Chhattisgarh
+Oteband, Balod, Chhattisgarh
+Oteband, Durg, Chhattisgarh
+Otihal, Bijapur, Karnataka
+Othi, District Raebareli, Uttar Pradesh
+Otahiya, District Raebareli, Uttar Pradesh
+Otri, District Sultanpur, Uttar Pradesh
+Otni, Mau, Uttar Pradesh
+Otri, Kathua, Jammu and Kashmir
+Ot, Kathua, Jammu and Kashmir
+Othiyan, Gurdaspur, Punjab
+Otur, Nashik Division, Maharashtra
+Otgahan, Sarangarh Bilaigarh, Chhattisgarh
+Otebandha, Mohla Manpur Ambagarh Chouki, Chhattisgarh
+Otekattatola, Uttar Bastar Kanker, Chhattisgarh
+Othal, Chamba, Himachal Pradesh
+Otekatta, Uttar Bastar Kanker, Chhattisgarh
+Otebandh, Bemetara, Chhattisgarh
+Otal, Shahid Bhagat Singh Nagar, Punjab
+Otteri, Chengalpattu district, Tamil Nadu
+Ottaguda, Koraput, Odisha
+Otalmal, Rayagada, Odisha
+Otaghati, Rayagada, Odisha
+Ottai Kosu, Parvathipuram Manyam, Andhra Pradesh
+Otarsia, Udham Singh Nagar, Uttarakhand
+Othma, Sheikhpura, Bihar
+Ottur, Shimoga, Karnataka
+Otemule, Kasaragod, Kerala
+Otla, Dakshina Kannada, Karnataka
+Othian, Amritsar, Punjab
+Otteripalaiyam, Vellore, Tamil Nadu
+Oturuobalam, Annamayya, Andhra Pradesh
+Otrapalem, Nellore, Andhra Pradesh
+Otakampalli, Chittoor, Andhra Pradesh
+Ottiyantangal, Tiruvannamalai, Tamil Nadu
+Otteri, Tiruvannamalai, Tamil Nadu
+Ottaikovil, Chengalpattu district, Tamil Nadu
+Ottai, Villupuram, Tamil Nadu
+Ottankaranai, Kancheepuram, Tamil Nadu
+Ottivakkam, Chengalpattu district, Tamil Nadu
+Ottivilagam, Chengalpattu district, Tamil Nadu
+Othayott, Wayanad, Kerala
+Otakutti, Wayanad, Kerala
+Ottapalam, Wayanad, Kerala
+Othalur, Palakkad district, Kerala
+Othalur, Malappuram, Kerala
+Ottupara, Thrissur, Kerala
+Ottur, Thiruvananthapuram, Kerala
+Ottapalaiyam, Coimbatore, Tamil Nadu
+Ottaparapudur, Palakkad district, Kerala
+Ottapilayu, Kollam, Kerala
+Ottaitalaiyampadi, Tiruppur, Tamil Nadu
+Ottuvelangadu, Tiruppur, Tamil Nadu
+Ottakkattuppudur, Erode, Tamil Nadu
+Ottapalaiyam, Tiruppur, Tamil Nadu
+Ottimedu, Cuddalore, Tamil Nadu
+Ottavidu, Thiruvarur, Tamil Nadu
+Ottavidunattam, Thanjavur, Tamil Nadu
+Ottaittattai, Nagapattinam, Tamil Nadu
+Ottangadu, Thiruvarur, Tamil Nadu
+Otongora, Khunti, Jharkhand
+Ottavidu, Virudhunagar, Tamil Nadu
+Ottaipatti, Virudhunagar, Tamil Nadu
+Othievedu Subrahmanyapuram, Virudhunagar, Tamil Nadu
+Ottaikarankudiyiruppu, Tirunelveli Kattabo, Tamil Nadu
+Ottaividu, Tirunelveli Kattabo, Tamil Nadu
+Ottarampatti, Thoothukkudi, Tamil Nadu
+Ottainattam, Thoothukkudi, Tamil Nadu
+Ottaiyur, Karur, Tamil Nadu
+Ottaiyur, Dindigul, Tamil Nadu
+Ottaippatti, Dindigul, Tamil Nadu
+Ottaippatti, Karur, Tamil Nadu
+Ottanaval Patti, Dindigul, Tamil Nadu
+Ottarajakkapatti, Dindigul, Tamil Nadu
+Ottalpatti, Karur, Tamil Nadu
+Ottavidu, Karur, Tamil Nadu
+Ottaividu, Tiruchirappalli, Tamil Nadu
+Ottaireddiyur, Tiruchirappalli, Tamil Nadu
+Ottappatti, Karur, Tamil Nadu
+Ottadippatti, Dindigul, Tamil Nadu
+Ottakovilpatti, Madurai, Tamil Nadu
+Ottampatti, Sivaganga, Tamil Nadu
+Ottakkudi, Tiruchirappalli, Tamil Nadu
+Ottai Alangulam, Madurai, Tamil Nadu
+Ottapatti, Madurai, Tamil Nadu
+Ottakulam, Sivaganga, Tamil Nadu
+Ottaividu, Sivaganga, Tamil Nadu
+Ottakkulam, Virudhunagar, Tamil Nadu
+Ottankulam, Virudhunagar, Tamil Nadu
+Ottaikkudi, Ramanathapuram, Tamil Nadu
+Ottaippuli, Ramanathapuram, Tamil Nadu
+Ottavidu, Ramanathapuram, Tamil Nadu
+Ottanattam, Sivaganga, Tamil Nadu
+Ottavidu, Sivaganga, Tamil Nadu
+Ottakkudi, Ramanathapuram, Tamil Nadu
+Ottaividu, Ramanathapuram, Tamil Nadu
+Ottanayanur, Karur, Tamil Nadu
+Ottanagampattipudur, Dindigul, Tamil Nadu
+Ottanagampatti, Dindigul, Tamil Nadu
+Ottaikkalanpatti, Dindigul, Tamil Nadu
+Ottakkovil, Ariyalur, Tamil Nadu
+Otterippalaiyam, Villupuram, Tamil Nadu
+Ottampalaiyam, Puducherry
+Ottangadu, Thanjavur, Tamil Nadu
+Ottakulampudur, Namakkal, Tamil Nadu
+Ottaiyur, Namakkal, Tamil Nadu
+Ottukkadu, Salem, Tamil Nadu
+Otar, Pashchim Singhbhum, Jharkhand
+Otadiri, Pashchim Singhbhum, Jharkhand
+Otonaka, Angul, Odisha
+Ottimi, Kandhamal, Odisha

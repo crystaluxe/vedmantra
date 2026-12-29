@@ -3,14 +3,7 @@ const around = (n, draw) => Array.from({length:n}, (_, i) =>
   <g key={i} transform={`rotate(${360*i/n})`}>{draw(i)}</g>);
 
 export function SunSeal(){
-  return <svg aria-hidden="true" viewBox="-50 -50 100 100" className="vm-seal">
-    <circle r="50" fill="#ffda2e"/>
-    <g stroke="currentColor" fill="none" strokeWidth="2">
-      <circle r="39"/><circle r="32" strokeDasharray="1 4"/>
-      {around(16,i=><path d={i%2?"M0 13V21":"M-3 14L0 28L3 14Z"}/>)}
-      <circle r="13"/>{around(4,()=> <circle cy="39" r="3" fill="currentColor"/>)}
-    </g>
-  </svg>
+  return <img aria-hidden="true" alt="" src="/vedmantra_sun.png" width="200" height="200" className="vm-seal" style={{height:"auto"}}/>;
 }
 
 function MountainRange({layer}){

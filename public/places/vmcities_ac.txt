@@ -1,0 +1,438 @@
+Achalpur, Amravati Division, Maharashtra
+Achampet, Nagarkurnool, Telangana
+Achhnera, Agra, Uttar Pradesh
+Achhibal, Anantnag, Jammu and Kashmir
+Acharipallam Vaniyakudi, Kanniyakumari, Tamil Nadu
+Achanputtur, Tenkasi district, Tamil Nadu
+Acharapakkam, Chengalpattu district, Tamil Nadu
+Achchippatti, Coimbatore, Tamil Nadu
+Achan Chak, Jalandhar, Punjab
+Achra, Sindhudurg, Maharashtra
+Achirik, Leh, Ladakh
+Achina, Charki Dadri, Haryana
+Achina, Nagaur, Rajasthan
+Achhota, Dhamtari, Chhattisgarh
+Acheshon, Dibang Valley, Arunachal Pradesh
+Achankovil, Kollam, Kerala
+Achanakmar, Mungeli, Chhattisgarh
+Achampet, Palnadu, Andhra Pradesh
+Achalda, Auraiya, Uttar Pradesh
+Achad, Gujarat
+Acaro, North Goa, Goa
+Achna, South 24 Parganas, West Bengal
+Achhahad, Punch, Jammu and Kashmir
+Achhibal, Baramula, Jammu and Kashmir
+Ackamal, Kargil, Ladakh
+Achhayyapalli, Siddipet, Telangana
+Achnapalli, Medak, Telangana
+Achintpur, Shajahanpur, Uttar Pradesh
+Achandpur, District Etawah, Uttar Pradesh
+Achrauli, District Etawah, Uttar Pradesh
+Achrala, Jaipur, Rajasthan
+Achausa, Jhansi, Uttar Pradesh
+Achankapur, Kannauj, Uttar Pradesh
+Achhelankhera, Chhatarpur, Madhya Pradesh
+Achat, Chhatarpur, Madhya Pradesh
+Achencoil, Kollam, Kerala
+Achalganj, Madhya Pradesh
+Achera, Mandsaur, Madhya Pradesh
+Accharohi, Sehore, Madhya Pradesh
+Achyutpur, Baleshwar, Odisha
+Achanpur, Karnal, Haryana
+Achhwa, Kulu, Himachal Pradesh
+Achhla, Sirmaur, Himachal Pradesh
+Achhalpuri, Alwar, Rajasthan
+Achhaun, Sirmaur, Himachal Pradesh
+Achhoti, Sirmaur, Himachal Pradesh
+Achhapur, Churu, Rajasthan
+Achalpura, Jaipur, Rajasthan
+Achalpura, Dausa, Rajasthan
+Achalpur, Sagar, Madhya Pradesh
+Acharajkhera, Baghpat, Uttar Pradesh
+Achalgarh, Sirohi, Rajasthan
+Achi Bauli, Rajsamand, Rajasthan
+Achharwal, Ludhiana, Punjab
+Achheja, Gautam Buddha Nagar, Uttar Pradesh
+Achpalgarhi, Hapur, Uttar Pradesh
+Achheja, Hapur, Uttar Pradesh
+Achhepur, Gautam Buddha Nagar, Uttar Pradesh
+Achheja Buzurg, Gautam Buddha Nagar, Uttar Pradesh
+Achhej, Jhajjar, Haryana
+Achaut, Mahendragarh, Haryana
+Achravan, Jhalawar, Rajasthan
+Achauda, Rajgarh, Madhya Pradesh
+Achaudi, Rajgarh, Madhya Pradesh
+Achravan, Baran, Rajasthan
+Acholi, Baran, Rajasthan
+Achholi, Khairgarh Chhuikhadan Gandai, Chhattisgarh
+Achholi, Durg, Chhattisgarh
+Achal, Patiala, Punjab
+Achral Kalan, Patiala, Punjab
+Achral Khurd, Patiala, Punjab
+Achari Takli, Bid, Maharashtra
+Achegaon, Solapur, Maharashtra
+Achheja Khurd, Bulandshahr, Uttar Pradesh
+Achheja, Bulandshahr, Uttar Pradesh
+Achaler, Osmanabad, Maharashtra
+Achalpur, Bulandshahr, Uttar Pradesh
+Achanakpur, Korba, Chhattisgarh
+Achhidadar, Korba, Chhattisgarh
+Achanakpur, Sakti, Chhattisgarh
+Achanakpur, Baloda Bazar, Chhattisgarh
+Achholi, Baloda Bazar, Chhattisgarh
+Achholi, Raipur, Chhattisgarh
+Achhola, Mahasamund, Chhattisgarh
+Achanakpur, Mahasamund, Chhattisgarh
+Achholi, Balod, Chhattisgarh
+Achhikona, Uttar Bastar Kanker, Chhattisgarh
+Acholi, Dhamtari, Chhattisgarh
+Achanakpur, Kabeerdham, Chhattisgarh
+Achanakpur, Raj Nandgaon, Chhattisgarh
+Achhoti, Durg, Chhattisgarh
+Achanakpur, Durg, Chhattisgarh
+Achegaon, Nanded, Maharashtra
+Achampet, Kamareddy, Telangana
+Achhru Ladhaura, Mathura, Uttar Pradesh
+Achalpur, Etah, Uttar Pradesh
+Achloni, Jabalpur, Madhya Pradesh
+Achaura, Budaun, Uttar Pradesh
+Achchampeta, Narayanpet, Telangana
+Acharyapur, Mahbubnagar, Telangana
+Achapalli, Mahbubnagar, Telangana
+Achalgarh, Ashoknagar, Madhya Pradesh
+Achariya Baqarpur, Ferrukhabad, Uttar Pradesh
+Achra Taqipur, Ferrukhabad, Uttar Pradesh
+Achhraunda, Ferrukhabad, Uttar Pradesh
+Achal, Shajahanpur, Uttar Pradesh
+Achitapur, Wanaparthy, Telangana
+Achhri Purwa, Kannauj, Uttar Pradesh
+Achanakpur, Kannauj, Uttar Pradesh
+Achanka Purwa, Hardoi, Uttar Pradesh
+Achkalpur, Guna, Madhya Pradesh
+Achalpur, Mainpuri, Uttar Pradesh
+Acharpalli, Warangal Rural, Telangana
+Achanakpur, Auraiya, Uttar Pradesh
+Achrauli, Kanpur Dehat, Uttar Pradesh
+Achchampeta Tanda, Nalgonda, Telangana
+Achli Purwa, Kanpur Dehat, Uttar Pradesh
+Achano, Mahoba, Uttar Pradesh
+Acharlagudem, Suryapet, Telangana
+Achhril, District Banda, Uttar Pradesh
+Achhiyan, Azamgarh, Uttar Pradesh
+Achankapur, Jaunpur, Uttar Pradesh
+Achchhai, Bhind, Madhya Pradesh
+Achitpur, Mirzapur, Uttar Pradesh
+Achalpura, Bhind, Madhya Pradesh
+Achnagaon, Narmadapuram district, Madhya Pradesh
+Achhroni, Shivpuri, Madhya Pradesh
+Achalpura, Damoh, Madhya Pradesh
+Achnar, Chhatarpur, Madhya Pradesh
+Achhar, Mau, Uttar Pradesh
+Achhiya, Garhwa, Jharkhand
+Achhrela, District Hamirpur, Uttar Pradesh
+Acharra, Tikamgarh, Madhya Pradesh
+Achhraund, District Banda, Uttar Pradesh
+Achola, Yadgir, Karnataka
+Achhodih, Garhwa, Jharkhand
+Achla, Garhwa, Jharkhand
+Achchannaguda, Sangareddy, Telangana
+Achhah, District Banda, Uttar Pradesh
+Achakapur, Fatehpur, Uttar Pradesh
+Achhepur, Fatehpur, Uttar Pradesh
+Achalpur, District Pratapgarh, Uttar Pradesh
+Achkari, Jaunpur, Uttar Pradesh
+Achanakpur, Jaunpur, Uttar Pradesh
+Achhwar, Bhadohi, Uttar Pradesh
+Achalpur, Mirzapur, Uttar Pradesh
+Achhola, Prayagraj, Uttar Pradesh
+Achhi Khera, District Unnao, Uttar Pradesh
+Achalpur, District Unnao, Uttar Pradesh
+Achal Khera, District Raebareli, Uttar Pradesh
+Achakwapur, District Raebareli, Uttar Pradesh
+Achka Purwa, Sitapur, Uttar Pradesh
+Achakpur, Bahraich, Uttar Pradesh
+Achraura, Bahraich, Uttar Pradesh
+Achraura, Shrawasti, Uttar Pradesh
+Achlapur, Shrawasti, Uttar Pradesh
+Achal Purwa, Gonda, Uttar Pradesh
+Achli Purwa, Gonda, Uttar Pradesh
+Achli Khera, Lucknow, Uttar Pradesh
+Achaka, Lucknow, Uttar Pradesh
+Achakapur, Bara Banki, Uttar Pradesh
+Achalganj, Bara Banki, Uttar Pradesh
+Achkamau, Bara Banki, Uttar Pradesh
+Achhai, District Raebareli, Uttar Pradesh
+Achalpur, District Raebareli, Uttar Pradesh
+Achakapur, District Raebareli, Uttar Pradesh
+Achwapur, District Raebareli, Uttar Pradesh
+Achalkari, District Raebareli, Uttar Pradesh
+Achakapur, Amethi, Uttar Pradesh
+Achalpur, Amethi, Uttar Pradesh
+Achhepur, District Sultanpur, Uttar Pradesh
+Achantpur Pitai, Fatehpur, Uttar Pradesh
+Achkapur, Fatehpur, Uttar Pradesh
+Achalpur, Sitapur, Uttar Pradesh
+Achal Purwa, Sitapur, Uttar Pradesh
+Achlapur, Gonda, Uttar Pradesh
+Achtapur, Gonda, Uttar Pradesh
+Achalpur, Sambhal, Uttar Pradesh
+Achalpur, Budaun, Uttar Pradesh
+Achalgarh, Amethi, Uttar Pradesh
+Achkua, District Sultanpur, Uttar Pradesh
+Achakwa Purwa, Gonda, Uttar Pradesh
+Achakwapur, Amethi, Uttar Pradesh
+Achaipur, Amethi, Uttar Pradesh
+Achakwapur, District Pratapgarh, Uttar Pradesh
+Achakwa Pura, Amethi, Uttar Pradesh
+Achaipalli, Kamareddy, Telangana
+Achalnagar, Gonda, Uttar Pradesh
+Achanakpur, Balrampur, Uttar Pradesh
+Achalpur, Gonda, Uttar Pradesh
+Achalpur Rup, Balrampur, Uttar Pradesh
+Achalpur, Balrampur, Uttar Pradesh
+Achal Chaudhri, Balrampur, Uttar Pradesh
+Achalpur Ghat, Balrampur, Uttar Pradesh
+Achakuapur, Gonda, Uttar Pradesh
+Achhalpur, Balrampur, Uttar Pradesh
+Achkawapur, Balrampur, Uttar Pradesh
+Achalpur, Basti, Uttar Pradesh
+Achhamayapalli, Siddipet, Telangana
+Achari Purwa, Ayodhya, Uttar Pradesh
+Achankapur, Ayodhya, Uttar Pradesh
+Achalpur, District Sultanpur, Uttar Pradesh
+Achhanapeta, Rajanna Sircilla, Telangana
+Achraul, Basti, Uttar Pradesh
+Achalpur, Ayodhya, Uttar Pradesh
+Achhra, Basti, Uttar Pradesh
+Achakwapur, Ayodhya, Uttar Pradesh
+Achakwa, Ambedkar Nagar, Uttar Pradesh
+Achalpur, Ambedkar Nagar, Uttar Pradesh
+Achkua, Ambedkar Nagar, Uttar Pradesh
+Achal Bhiti, Azamgarh, Uttar Pradesh
+Achhachhi, Azamgarh, Uttar Pradesh
+Achkawapur, Basti, Uttar Pradesh
+Achakapur, Basti, Uttar Pradesh
+Achakwapur, Basti, Uttar Pradesh
+Achanakpur, Ambedkar Nagar, Uttar Pradesh
+Achhti, Sant Kabir Nagar, Uttar Pradesh
+Achhti, Ambedkar Nagar, Uttar Pradesh
+Achlipur, Azamgarh, Uttar Pradesh
+Achalpur, Azamgarh, Uttar Pradesh
+Achalgarh, Maharajganj, Uttar Pradesh
+Achari, Maharajganj, Uttar Pradesh
+Achhia, Sant Kabir Nagar, Uttar Pradesh
+Achhehwa, Gorakhpur, Uttar Pradesh
+Achhebat, Azamgarh, Uttar Pradesh
+Achhi Dih, Gorakhpur, Uttar Pradesh
+Acharikki, Fazilka, Punjab
+Achlupur, Prayagraj, Uttar Pradesh
+Achkawapur, Prayagraj, Uttar Pradesh
+Achpa, Nandurbar, Maharashtra
+Achhi, Dhule, Maharashtra
+Achlukheri, Dewas, Madhya Pradesh
+Achhalvadi, Khargone, Madhya Pradesh
+Achedi, Banas Kantha, Gujarat
+Achint Kot, Amritsar, Punjab
+Achod, Balod, Chhattisgarh
+Achhli, Mandla, Madhya Pradesh
+Achhoti, Dhamtari, Chhattisgarh
+Achhewala, Firozpur, Punjab
+Achan Chak, Kapurthala, Punjab
+Achanakpur, Chhattisgarh
+Achanakpaur, Bilaspur, Chhattisgarh
+Achana, Dhar, Madhya Pradesh
+Achanakpur, Khairgarh Chhuikhadan Gandai, Chhattisgarh
+Achholi, Raj Nandgaon, Chhattisgarh
+Achanakpur, Janjgir-Champa, Chhattisgarh
+Achritpali, Sakti, Chhattisgarh
+Achholi, Mahasamund, Chhattisgarh
+Achridih, Mahasamund, Chhattisgarh
+Achakapur, Sitapur, Uttar Pradesh
+Acharajpur, Sitapur, Uttar Pradesh
+Achaknath, Sitapur, Uttar Pradesh
+Achharwal, Hoshiarpur, Punjab
+Achhor, Chamba, Himachal Pradesh
+Achar, Chamba, Himachal Pradesh
+Achla, Chamba, Himachal Pradesh
+Achra, Kabeerdham, Chhattisgarh
+Achalpur, Anuppur, Madhya Pradesh
+Achchhapur, Bara Banki, Uttar Pradesh
+Achecha, Bara Banki, Uttar Pradesh
+Achanakpur, Mungeli, Chhattisgarh
+Achhidongri, Mungeli, Chhattisgarh
+Achwa, Bemetara, Chhattisgarh
+Achhoti, Bemetara, Chhattisgarh
+Achanalli, Uttar Kannada, Karnataka
+Achanpur, Gariyaband, Chhattisgarh
+Achhachirka, Gariyaband, Chhattisgarh
+Achheja, Palwal, Haryana
+Achanakpali, Sarangarh Bilaigarh, Chhattisgarh
+Achandpali, Baragarh, Odisha
+Achaladi, Udupi, Karnataka
+Achlapur, Sitapur, Uttar Pradesh
+Acha Purwa, District Raebareli, Uttar Pradesh
+Achalganj, District Raebareli, Uttar Pradesh
+Achcharapakkam, Chengalpattu district, Tamil Nadu
+Achcharavakkam, Chengalpattu district, Tamil Nadu
+Achchayyapeta, Alluri Sitharama Raju, Andhra Pradesh
+Achchampeta, Kakinada, Andhra Pradesh
+Achchannapalem, East Godavari, Andhra Pradesh
+Achchampeta, Anakapalli, Andhra Pradesh
+Achchampalem, Eluru, Andhra Pradesh
+Achchutapuram, Kakinada, Andhra Pradesh
+Achchutapuram, Anakapalli, Andhra Pradesh
+Achcherla, Anakapalli, Andhra Pradesh
+Achchayyapeta, Anakapalli, Andhra Pradesh
+Achchemmapalem, Palnadu, Andhra Pradesh
+Achingi, Alluri Sitharama Raju, Andhra Pradesh
+Achhaba, Rayagada, Odisha
+Achhava, Rayagada, Odisha
+Achkat, Sukma, Chhattisgarh
+Acheli, Dakshin Bastar Dantewada, Chhattisgarh
+Achchayapeta, Vizianagaram, Andhra Pradesh
+Achchava, Parvathipuram Manyam, Andhra Pradesh
+Achchaba, Parvathipuram Manyam, Andhra Pradesh
+Achchitapuram, Vizianagaram, Andhra Pradesh
+Achyutapuram, Srikakulam, Andhra Pradesh
+Achchipoluvalasa, Srikakulam, Andhra Pradesh
+Achannapalem, Srikakulam, Andhra Pradesh
+Achutapuram, Bhadradri Kothagudem, Telangana
+Acharapallam, Thiruvallur, Tamil Nadu
+Achutapuram, Eluru, Andhra Pradesh
+Achchayyapalem, Eluru, Andhra Pradesh
+Achhraun, Almora, Uttarakhand
+Acharajlaltola, Bhojpur, Bihar
+Achiawas, Rajsamand, Rajasthan
+Achia, Rajsamand, Rajasthan
+Achpai, Alirajpur, Madhya Pradesh
+Achalpur, Saran, Bihar
+Acharkundi, Dhar, Madhya Pradesh
+Achhaebar, Kushinagar, Uttar Pradesh
+Achraj, Kushinagar, Uttar Pradesh
+Achraul, Jaipur, Rajasthan
+Achintpur, Budaun, Uttar Pradesh
+Achitpur, Saran, Bihar
+Achambittiwari Chhapra, Ballia, Uttar Pradesh
+Achui, Ballia, Uttar Pradesh
+Achhua, Patna, Bihar
+Achuki, Aurangabad, Bihar
+Achuki, Gaya, Bihar
+Achcheyapalem, Palnadu, Andhra Pradesh
+Achmatti, Belgaum, Karnataka
+Achapura, Shimoga, Karnataka
+Achchampalle, Anantapur, Andhra Pradesh
+Achchammanahalli, Tumkur, Karnataka
+Achayapalle, Sri Sathya Sai, Andhra Pradesh
+Achainpalle, Sri Sathya Sai, Andhra Pradesh
+Achenahalli, Tumkur, Karnataka
+Acharpalya, Ramanagara, Karnataka
+Achutapuram, Sri Sathya Sai, Andhra Pradesh
+Achattanhalli, Kolar, Karnataka
+Achuru, Shimoga, Karnataka
+Achaberi, Chikmagalur, Karnataka
+Achnadka, Dakshina Kannada, Karnataka
+Acheli, Kumuram Bheem Asifabad, Telangana
+Achlapur, Mancherial, Telangana
+Achalpur, Nawada, Bihar
+Achapalla, Dakshina Kannada, Karnataka
+Achalpur, Darbhanga, Bihar
+Achhmatia, Supaul, Bihar
+Achalpur, Supaul, Bihar
+Achanhalli, Hassan, Karnataka
+Achammanahalli, Mandya, Karnataka
+Ache Chak, Begusarai, Bihar
+Acharihundi, Mysore, Karnataka
+Achangi, Hassan, Karnataka
+Achambho, Jamui, Bihar
+Acharajdih, Jamui, Bihar
+Achari, Jamui, Bihar
+Achnanakpur, Auraiya, Uttar Pradesh
+Achchampalli, Karimnagar, Telangana
+Achareddipalli, Jayashankar Bhupalapally, Telangana
+Acharupadibail, Dakshina Kannada, Karnataka
+Achhwan, Gaya, Bihar
+Acharwa, Sitamarhi, Bihar
+Achi Chak, Patna, Bihar
+Achhli, Barwani, Madhya Pradesh
+Achuara, Patna, Bihar
+Achhampet, Medak, Telangana
+Achegaon, Jalgaon, Maharashtra
+Achal Purwa, Hardoi, Uttar Pradesh
+Achhwapur, Hardoi, Uttar Pradesh
+Achramau, Hardoi, Uttar Pradesh
+Achepalli, Chikkaballapur, Karnataka
+Achekadarenhalli, Chikkaballapur, Karnataka
+Achahalli, Mandya, Karnataka
+Achhapalya, Bangalore Urban, Karnataka
+Achalu, Ramanagara, Karnataka
+Achchubalu, Krishnagiri, Tamil Nadu
+Achutapuram, Anantapur, Andhra Pradesh
+Achchammakota, Annamayya, Andhra Pradesh
+Achampalli, Kolar, Karnataka
+Achchittapalli, Krishnagiri, Tamil Nadu
+Acharahalli, Dharmapuri, Tamil Nadu
+Acharappatti, Dharmapuri, Tamil Nadu
+Achchamangalam, Krishnagiri, Tamil Nadu
+Achalavadi, Dharmapuri, Tamil Nadu
+Achchamangalam, Tirupattur district, Tamil Nadu
+Achinaikdoddi, Ramanagara, Karnataka
+Achchavelli, YSR district, Andhra Pradesh
+Achannapalli, Annamayya, Andhra Pradesh
+Achamma, Tirupati, Andhra Pradesh
+Achchimambapuram, Tirupati, Andhra Pradesh
+Achchireddikhandigai, Ranipet district, Tamil Nadu
+Achchamanayadukhandrika, Tirupati, Andhra Pradesh
+Achchamanayakankhandrika, Thiruvallur, Tamil Nadu
+Achchamangalam, Tiruvannamalai, Tamil Nadu
+Achukattu, Kancheepuram, Tamil Nadu
+Accharampattu, Villupuram, Tamil Nadu
+Achur, Wayanad, Kerala
+Acchinakal, Nilgiris, Tamil Nadu
+Achattipur, Chamrajnagar, Karnataka
+Achchanur, Thanjavur, Tamil Nadu
+Achchiyavaram, Pudukkottai, Tamil Nadu
+Achchutamangalam, Thiruvarur, Tamil Nadu
+Achhupara, Nayagarh, Odisha
+Achudih, Ranchi, Jharkhand
+Achhaiya, Bokaro, Jharkhand
+Achar, Latehar, Jharkhand
+Achutoli, Gumla, Jharkhand
+Acuntoli, Simdega, Jharkhand
+Achampatti, Tenkasi district, Tamil Nadu
+Achchangulam, Virudhunagar, Tamil Nadu
+Achankulam, Virudhunagar, Tamil Nadu
+Achchandavilttan, Virudhunagar, Tamil Nadu
+Achampatti, Tirunelveli Kattabo, Tamil Nadu
+Acharipallam, Kanniyakumari, Tamil Nadu
+Achampadu, Tirunelveli Kattabo, Tamil Nadu
+Achankulamkudiyiruppu, Kanniyakumari, Tamil Nadu
+Achambadu, Thoothukkudi, Tamil Nadu
+Achchamapuram, Karur, Tamil Nadu
+Achchanampatti, Dindigul, Tamil Nadu
+Achchambattu, Madurai, Tamil Nadu
+Aciyakavundanpatti, Tiruchirappalli, Tamil Nadu
+Achchur, Tiruppur, Tamil Nadu
+Achchinayakkanpatti, Pudukkottai, Tamil Nadu
+Achchukkadupatti, Pudukkottai, Tamil Nadu
+Achcharappanpatti, Sivaganga, Tamil Nadu
+Achchampatti, Thanjavur, Tamil Nadu
+Achchiyadimanai, Pudukkottai, Tamil Nadu
+Achchangulam, Thoothukkudi, Tamil Nadu
+Achchangulam, Sivaganga, Tamil Nadu
+Achchangulam, Ramanathapuram, Tamil Nadu
+Achchani, Sivaganga, Tamil Nadu
+Achchangudi, Sivaganga, Tamil Nadu
+Achchangudi, Ramanathapuram, Tamil Nadu
+Achchammalpatti, Dindigul, Tamil Nadu
+Achchammapatti, Dindigul, Tamil Nadu
+Achchapuram, Cuddalore, Tamil Nadu
+Achchampatti, Tenkasi district, Tamil Nadu
+Acharipatti, Theni, Tamil Nadu
+Achchalpuram, Mayiladuthurai district, Tamil Nadu
+Achchanguttaippatti, Salem, Tamil Nadu
+Achchavadi, Namakkal, Tamil Nadu
+Achu, Pashchim Singhbhum, Jharkhand
+Achalkot, Dhenkanal, Odisha
+Achaljamu, Hazaribag, Jharkhand
+Achutapur, Angul, Odisha
+Achanta, West Godavari, Andhra Pradesh

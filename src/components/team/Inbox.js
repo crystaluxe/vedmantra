@@ -1,3 +1,5 @@
+import "../chat-sky.css";
+import LiveClock from "../LiveClock";
 import {mergeStatus,messageUpdate,replyState,temporary} from "@/lib/inbox.mjs";
 import useRoomSignals from "../useRoomSignals";
 import BirthChart from "./BirthChart";
@@ -8,7 +10,7 @@ import { FiMessageCircle, FiSend, FiPower } from "react-icons/fi";
 
 import {QueueClock, elapsed, useClock} from "./QueueClock";
 
-function Room({ call, chat, back, onStatus, history }) {
+function Room({ call, chat, back, onStatus, history, mobile }) {
   const [room, setRoom] = useState(null),
     [body, setBody] = useState(""),
     [busy, setBusy] = useState(false),
@@ -98,7 +100,8 @@ function Room({ call, chat, back, onStatus, history }) {
       retry.current = { body, key: crypto.randomUUID() };
     action("staffSend", retry.current);
   }
-  const active = room && !room.queued && !room.ended && !room.recharging && !room.paused;
+  const open = room && !history && (!room.ended || room.paused);
+  const active = open && !room.queued && !room.ended && !room.recharging && !room.paused;
   return (
     <article className="desk-card room">
       <div className="line">
@@ -106,16 +109,17 @@ function Room({ call, chat, back, onStatus, history }) {
           ← Inbox
         </button>
         <b>{chat.customer}<small style={{display:"block"}}>{chat.name}{chat.channel && " · "+chat.channel}</small>
+          <LiveClock active={!!active} started={room?.started} hold={room?.recharging?room.until-300000:0}/>
           {room?.queued && <QueueClock started={room.started || chat.started}/>}
           {active && <span className="reply-state" data-state={replyState({status:"ACTIVE",...messageUpdate(room)})}>{replyState({status:"ACTIVE",...messageUpdate(room)})}</span>}
         </b>
-        {room && !room.ended && (
-          <button disabled={busy} onClick={() => setEnding(!ending)}>
-            {ending ? "Cancel" : "End"}
+        {open && (
+          <button className="end-chat" disabled={busy} onClick={() => setEnding(!ending)}>
+            {ending ? "Cancel" : "End chat"}
           </button>
         )}
       </div>
-      {ending && !room?.ended && (
+      {ending && open && (
         <button
           className="danger"
           disabled={busy}
@@ -135,11 +139,11 @@ function Room({ call, chat, back, onStatus, history }) {
           ].join(" · ")}
         </details>
       )}
-      {room?.intake && !room.ended && <BirthChart
+      {open && (mobile || room.intake) && <BirthChart
         key={JSON.stringify(room.intake)} intake={room.intake}
         active={active} busy={busy} messages={room.messages}
         send={data=>action("staffSend",data,true)} />}
-      <div ref={log} onScroll={({currentTarget:t})=>{follow.current=t.scrollHeight-t.scrollTop-t.clientHeight<48}} className="thread" role="log">
+      <div ref={log} onScroll={({currentTarget:t})=>{follow.current=t.scrollHeight-t.scrollTop-t.clientHeight<48}} className="thread vm-chat-sky" role="log">
         {room?.messages.map((m) => (
           <div key={m.id} className={m.role === "advisor" ? "mine" : ""}>
             <strong className="message-source">{m.role==="advisor"?"Advisor":chat.customer}</strong>
@@ -195,7 +199,7 @@ function Room({ call, chat, back, onStatus, history }) {
       {room && !room.queued && !active && (
         <p>
           {room.paused
-            ? "Free minutes finished · waiting for customer"
+            ? "Free minutes finished · chat paused until the customer resumes"
             : room.recharging
               ? "Customer is recharging"
               : "Consultation ended"}
@@ -404,6 +408,7 @@ export default function Inbox({ call, admin, feed, mobile=false, initialChat=nul
         {current ? (
           <Room
             key={current.id}
+            mobile={mobile}
             chat={current}
             history={history}
             onStatus={update}

@@ -1,0 +1,396 @@
+Imphal, Imphal East, Manipur
+Imlota, Charki Dadri, Haryana
+Imlia, Sheopur, Madhya Pradesh
+Imlani, Vidisha, Madhya Pradesh
+Imla Khas, Mau, Uttar Pradesh
+Imamganj, Gaya, Bihar
+Imbarzalwari, Baramula, Jammu and Kashmir
+Imompur, District Saharanpur, Uttar Pradesh
+Imlia, Lalitpur, Uttar Pradesh
+Imaliyakishor, Sagar, Madhya Pradesh
+Imaliya, Sagar, Madhya Pradesh
+Imamuddinnagar, Kasganj, Uttar Pradesh
+Imadpur, Budaun, Uttar Pradesh
+Imalia Purwa, Kannauj, Uttar Pradesh
+Imratpur, District Etawah, Uttar Pradesh
+Imlia, Jhansi, Uttar Pradesh
+Imlauta, Jhansi, Uttar Pradesh
+Imlia, Mahoba, Uttar Pradesh
+Imlana, Tikamgarh, Madhya Pradesh
+Imlakhera, Sagar, Madhya Pradesh
+Imaliya, Damoh, Madhya Pradesh
+Imlia, District Hamirpur, Uttar Pradesh
+Imaliya Hasan, Sehore, Madhya Pradesh
+Imarti Ka Bas, Alwar, Rajasthan
+Imlari, Alwar, Rajasthan
+Imalia, Raisen, Madhya Pradesh
+Imjhiri, Raisen, Madhya Pradesh
+Imalia, Narsimhapur, Madhya Pradesh
+Imaliya Kalan, Narsimhapur, Madhya Pradesh
+Imliya Khurd, Narsimhapur, Madhya Pradesh
+Imjhira, Narsimhapur, Madhya Pradesh
+Imratpur Khurd, Karnal, Haryana
+Imratpur Kalar, Karnal, Haryana
+Imlia, District Saharanpur, Uttar Pradesh
+Imaliya, Raisen, Madhya Pradesh
+Imlikhera, Betul, Madhya Pradesh
+Imaliya, Narsimhapur, Madhya Pradesh
+Imarti, Chhindwara, Madhya Pradesh
+Imjhiri, Narsimhapur, Madhya Pradesh
+Imlikhera, Chhindwara, Madhya Pradesh
+Imlikhera, Haridwar, Uttarakhand
+Imamuddinpur, Faridabad, Haryana
+Imliaka, Gautam Buddha Nagar, Uttar Pradesh
+Imratpur, Bijnor, Uttar Pradesh
+Imratpur, District Rampur, Uttar Pradesh
+Imarta, District Rampur, Uttar Pradesh
+Imadpur, Bulandshahr, Uttar Pradesh
+Imliya, Bharatpur, Rajasthan
+Imlia, Morena, Madhya Pradesh
+Imamgarh, Patiala, Punjab
+Imratpur, Nuh, Haryana
+Imlari, Bharatpur, Rajasthan
+Imalia, Bulandshahr, Uttar Pradesh
+Imlehra, Aligarh, Uttar Pradesh
+Imlaoda, Agra, Uttar Pradesh
+Imlidih, Balod, Chhattisgarh
+Imlipara, Uttar Bastar Kanker, Chhattisgarh
+Imilia, Agra, Uttar Pradesh
+Imdapur, Vikarabad, Telangana
+Imlia, Firozabad, Uttar Pradesh
+Imaliya Dhona, Damoh, Madhya Pradesh
+Imamnagar, Etah, Uttar Pradesh
+Imalai, Damoh, Madhya Pradesh
+Imlijov, Damoh, Madhya Pradesh
+Imaliyaghat, Damoh, Madhya Pradesh
+Imliyanayak, Damoh, Madhya Pradesh
+Imlidol, Damoh, Madhya Pradesh
+Imaliya, Jabalpur, Madhya Pradesh
+Imjhar, Jabalpur, Madhya Pradesh
+Imligarh, Katni, Madhya Pradesh
+Imalia, Jabalpur, Madhya Pradesh
+Imlauth, Aligarh, Uttar Pradesh
+Imlani, Aligarh, Uttar Pradesh
+Imala, Mathura, Uttar Pradesh
+Imligarhi, Agra, Uttar Pradesh
+Imli Garhi, Agra, Uttar Pradesh
+Imadpur, Etah, Uttar Pradesh
+Imampur, Sangareddy, Telangana
+Imadpur Kesar, Ferrukhabad, Uttar Pradesh
+Imadpur Hiraman, Ferrukhabad, Uttar Pradesh
+Imadpur Samachipur, Ferrukhabad, Uttar Pradesh
+Imilia Buzurg, Shajahanpur, Uttar Pradesh
+Imilia Khurd, Shajahanpur, Uttar Pradesh
+Imadpur Sombansi, Ferrukhabad, Uttar Pradesh
+Imamnagar, Nuh, Haryana
+Imliya, Shivpuri, Madhya Pradesh
+Imlia, Shivpuri, Madhya Pradesh
+Imlia Hamidpur, Shajahanpur, Uttar Pradesh
+Imlawada, Shivpuri, Madhya Pradesh
+Imlaudi, Shivpuri, Madhya Pradesh
+Imlipura, Guna, Madhya Pradesh
+Imratpura, Rajgarh, Madhya Pradesh
+Imlia, Guna, Madhya Pradesh
+Imjhera, Guna, Madhya Pradesh
+Imliya, Guna, Madhya Pradesh
+Imlia Panj, Guna, Madhya Pradesh
+Imloda, Shivpuri, Madhya Pradesh
+Imamnagar, Vidisha, Madhya Pradesh
+Imliya Chak, Ashoknagar, Madhya Pradesh
+Imliya, Vidisha, Madhya Pradesh
+Imliya Nagla, Etah, Uttar Pradesh
+Imamsahibgudem, Nalgonda, Telangana
+Imlia Khurd, District Jalaun, Uttar Pradesh
+Imilia, Kanpur Dehat, Uttar Pradesh
+Imlauri, District Jalaun, Uttar Pradesh
+Imlia, District Jalaun, Uttar Pradesh
+Imisa, District Jalaun, Uttar Pradesh
+Imlia Buzurg, District Jalaun, Uttar Pradesh
+Imlidhana, Harda, Madhya Pradesh
+Imiliya, Mahoba, Uttar Pradesh
+Imlia, Chhatarpur, Madhya Pradesh
+Imli Khera, Mahoba, Uttar Pradesh
+Imlia, Tikamgarh, Madhya Pradesh
+Imadpur, Azamgarh, Uttar Pradesh
+Imalia, Morena, Madhya Pradesh
+Imaliya, Vidisha, Madhya Pradesh
+Imliya, Raisen, Madhya Pradesh
+Imlia, Jaunpur, Uttar Pradesh
+Imli ka Pura, Agra, Uttar Pradesh
+Imiliya, Chhatarpur, Madhya Pradesh
+Imlichauk, Chhatarpur, Madhya Pradesh
+Imli Nagla, Agra, Uttar Pradesh
+Imlaha, Bhind, Madhya Pradesh
+Imliya Pichhor, Shivpuri, Madhya Pradesh
+Imliya, Datia, Madhya Pradesh
+Imlia, Chandauli, Uttar Pradesh
+Imaratipurwa, Chhatarpur, Madhya Pradesh
+Imilia, Chandauli, Uttar Pradesh
+Imlia, Datia, Madhya Pradesh
+Imlia Dih, Mau, Uttar Pradesh
+Imamuddinpur, Ghazipur, Uttar Pradesh
+Imalaha, Chhatarpur, Madhya Pradesh
+Imlidhana, Khandwa district, Madhya Pradesh
+Imlidhana, Betul, Madhya Pradesh
+Imlidoh, Betul, Madhya Pradesh
+Imliadih, Chandauli, Uttar Pradesh
+Imlibag, Amravati Division, Maharashtra
+Imampur, Amravati Division, Maharashtra
+Imlia, Sonbhadra, Uttar Pradesh
+Imamnagar, Palamu, Jharkhand
+Imaliatikar, Palamu, Jharkhand
+Imlawada, Vidisha, Madhya Pradesh
+Imamnagar, Sangareddy, Telangana
+Imamguda, Hyderabad, Telangana
+Imlipani, Raisen, Madhya Pradesh
+Imaliya, Shivpuri, Madhya Pradesh
+Imampet, Suryapet, Telangana
+Imlakhera, Lalitpur, Uttar Pradesh
+Imalia, Lalitpur, Uttar Pradesh
+Imilia Khurd, Madhya Pradesh
+Impalli, Adilabad, Telangana
+Imalia, Narmadapuram district, Madhya Pradesh
+Imlidhana, Chhindwara, Madhya Pradesh
+Imjhiri, Chhindwara, Madhya Pradesh
+Imlia, District Banda, Uttar Pradesh
+Imadpur Thamrai, Ferrukhabad, Uttar Pradesh
+Imadpur Pindaria, Shajahanpur, Uttar Pradesh
+Imadpur, Shajahanpur, Uttar Pradesh
+Imlonia, Panna, Madhya Pradesh
+Imjhira, Sagar, Madhya Pradesh
+Imalua, Satna, Madhya Pradesh
+Imampur Khas, Jaunpur, Uttar Pradesh
+Imamshahpur, Jaunpur, Uttar Pradesh
+Imalia, Panna, Madhya Pradesh
+Imlia, Damoh, Madhya Pradesh
+Imlia, Panna, Madhya Pradesh
+Imalia, Katni, Madhya Pradesh
+Imamganj, Prayagraj, Uttar Pradesh
+Imaliya, Mirzapur, Uttar Pradesh
+Imarti, Mirzapur, Uttar Pradesh
+Imliaghat, Varanasi, Uttar Pradesh
+Imliya Chatti, Mirzapur, Uttar Pradesh
+Imli Tola, Seoni, Madhya Pradesh
+Imlipokhar, Sonbhadra, Uttar Pradesh
+Imliya Bandhwa, Mirzapur, Uttar Pradesh
+Imliya Chaurasi, Mirzapur, Uttar Pradesh
+Imliya, Sonbhadra, Uttar Pradesh
+Imliya, Jaunpur, Uttar Pradesh
+Imlia Khera, Lucknow, Uttar Pradesh
+Imlia Khera, District Unnao, Uttar Pradesh
+Imambara, Mirzapur, Uttar Pradesh
+Imampur Tigri, Bijnor, Uttar Pradesh
+Imtia, Sitapur, Uttar Pradesh
+Imlia, Kheri, Uttar Pradesh
+Imlapur, Sitapur, Uttar Pradesh
+Imamnagar, Sitapur, Uttar Pradesh
+Imamnagar, Bahraich, Uttar Pradesh
+Imlia, Mau, Uttar Pradesh
+Imlia, Bahraich, Uttar Pradesh
+Imlia, Shrawasti, Uttar Pradesh
+Imlia Narayan, Shrawasti, Uttar Pradesh
+Imrat Bihari, Gonda, Uttar Pradesh
+Imliaganj, Gonda, Uttar Pradesh
+Imlia Gurdayal, Gonda, Uttar Pradesh
+Imrat Misr, Gonda, Uttar Pradesh
+Imlia, Gonda, Uttar Pradesh
+Imliyatoli, Garhwa, Jharkhand
+Imam Bakhsh Khera, Lucknow, Uttar Pradesh
+Imalia Khera, Lucknow, Uttar Pradesh
+Imrat Khera, District Raebareli, Uttar Pradesh
+Imlia, Bijnor, Uttar Pradesh
+Imratpur, Udham Singh Nagar, Uttarakhand
+Imamganj, District Raebareli, Uttar Pradesh
+Imrath Purwa, District Sultanpur, Uttar Pradesh
+Imadpur, Fatehpur, Uttar Pradesh
+Imliwali, Amroha, Uttar Pradesh
+Imlipur, Kanpur, Uttar Pradesh
+Imrat Purwa, Bahraich, Uttar Pradesh
+Imlia Chhitu, Gonda, Uttar Pradesh
+Imritpur, Amroha, Uttar Pradesh
+Imamganj, Bara Banki, Uttar Pradesh
+Imamganj, Ayodhya, Uttar Pradesh
+Imamganj, Amethi, Uttar Pradesh
+Imritpur Udho, Moradabad, Uttar Pradesh
+Imampur, District Sultanpur, Uttar Pradesh
+Imritpur Fakhruddin, Moradabad, Uttar Pradesh
+Imratpur Sirsi, Moradabad, Uttar Pradesh
+Imlia, Balrampur, Uttar Pradesh
+Imlia Ramnath, Gonda, Uttar Pradesh
+Imlihwa, Gonda, Uttar Pradesh
+Imlia Misr, Gonda, Uttar Pradesh
+Imirta, Gonda, Uttar Pradesh
+Imlia Rupai, Gonda, Uttar Pradesh
+Imamnagar, Balrampur, Uttar Pradesh
+Imlia Razak, Balrampur, Uttar Pradesh
+Imal Dihwa, Gonda, Uttar Pradesh
+Imaldihwa, Gonda, Uttar Pradesh
+Imlia, Siddharthnagar, Uttar Pradesh
+Imlia Khadar, Balrampur, Uttar Pradesh
+Imliaghat, District Sultanpur, Uttar Pradesh
+Imlia Khurd, District Sultanpur, Uttar Pradesh
+Imlia Kalan, District Sultanpur, Uttar Pradesh
+Imamgani, District Sultanpur, Uttar Pradesh
+Imlia, District Sultanpur, Uttar Pradesh
+Imambad, Siddipet, Telangana
+Imlia, Basti, Uttar Pradesh
+Imambara, Basti, Uttar Pradesh
+Imlia Ghis, Basti, Uttar Pradesh
+Imlaha, Ambedkar Nagar, Uttar Pradesh
+Imligaon, District Sultanpur, Uttar Pradesh
+Imalia, Ambedkar Nagar, Uttar Pradesh
+Imampur, Ambedkar Nagar, Uttar Pradesh
+Imilia, Azamgarh, Uttar Pradesh
+Imanullahpur, Ambedkar Nagar, Uttar Pradesh
+Imlia Dait, Ambedkar Nagar, Uttar Pradesh
+Imlipur, Ambedkar Nagar, Uttar Pradesh
+Imampur, Jaunpur, Uttar Pradesh
+Imalia, Basti, Uttar Pradesh
+Imambara, Sant Kabir Nagar, Uttar Pradesh
+Imri Purwa, Basti, Uttar Pradesh
+Imildiha, Sant Kabir Nagar, Uttar Pradesh
+Imambara, Ambedkar Nagar, Uttar Pradesh
+Immadpur, Ambedkar Nagar, Uttar Pradesh
+Imamuddinpur, Ambedkar Nagar, Uttar Pradesh
+Imli Mahua, Azamgarh, Uttar Pradesh
+Imamgarh, Azamgarh, Uttar Pradesh
+Imlia, Azamgarh, Uttar Pradesh
+Imambara, Azamgarh, Uttar Pradesh
+Imlia, Maharajganj, Uttar Pradesh
+Imlidiha, Sant Kabir Nagar, Uttar Pradesh
+Imlahwa, Sant Kabir Nagar, Uttar Pradesh
+Imlidiha, Gorakhpur, Uttar Pradesh
+Imlidih Khurd, Gorakhpur, Uttar Pradesh
+Imlidih, Gorakhpur, Uttar Pradesh
+Imamganj, Kaushambi, Uttar Pradesh
+Imilia, Deoria, Uttar Pradesh
+Imlia, Kushinagar, Uttar Pradesh
+Imlia, Ballia, Uttar Pradesh
+Imilia, Ballia, Uttar Pradesh
+Imlaj, Katni, Madhya Pradesh
+Imlai, Jabalpur, Madhya Pradesh
+Imlai, Katni, Madhya Pradesh
+Imlai, Dindori, Madhya Pradesh
+Imti, Kathua, Jammu and Kashmir
+Imligaon, Kaushambi, Uttar Pradesh
+Imamqulipur, Prayagraj, Uttar Pradesh
+Imlia, Prayagraj, Uttar Pradesh
+Imlimal, Banswara, Rajasthan
+Imlipura, Dhar, Madhya Pradesh
+Impipura, Indore, Madhya Pradesh
+Imlipara, Balod, Chhattisgarh
+Imligaon, Mandla, Madhya Pradesh
+Imli Tola, Balaghat, Madhya Pradesh
+Imlitola, Mandla, Madhya Pradesh
+Imalia, Mandla, Madhya Pradesh
+Imliatola, Mandla, Madhya Pradesh
+Imlitola, Dindori, Madhya Pradesh
+Iman, Hardoi, Uttar Pradesh
+Imambara, Sitapur, Uttar Pradesh
+Imliha, Sitapur, Uttar Pradesh
+Imamipur, Sitapur, Uttar Pradesh
+Imlipur, Sitapur, Uttar Pradesh
+Imalia, Dindori, Madhya Pradesh
+Imratpur, Bara Banki, Uttar Pradesh
+Imlia, Bara Banki, Uttar Pradesh
+Imratpura, Ajmer, Rajasthan
+Imantia, Bhilwara, Rajasthan
+Imlijharan, Banswara, Rajasthan
+Imrol Dogri, Shimla, Himachal Pradesh
+Imadpur, District Saharanpur, Uttar Pradesh
+Immidivaram, Alluri Sitharama Raju, Andhra Pradesh
+Imamabad, Bulandshahr, Uttar Pradesh
+Imalya, Bulandshahr, Uttar Pradesh
+Imratpur, Bulandshahr, Uttar Pradesh
+Imlikhera, Shajapur, Madhya Pradesh
+Imlak, Moradabad, Uttar Pradesh
+Imamganj, Bahraich, Uttar Pradesh
+Imam Bakhsh, Bahraich, Uttar Pradesh
+Imamnagar, Ayodhya, Uttar Pradesh
+Imam Ali, Ayodhya, Uttar Pradesh
+Imam Bagh, Bara Banki, Uttar Pradesh
+Imani, Guntur, Andhra Pradesh
+Immadisettipalem, Bapatla, Andhra Pradesh
+Imrit Bigha, Aurangabad, Bihar
+Imadpur, Bhojpur, Bihar
+Imamganj, Aurangabad, Bihar
+Imlikehra, Shajapur, Madhya Pradesh
+Imlipura, Dewas, Madhya Pradesh
+Imirta Rai, District Rampur, Uttar Pradesh
+Imlipara, Jhabua, Madhya Pradesh
+Imamganj, Arwal, Bihar
+Imamganj, Patna, Bihar
+Imratpur, Ajmer, Rajasthan
+Imilia, Pashchim Champaran, Bihar
+Imilia, Kushinagar, Uttar Pradesh
+Imilia, Gopalganj, Bihar
+Imrauli, Siwan, Bihar
+Imupura, Dewas, Madhya Pradesh
+Imratpur, Budaun, Uttar Pradesh
+Imlia, Budaun, Uttar Pradesh
+Imlia, Purba Champaran, Bihar
+Imadpur, Siwan, Bihar
+Imam Nagar, Udham Singh Nagar, Uttarakhand
+Imilwa, Purba Champaran, Bihar
+Imamnagar, District Pilibhit, Uttar Pradesh
+Imdadnagar, Bareilly, Uttar Pradesh
+Imritpali, Ballia, Uttar Pradesh
+Imodpur, Jehanabad, Bihar
+Imanpur, Gaya, Bihar
+Imliabandh, Palamu, Jharkhand
+Imirta, Rohtas, Bihar
+Imli Khas, Palamu, Jharkhand
+Imadpur, Saran, Bihar
+Imanpur, Aurangabad, Bihar
+Imnabad, Gaya, Bihar
+Imuniatanr, Gaya, Bihar
+Imambara, Palamu, Jharkhand
+Imliya Thok, District Hamirpur, Uttar Pradesh
+Imamnagar, Lakhisarai, Bihar
+Imliha, Madhya Pradesh
+Imlia, Chitrakoot, Uttar Pradesh
+Imbali, Udupi, Karnataka
+Imachenahalli, Bangalore Rural, Karnataka
+Immadagondanahalli, Tumkur, Karnataka
+Imchenhalli, Bangalore Rural, Karnataka
+Imasgod, Shimoga, Karnataka
+Imlani, Khandwa district, Madhya Pradesh
+Immanmane, Chikmagalur, Karnataka
+Imamganj, Nalanda, Bihar
+Imadpur, Nalanda, Bihar
+Imadapuram, Vijayanagar, Karnataka
+Imadpur, Gaya, Bihar
+Imamganj, Darbhanga, Bihar
+Immavu, Mysore, Karnataka
+Imli, Khagaria, Bihar
+Imli Purwa, Sitapur, Uttar Pradesh
+Imaliya, Seoni, Madhya Pradesh
+Imlipathar, Seoni, Madhya Pradesh
+Imlia Khara, Auraiya, Uttar Pradesh
+Imlitanr, Gaya, Bihar
+Imamnagar, Bhagalpur, Bihar
+Imalia, Patna, Bihar
+Imliya Chak, Jehanabad, Bihar
+Imamganj, Katihar, Bihar
+Imamnagar, Katihar, Bihar
+Imamganj, Malda, West Bengal
+Imlia, Jehanabad, Bihar
+Imadpur, Jehanabad, Bihar
+Imamnagar, Murshidabad, West Bengal
+Imadpur, Vaishali, Bihar
+Imadpur Sultan, Vaishali, Bihar
+Imli Bigha, Nalanda, Bihar
+Imampur, Medak, Telangana
+Imtlaz Purwa, Hardoi, Uttar Pradesh
+Imamipur, Hardoi, Uttar Pradesh
+Imlikh, Kheri, Uttar Pradesh
+Immarakunte, Kolar, Karnataka
+Iman Saraiya, Samastipur, Bihar
+Immadicheruvu, Prakasam, Andhra Pradesh
+Imapuram, Tiruvannamalai, Tamil Nadu
+Imbirahatti, Nilgiris, Tamil Nadu
+Imlia, Katihar, Bihar
+Immudipalaiyam, Coimbatore, Tamil Nadu
+Imadpur, Khagaria, Bihar
+Immanampatti, Pudukkottai, Tamil Nadu
+Imanpuram, Anantapur, Andhra Pradesh

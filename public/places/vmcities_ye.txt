@@ -1,0 +1,781 @@
+Yelahanka, Bangalore Urban, Karnataka
+Yeola, Nashik Division, Maharashtra
+Yellandu, Bhadradri Kothagudem, Telangana
+Yellapur, Uttar Kannada, Karnataka
+Yerkhera, Nagpur Division, Maharashtra
+Yellareddi, Kamareddy, Telangana
+Yelbarga, Koppal, Karnataka
+Yelur, Belgaum, Karnataka
+Yercaud, Salem, Tamil Nadu
+Yenugonda, Mahbubnagar, Telangana
+Yenumalapalle, Sri Sathya Sai, Andhra Pradesh
+Yelandur, Chamrajnagar, Karnataka
+Yerrabalem, Tirupati, Andhra Pradesh
+Yechagam, Badgam, Jammu and Kashmir
+Yehiapur, Muzaffarpur, Bihar
+Yelagiri, Tirupattur district, Tamil Nadu
+Yesapur, Buldhana, Maharashtra
+Yezami, Zunheboto, Nagaland
+Yesvantpur, Bangalore Urban, Karnataka
+Yerur, Tirupati, Andhra Pradesh
+Yerupalem, Khammam, Telangana
+Yerukalave, Kolar, Karnataka
+Yermala, Osmanabad, Maharashtra
+Yerli, Buldhana, Maharashtra
+Yergara, Raichur, Karnataka
+Yerandwane, Pune Division, Maharashtra
+Yerandeshwar, Jalna, Maharashtra
+Yenur, Dakshina Kannada, Karnataka
+Yengji, East Kameng, Arunachal Pradesh
+Yemsing, Siang, Arunachal Pradesh
+Yelvan, Kolhapur, Maharashtra
+Yelkaturti, Hanamkonda, Telangana
+Yeljal, Rangareddi, Telangana
+Yelgonda, Jagitial, Telangana
+Yelgaon, Satara Division, Maharashtra
+Yeldari, Sangli, Maharashtra
+Yelchang, Leh, Ladakh
+Yelabara, Yavatmal, Maharashtra
+Yelatturdibba, Krishna, Andhra Pradesh
+Yelamb, Bid, Maharashtra
+Yekhum, Wokha, Nagaland
+Yedrami, Gulbarga, Karnataka
+Yedbuk, Changlang, Arunachal Pradesh
+Yedatore, Mysore, Karnataka
+Yedapalli, Nizamabad, Telangana
+Yebarhatti, Belgaum, Karnataka
+Yenkanchi, Bijapur, Karnataka
+Yerravaripallem, Tirupati, Andhra Pradesh
+Yehal, Srinagar, Jammu and Kashmir
+Yekrajpur, Srinagar, Jammu and Kashmir
+Yengur, Ganderbal, Jammu and Kashmir
+Yechahom, Badgam, Jammu and Kashmir
+Yellakonda, Vikarabad, Telangana
+Yelwarti, Rangareddi, Telangana
+Yelkicherla, Rangareddi, Telangana
+Yedira, Rangareddi, Telangana
+Yellargiri, Yadadri Bhuvanagiri, Telangana
+Yenagandi Tanda, Yadadri Bhuvanagiri, Telangana
+Yelmakanna, Nalgonda, Telangana
+Yepur, Nalgonda, Telangana
+Yeliminedu, Rangareddi, Telangana
+Yengalgudam, Rangareddi, Telangana
+Yelkatur, Siddipet, Telangana
+Yellakurti, Medak, Telangana
+Yellampalli, Medak, Telangana
+Yemjal, Medchal Malkajgiri, Telangana
+Yenkatapur, Siddipet, Telangana
+Yenkatraopet, Siddipet, Telangana
+Yergipalli, Sangareddy, Telangana
+Yengondla, Medak, Telangana
+Yeshwanthpur, Bangalore Urban, Karnataka
+Yediyur, Bangalore Urban, Karnataka
+Yelachenahalli, Bangalore Urban, Karnataka
+Yendabatl, Nagarkurnool, Telangana
+Yerrapahad, Suryapet, Telangana
+Yenglapur, Jagitial, Telangana
+Yelamapalli, Peddapalli, Telangana
+Yerragutta, Mancherial, Telangana
+Yerguppi, Dharwad, Karnataka
+Yelwan, Kolhapur, Maharashtra
+Yeslur, Hassan, Karnataka
+Yenas, Betul, Madhya Pradesh
+Yevti, Amravati Division, Maharashtra
+Yeklara, Wardha, Maharashtra
+Yekamba, Wardha, Maharashtra
+Yeranda, Nagpur Division, Maharashtra
+Yerla, Nagpur Division, Maharashtra
+Yengaon, Wardha, Maharashtra
+Yeni, Nagpur Division, Maharashtra
+Yerla Chhote, Nagpur Division, Maharashtra
+Yenwa, Nagpur Division, Maharashtra
+Yenvihira, Nagpur Division, Maharashtra
+Yerangaon, Nagpur Division, Maharashtra
+Yela, Gadchiroli, Maharashtra
+Yenglampet, Jagitial, Telangana
+Yellapur, Jagitial, Telangana
+Yedlapet, Mancherial, Telangana
+Yelkesram, Mancherial, Telangana
+Yerrapalli, Mancherial, Telangana
+Yedlapalli, Jayashankar Bhupalapally, Telangana
+Yenikabanda, Gadchiroli, Maharashtra
+Yellaram, Gadchiroli, Maharashtra
+Yenalaya, Gadchiroli, Maharashtra
+Yedirepalli, Nagarkurnool, Telangana
+Yedirepalli Tanda, Nagarkurnool, Telangana
+Yevla, Jalna, Maharashtra
+Yevalpimpri, Jalna, Maharashtra
+Yevalpimpri Tanda, Jalna, Maharashtra
+Yevalpimri Tanda, Jalna, Maharashtra
+Yenora, Jalna, Maharashtra
+Yeltora, Hingoli, Maharashtra
+Yelda, Bid, Maharashtra
+Yekambiwadi, Latur, Maharashtra
+Yekambi Tanda, Latur, Maharashtra
+Yekambi, Latur, Maharashtra
+Yelluri, Latur, Maharashtra
+Yelwat, Latur, Maharashtra
+Yekondi Lohara, Osmanabad, Maharashtra
+Yeli, Latur, Maharashtra
+Yelamwadi, Latur, Maharashtra
+Yeldari, Latur, Maharashtra
+Yerula, Latur, Maharashtra
+Yevata, Osmanabad, Maharashtra
+Yedola, Osmanabad, Maharashtra
+Yenegurwadi, Osmanabad, Maharashtra
+Yenegur, Osmanabad, Maharashtra
+Yelawanti, Gulbarga, Karnataka
+Yekanchi, Gulbarga, Karnataka
+Yergodi, Raichur, Karnataka
+Yelgundi, Raichur, Karnataka
+Yergunti, Raichur, Karnataka
+Yekkanchi, Yadgir, Karnataka
+Yemanal, Raichur, Karnataka
+Yeramasal, Raichur, Karnataka
+Yerandi, Raichur, Karnataka
+Yeregudda, Raichur, Karnataka
+Yeladoddi, Raichur, Karnataka
+Yelegaon, Nanded, Maharashtra
+Yeldari Tanda, Nanded, Maharashtra
+Yellur, Nanded, Maharashtra
+Yeoti, Nanded, Maharashtra
+Yedur Khurd, Nanded, Maharashtra
+Yedur Buzurg, Nanded, Maharashtra
+Yergi, Nanded, Maharashtra
+Yenpura, Kamareddy, Telangana
+Yenkemori, Sangareddy, Telangana
+Yesgi, Sangareddy, Telangana
+Yenakpalli, Sangareddy, Telangana
+Yerrabuguda, Sangareddy, Telangana
+Yesgi, Nanded, Maharashtra
+Yethonda, Nizamabad, Telangana
+Yethonda Farm, Nizamabad, Telangana
+Yeklaspur Camp, Nizamabad, Telangana
+Yeklaspur, Nizamabad, Telangana
+Yempalli, Gulbarga, Karnataka
+Yelgapalli, Gulbarga, Karnataka
+Yerli, Amravati Division, Maharashtra
+Yesgaon, Wardha, Maharashtra
+Yerandgaon, Yavatmal, Maharashtra
+Yelakeli, Wardha, Maharashtra
+Yekurli, Wardha, Maharashtra
+Yesamba, Wardha, Maharashtra
+Yekurli, Yavatmal, Maharashtra
+Yenor, Wardha, Maharashtra
+Yeoti, Chandrapur, Maharashtra
+Yekona, Chandrapur, Maharashtra
+Yeramras, Raichur, Karnataka
+Yenkatapur, Gulbarga, Karnataka
+Yekhalaspur, Narayanpet, Telangana
+Yerragattupalli, Narayanpet, Telangana
+Yedavelli, Narayanpet, Telangana
+Yekulaspur, Narayanpet, Telangana
+Yelgandla, Narayanpet, Telangana
+Yemanpura, Bhind, Madhya Pradesh
+Yenkatapuram, Jogulamba Gadwal, Telangana
+Yenmalanpalli, Jogulamba Gadwal, Telangana
+Yellampalli, Narayanpet, Telangana
+Yelkur, Jogulamba Gadwal, Telangana
+Yeraballe, Jogulamba Gadwal, Telangana
+Yekatapuram, Jogulamba Gadwal, Telangana
+Yedsi, Yavatmal, Maharashtra
+Yemkur, Nirmal, Telangana
+Yedadur, Nirmal, Telangana
+Yelgadap, Nirmal, Telangana
+Yellapuram, Nirmal, Telangana
+Yedarguda, Sangareddy, Telangana
+Yerdanur, Sangareddy, Telangana
+Yellapur, Medak, Telangana
+Yenkannaguda, Rangareddi, Telangana
+Yenkapalli, Rangareddi, Telangana
+Yerlapalli, Rangareddi, Telangana
+Yemkunta, Sangareddy, Telangana
+Yeltur, Nagpur Division, Maharashtra
+Yenkammaguda, Rangareddi, Telangana
+Yetla Yerravatti, Rangareddi, Telangana
+Yerronigudam, Rangareddi, Telangana
+Yerragunta, Rangareddi, Telangana
+Yenagulamadugu, Rangareddi, Telangana
+Yedutla, Wanaparthy, Telangana
+Yemajipuram, Mahbubnagar, Telangana
+Yellagonda, Wanaparthy, Telangana
+Yeggigani Tanda, Nagarkurnool, Telangana
+Yemulonivihar, Rangareddi, Telangana
+Yedvelh, Rangareddi, Telangana
+Yeraguntapalli, Nalgonda, Telangana
+Yellareddi Bhavi, Nalgonda, Telangana
+Yerraram, Nalgonda, Telangana
+Yelamagudem, Nalgonda, Telangana
+Yelmanaid, Nalgonda, Telangana
+Yembaigollagudem, Nalgonda, Telangana
+Yenuguladhari, Nalgonda, Telangana
+Yellareddigudem, Nalgonda, Telangana
+Yelkurti, Hanamkonda, Telangana
+Yellareddigudem, Jangoan, Telangana
+Yerunutla, Jangoan, Telangana
+Yellanda, Warangal Rural, Telangana
+Yengal, Warangal Rural, Telangana
+Yelgur Rangapeta Tanda, Warangal Rural, Telangana
+Yelgur, Warangal Rural, Telangana
+Yelkurti, Warangal Rural, Telangana
+Yedavalli, Suryapet, Telangana
+Yepur, Suryapet, Telangana
+Yelaigudem, Warangal Rural, Telangana
+Yenugula Tanda, Warangal Rural, Telangana
+Yedavalli, Nalgonda, Telangana
+Yeldandapahad, Nalgonda, Telangana
+Yellamanigudem, Nalgonda, Telangana
+Yerrakunta Tanda, Nalgonda, Telangana
+Yellapur, Nalgonda, Telangana
+Yerracheruvu Tanda, Nalgonda, Telangana
+Yepal Madhavaram, Suryapet, Telangana
+Yepela Singaram, Suryapet, Telangana
+Yerravaram, Suryapet, Telangana
+Yengaon, Jalgaon, Maharashtra
+Yeulkhed, Akola, Maharashtra
+Yelvan, Akola, Maharashtra
+Yeranda, Akola, Maharashtra
+Yeota, Akola, Maharashtra
+Yedsi, Washim, Maharashtra
+Yerand, Washim, Maharashtra
+Yevardi, Washim, Maharashtra
+Yevat, Washim, Maharashtra
+Yeklara, Washim, Maharashtra
+Yeklaspur, Amravati Division, Maharashtra
+Yeni, Amravati Division, Maharashtra
+Yerandgaon, Amravati Division, Maharashtra
+Yeota, Amravati Division, Maharashtra
+Yelki, Amravati Division, Maharashtra
+Yenas, Amravati Division, Maharashtra
+Yevati, Amravati Division, Maharashtra
+Yerand, Amravati Division, Maharashtra
+Yekpal, Amravati Division, Maharashtra
+Yerala, Amravati Division, Maharashtra
+Yevada, Amravati Division, Maharashtra
+Yeklara, Amravati Division, Maharashtra
+Yeklara, Akola, Maharashtra
+Yekamba, Washim, Maharashtra
+Yendli, Akola, Maharashtra
+Yedarbuchi, Bhandara, Maharashtra
+Yerwaghattola, Balaghat, Madhya Pradesh
+Yerwaghat, Balaghat, Madhya Pradesh
+Yenagodi, Balaghat, Madhya Pradesh
+Yellampet, Mahabubabad, Telangana
+Yellanigudem, Mahabubabad, Telangana
+Yerkheda, Chandrapur, Maharashtra
+Yenora, Bhandara, Maharashtra
+Yensa, Chandrapur, Maharashtra
+Yeonoli, Chandrapur, Maharashtra
+Yenoli, Chandrapur, Maharashtra
+Yeoli, Gadchiroli, Maharashtra
+Yelgod, Gulbarga, Karnataka
+Yevur, Yadgir, Karnataka
+Yedalbhavi, Yadgir, Karnataka
+Yerjanti, Raichur, Karnataka
+Yelagatti, Raichur, Karnataka
+Yeragoti, Raichur, Karnataka
+Yeddaldinni, Raichur, Karnataka
+Yeklara, Bidar, Karnataka
+Yengundi, Bidar, Karnataka
+Yekamba, Yavatmal, Maharashtra
+Yenda, Nanded, Maharashtra
+Yellammagudem, Sangareddy, Telangana
+Yenkapalle, Rangareddi, Telangana
+Yerrakunta, Rangareddi, Telangana
+Yellareddiguda, Hyderabad, Telangana
+Yemajipuram Tanda, Mahbubnagar, Telangana
+Yekwapalli, Mahbubnagar, Telangana
+Yenmangandla, Mahbubnagar, Telangana
+Yetidaripalli, Nagarkurnool, Telangana
+Yendabatla, Nagarkurnool, Telangana
+Yencherla, Nagarkurnool, Telangana
+Yeragandlapalli, Nalgonda, Telangana
+Yewati, Buldhana, Maharashtra
+Yerragollapahad, Jangoan, Telangana
+Yekkurti, Yadadri Bhuvanagiri, Telangana
+Yellamla, Jangoan, Telangana
+Yesvantapuram, Jangoan, Telangana
+Yerlagudem, Yadadri Bhuvanagiri, Telangana
+Yentula Tanda, Jangoan, Telangana
+Yerrabaliguda, Mahabubabad, Telangana
+Yellammagudem, Nalgonda, Telangana
+Yellayyagudem, Nalgonda, Telangana
+Yellammagudem, Suryapet, Telangana
+Yenupamla, Suryapet, Telangana
+Yelasangi, Gulbarga, Karnataka
+Yetnur, Gulbarga, Karnataka
+Yemihatti, Bagalkot, Karnataka
+Yemaikunta, Adilabad, Telangana
+Yedad, Yavatmal, Maharashtra
+Yenka, Adilabad, Telangana
+Yelapur, Chandrapur, Maharashtra
+Yerandgaon, Nagpur Division, Maharashtra
+Yerla, Wardha, Maharashtra
+Yeoti, Yavatmal, Maharashtra
+Yermakot, Gondiya, Maharashtra
+Yekdaria Kalan, Lucknow, Uttar Pradesh
+Yekdaria Khurd, Lucknow, Uttar Pradesh
+Yelki, Hingoli, Maharashtra
+Yerandi, Yavatmal, Maharashtra
+Yehel, Yavatmal, Maharashtra
+Yelmalla, Nizamabad, Telangana
+Yellamkunta, Nizamabad, Telangana
+Yerrabad, Kamareddy, Telangana
+Yellawaram, Kamareddy, Telangana
+Yendrial, Kamareddy, Telangana
+Yellapur, Kamareddy, Telangana
+Yellapuram, Kamareddy, Telangana
+Yeraram, Kamareddy, Telangana
+Yenkampalli, Kamareddy, Telangana
+Yellupet, Medak, Telangana
+Yellapgonda, Medak, Telangana
+Yellapuram, Medak, Telangana
+Yechakut, Badgam, Jammu and Kashmir
+Yelgatur, Nizamabad, Telangana
+Yelpur, Nizamabad, Telangana
+Yellareddipalli, Nizamabad, Telangana
+Yellareddipet, Kamareddy, Telangana
+Yellareddipalli, Kamareddy, Telangana
+Yellareddi, Rajanna Sircilla, Telangana
+Yemarach, Kulgam, Jammu and Kashmir
+Yenkampalli, Karimnagar, Telangana
+Yellanarsupalli, Rajanna Sircilla, Telangana
+Yellareddipet, Siddipet, Telangana
+Yellaiyapalli, Siddipet, Telangana
+Yermaras, Raichur, Karnataka
+Yermanar, Gadchiroli, Maharashtra
+Yelkeswar, Jayashankar Bhupalapally, Telangana
+Yenkapalli, Jayashankar Bhupalapally, Telangana
+Yemanapalli, Jayashankar Bhupalapally, Telangana
+Yelsettipalle, Mulugu, Telangana
+Yenchawada, Bijapur, Chhattisgarh
+Yedampalli, Gadchiroli, Maharashtra
+Yeshwantnagar, Indore, Madhya Pradesh
+Yengadi, Khargone, Madhya Pradesh
+Yevta, Jalna, Maharashtra
+Yekoditola, Gondiya, Maharashtra
+Yekodi, Gondiya, Maharashtra
+Yermara, Gondiya, Maharashtra
+Yesgaon, Aurangabad, Maharashtra
+Yekgharpadli, Aurangabad, Maharashtra
+Yelugar, Uttar Kannada, Karnataka
+Yekkambi, Uttar Kannada, Karnataka
+Yelesar, Uttar Kannada, Karnataka
+Yedekoppa, Shimoga, Karnataka
+Yelakundli, Shimoga, Karnataka
+Yeladumakki, Shimoga, Karnataka
+Yelkodu, Shimoga, Karnataka
+Yeddumamidi, Alluri Sitharama Raju, Andhra Pradesh
+Yetipogrukapulapalem, West Godavari, Andhra Pradesh
+Yeragalla, Khammam, Telangana
+Yeleru, Khammam, Telangana
+Yerraguntapalem, Khammam, Telangana
+Yerrapalem, Palnadu, Andhra Pradesh
+Yendapalle, Anakapalli, Andhra Pradesh
+Yenganayakunipalem, NTR, Andhra Pradesh
+Yendaguda, Odisha
+Yenkatapalem, Guntur, Andhra Pradesh
+Yerakalapalem, Guntur, Andhra Pradesh
+Yerikalapudi, Guntur, Andhra Pradesh
+Yerramand, Rayagada, Odisha
+Yertikuppa, Rayagada, Odisha
+Yerukodi, Rayagada, Odisha
+Yedaguda, Rayagada, Odisha
+Yengaraba, Rayagada, Odisha
+Yelagamanuvalasa, Parvathipuram Manyam, Andhra Pradesh
+Yeguvurayavalasa, Vizianagaram, Andhra Pradesh
+Yenulu Buchchammapeta, Parvathipuram Manyam, Andhra Pradesh
+Yegutavalasa, Parvathipuram Manyam, Andhra Pradesh
+Yengupara, Dakshin Bastar Dantewada, Chhattisgarh
+Yetapeta, Vizianagaram, Andhra Pradesh
+Yelkanur, Malkangiri, Odisha
+Yelkanurguda, Malkangiri, Odisha
+Yeluduru, Vizianagaram, Andhra Pradesh
+Yerakalapeta, Srikakulam, Andhra Pradesh
+Yenkuvarigudem, Eluru, Andhra Pradesh
+Yedugundlapadu, Prakasam, Andhra Pradesh
+Yellurupad, Nellore, Andhra Pradesh
+Yenugulabhavi, Nellore, Andhra Pradesh
+Yegavamitta, Nellore, Andhra Pradesh
+Yeminadivandlapalem, Bapatla, Andhra Pradesh
+Yeguvabalijapalem, Nellore, Andhra Pradesh
+Yenadipalle, Nellore, Andhra Pradesh
+Yerurpalem, Tirupati, Andhra Pradesh
+Yeragatipalli, Tirupati, Andhra Pradesh
+Yelladerupalem, Tirupati, Andhra Pradesh
+Yellareddikandigai, Thiruvallur, Tamil Nadu
+Yedayankulam, Andhra Pradesh
+Yedapalaiyam, Thiruvallur, Tamil Nadu
+Yerramatta, Khammam, Telangana
+Yervada, Barwani, Madhya Pradesh
+Yedtadi, Udupi, Karnataka
+Yedsalkeri, Udupi, Karnataka
+Yellurmane, Udupi, Karnataka
+Yedasaru, Udupi, Karnataka
+Yedamakki, Udupi, Karnataka
+Yedahaklu, Udupi, Karnataka
+Yednali, Udupi, Karnataka
+Yedamoge, Udupi, Karnataka
+Yelampalli, Udupi, Karnataka
+Yedaniur, Udupi, Karnataka
+Yellare, Udupi, Karnataka
+Yerlapadi, Udupi, Karnataka
+Yennahole, Udupi, Karnataka
+Yellur, Udupi, Karnataka
+Yermal, Udupi, Karnataka
+Yelinje, Dakshina Kannada, Karnataka
+Yelaturu, Dakshina Kannada, Karnataka
+Yednad, Kasaragod, Kerala
+Yeriyal, Kasaragod, Kerala
+Yekkeri, Belgaum, Karnataka
+Yerikop, Dharwad, Karnataka
+Yelival, Dharwad, Karnataka
+Yerinarayanpur, Dharwad, Karnataka
+Yelvatti, Gadag, Karnataka
+Yerebudihal, Dharwad, Karnataka
+Yergop, Bagalkot, Karnataka
+Yere Beleri, Gadag, Karnataka
+Yedarbail, Uttar Kannada, Karnataka
+Yedekop, Uttar Kannada, Karnataka
+Yellapur, Haveri, Karnataka
+Yettinhalli, Haveri, Karnataka
+Yennekoppa, Shimoga, Karnataka
+Yemmignur, Haveri, Karnataka
+Yelasi, Shimoga, Karnataka
+Yelegalale, Shimoga, Karnataka
+Yelava, Shimoga, Karnataka
+Yedehalli, Shimoga, Karnataka
+Yebbadi, Shimoga, Karnataka
+Yelival, Haveri, Karnataka
+Yellur, Haveri, Karnataka
+Yelvatti, Haveri, Karnataka
+Yelavadhalli, Haveri, Karnataka
+Yedavalaparti, Anantapur, Andhra Pradesh
+Yelageri, Shimoga, Karnataka
+Yelavalli, Shimoga, Karnataka
+Yerekoppa, Shimoga, Karnataka
+Yerekatte, Shimoga, Karnataka
+Yellapura, Davanagere, Karnataka
+Yellapur, Gadag, Karnataka
+Yelgach, Haveri, Karnataka
+Yerikuppi, Haveri, Karnataka
+Yeklaspur, Haveri, Karnataka
+Yennihosahalli, Haveri, Karnataka
+Yedgod, Haveri, Karnataka
+Yeraganahalu, Davanagere, Karnataka
+Yedvala, Shimoga, Karnataka
+Yelapura, Tumkur, Karnataka
+Yellapura, Ramanagara, Karnataka
+Yerragunte, Chikkaballapur, Karnataka
+Yerpanhalli, Tumkur, Karnataka
+Yerrahalli, Chikkaballapur, Karnataka
+Yerramadenahalli, Chikkaballapur, Karnataka
+Yerranagenahalli North, Chikkaballapur, Karnataka
+Yerranagenahalli South, Chikkaballapur, Karnataka
+Yerrapapanahalli, Chikkaballapur, Karnataka
+Yerramarenahalli, Chikkaballapur, Karnataka
+Yedur, Bangalore Urban, Karnataka
+Yerranapalya, Bangalore Urban, Karnataka
+Yesvantpur, Bangalore Rural, Karnataka
+Yeshvanthpur, Kolar, Karnataka
+Yekrajpur, Bangalore Rural, Karnataka
+Yettige, Shimoga, Karnataka
+Yemaravalli, Shimoga, Karnataka
+Yelagal, Shimoga, Karnataka
+Yedamale, Udupi, Karnataka
+Yedadalli, Chikmagalur, Karnataka
+Yellebettu, Udupi, Karnataka
+Yellettu, Udupi, Karnataka
+Yernadka, Udupi, Karnataka
+Yedpadivallia, Udupi, Karnataka
+Yedavati, Shimoga, Karnataka
+Yedehalli, Chikmagalur, Karnataka
+Yerumale, Dakshina Kannada, Karnataka
+Yellurkanda, Dakshina Kannada, Karnataka
+Yelavati, Shimoga, Karnataka
+Yemmehatti, Shimoga, Karnataka
+Yerehalli, Shimoga, Karnataka
+Yeraganhal, Shimoga, Karnataka
+Yelagodagi, Chikmagalur, Karnataka
+Yellaram, Kumuram Bheem Asifabad, Telangana
+Yeragutta, Kumuram Bheem Asifabad, Telangana
+Yedulwada, Kumuram Bheem Asifabad, Telangana
+Yerweli, Kumuram Bheem Asifabad, Telangana
+Yepalgudem, Kumuram Bheem Asifabad, Telangana
+Yellugere, Chikmagalur, Karnataka
+Yeradahankalu, Chikmagalur, Karnataka
+Yeliya, Dakshina Kannada, Karnataka
+Yermenele, Dakshina Kannada, Karnataka
+Yermaje, Dakshina Kannada, Karnataka
+Yedrukala Tota, Dakshina Kannada, Karnataka
+Yelmudi, Dakshina Kannada, Karnataka
+Yenmakaje, Kasaragod, Kerala
+Yednir, Kasaragod, Kerala
+Yedadka, Kasaragod, Kerala
+Yevandur, Kasaragod, Kerala
+Yerinjeriadka, Kasaragod, Kerala
+Yerole, Kasaragod, Kerala
+Yedeyil, Kasaragod, Kerala
+Yechabare, Kasaragod, Kerala
+Yedapani, Kasaragod, Kerala
+Yeranipaya, Kasaragod, Kerala
+Yenmadi, Dakshina Kannada, Karnataka
+Yerpe, Dakshina Kannada, Karnataka
+Yedijaru, Dakshina Kannada, Karnataka
+Yempalli, Kumuram Bheem Asifabad, Telangana
+Yerapuram, Kumuram Bheem Asifabad, Telangana
+Yerakunta, Kumuram Bheem Asifabad, Telangana
+Yemmehatti, Chitradurga, Karnataka
+Yekkegondi, Davanagere, Karnataka
+Yemmeganur, Chitradurga, Karnataka
+Yedegondanahalli, Hassan, Karnataka
+Yele Muddanahalli, Mysore, Karnataka
+Yedahalli, Mandya, Karnataka
+Yelachodi, Mysore, Karnataka
+Yedamangala, Dakshina Kannada, Karnataka
+Yenmuru, Dakshina Kannada, Karnataka
+Yellambalasi, Chikmagalur, Karnataka
+Yelavare, Hassan, Karnataka
+Yelagunda, Hassan, Karnataka
+Yerigenahalli, Hassan, Karnataka
+Yeluhundi, Mysore, Karnataka
+Yedaturu, Mysore, Karnataka
+Yelamutturu, Mysore, Karnataka
+Yelkepalli, Kumuram Bheem Asifabad, Telangana
+Yermekaya, Dakshina Kannada, Karnataka
+Yesantraopet, Jagitial, Telangana
+Yelgumetla, Jagitial, Telangana
+Yendapalli, Jagitial, Telangana
+Yelkatur, Jagitial, Telangana
+Yellaram, Mancherial, Telangana
+Yepalgudem, Mancherial, Telangana
+Yelkapalli, Mancherial, Telangana
+Yelasapura, Hassan, Karnataka
+Yeladahalli, Hassan, Karnataka
+Yelagatavalli, Hassan, Karnataka
+Yemmekatte Koppal, Mysore, Karnataka
+Yedahalli, Mysore, Karnataka
+Yelekere, Mandya, Karnataka
+Yennehole Koppal, Mandya, Karnataka
+Yelehundi, Mysore, Karnataka
+Yelahalli, Mysore, Karnataka
+Yelachagere, Mysore, Karnataka
+Yechchagahalli, Mysore, Karnataka
+Yeliyur, Hassan, Karnataka
+Yeladahalli, Mandya, Karnataka
+Yelechakanahalli, Mandya, Karnataka
+Yettagadahalli, Mandya, Karnataka
+Yeletotadakoppal, Mandya, Karnataka
+Yedaganahalli, Mandya, Karnataka
+Yellukuru, Chamrajnagar, Karnataka
+Yedeyur, Chamrajnagar, Karnataka
+Yedur, Kodagu, Karnataka
+Yedehalli, Kodagu, Karnataka
+Yedavare, Kodagu, Karnataka
+Yelakanur, Kodagu, Karnataka
+Yediyur, Hassan, Karnataka
+Yenigamarri, Nandyal, Andhra Pradesh
+Yerraguntapalli, Siddipet, Telangana
+Yerrakunta, Mancherial, Telangana
+Yemnur, Peddapalli, Telangana
+Yemihatti, Kolhapur, Maharashtra
+Yenak, Yavatmal, Maharashtra
+Yellapatar, Kumuram Bheem Asifabad, Telangana
+Yedpalli, Adilabad, Telangana
+Yelugodu, Peddapalli, Telangana
+Yeklaspur, Karimnagar, Telangana
+Yelkapalli, Karimnagar, Telangana
+Yelde, Karimnagar, Telangana
+Yelasagaram, Karimnagar, Telangana
+Yellabotharam, Karimnagar, Telangana
+Yerabali, Hanamkonda, Telangana
+Yellapur, Hanamkonda, Telangana
+Yelala, Mancherial, Telangana
+Yenkatraopalli, Peddapalli, Telangana
+Yepalapalli, Peddapalli, Telangana
+Yelampalli, Jayashankar Bhupalapally, Telangana
+Yellareddipalli, Jayashankar Bhupalapally, Telangana
+Yemlapalli, Jayashankar Bhupalapally, Telangana
+Yeradka, Dakshina Kannada, Karnataka
+Yennamajalu Bailu, Dakshina Kannada, Karnataka
+Yelurdevaru, Dakshina Kannada, Karnataka
+Yermail, Dakshina Kannada, Karnataka
+Yermale, Belgaum, Karnataka
+Yerguddi, Belgaum, Karnataka
+Yergop, Belgaum, Karnataka
+Yelpatti, Belgaum, Karnataka
+Yerdal, Belgaum, Karnataka
+Yenagi, Belgaum, Karnataka
+Yelvalli, Uttar Kannada, Karnataka
+Yedkamhel, Uttar Kannada, Karnataka
+Yelihond, Uttar Kannada, Karnataka
+Yerguppi, Uttar Kannada, Karnataka
+Yelkotge, Uttar Kannada, Karnataka
+Yelvadikovur, Uttar Kannada, Karnataka
+Yedtare, Udupi, Karnataka
+Yederi, Udupi, Karnataka
+Yerukone, Udupi, Karnataka
+Yedvanike, Udupi, Karnataka
+Yelakki, Udupi, Karnataka
+Yettaberu, Udupi, Karnataka
+Yenagudde, Udupi, Karnataka
+Yellaisharam, Nalgonda, Telangana
+Yeldurti, Medak, Telangana
+Yelkanti, Siddipet, Telangana
+Yenkatapur, Medchal Malkajgiri, Telangana
+Yellareddiguda, Medchal Malkajgiri, Telangana
+Yelchanpalli, Siddipet, Telangana
+Yellaiguda, Siddipet, Telangana
+Yevti, Jalgaon, Maharashtra
+Yerwada, Pune Division, Maharashtra
+Yendayar, Kottayam, Kerala
+Yeheldari, Yavatmal, Maharashtra
+Yerrapalli, Chikkaballapur, Karnataka
+Yellampalli, Chikkaballapur, Karnataka
+Yerragundlapalli, Chikkaballapur, Karnataka
+Yerranagehahalli, Chikkaballapur, Karnataka
+Yerrabachchenahalli, Chikkaballapur, Karnataka
+Yesvantpur, Chikkaballapur, Karnataka
+Yennur, Chikkaballapur, Karnataka
+Yellavahalli, Bangalore Rural, Karnataka
+Yeliyuru, Bangalore Rural, Karnataka
+Yeranpalya, Ramanagara, Karnataka
+Yedahalli, Tumkur, Karnataka
+Yelachvadi, Tumkur, Karnataka
+Yedanhalli, Mandya, Karnataka
+Yelledoddi, Mandya, Karnataka
+Yeragamballi, Chamrajnagar, Karnataka
+Yedakurudoddi, Ramanagara, Karnataka
+Yelachikatte, Ramanagara, Karnataka
+Yerrahalli, Ramanagara, Karnataka
+Yeranhalli, Ramanagara, Karnataka
+Yelavalli, Ramanagara, Karnataka
+Yerragunta, Nandyal, Andhra Pradesh
+Yeluvahalli, Kolar, Karnataka
+Yedahalli, Chikkaballapur, Karnataka
+Yedahalli, Kolar, Karnataka
+Yellaribayalu, Chittoor, Andhra Pradesh
+Yetturpalle, Chittoor, Andhra Pradesh
+Yeduru, Chittoor, Andhra Pradesh
+Yellampalle, Chittoor, Andhra Pradesh
+Yenkatesapuram, Krishnagiri, Tamil Nadu
+Yellam Kottur, Krishnagiri, Tamil Nadu
+Yenumalamandai, Dharmapuri, Tamil Nadu
+Yenigalathoddi, Krishnagiri, Tamil Nadu
+Yelangalpatti, Dharmapuri, Tamil Nadu
+Yerikilur, Dharmapuri, Tamil Nadu
+Yerampatti, Dharmapuri, Tamil Nadu
+Yettur, Kolar, Karnataka
+Yenumulutimmapalli, Chittoor, Andhra Pradesh
+Yelanagaram, Chittoor, Andhra Pradesh
+Yenkattur, Tirupattur district, Tamil Nadu
+Yertikuppam, Tirupattur district, Tamil Nadu
+Yerattangal, Vellore, Tamil Nadu
+Yedattur, Vellore, Tamil Nadu
+Yellithemarathur, Vellore, Tamil Nadu
+Yerracbanapalle, Prakasam, Andhra Pradesh
+Yenimireddivaripalle, Prakasam, Andhra Pradesh
+Yeruvuvaripalle, Prakasam, Andhra Pradesh
+Yeluruvaripalle, Prakasam, Andhra Pradesh
+Yellapalli, YSR district, Andhra Pradesh
+Yerrachennayapalli, YSR district, Andhra Pradesh
+Yetirazupalli, YSR district, Andhra Pradesh
+Yenepalli, Nellore, Andhra Pradesh
+Yellagaripalli, YSR district, Andhra Pradesh
+Yerraballi, YSR district, Andhra Pradesh
+Yellareddipeta, YSR district, Andhra Pradesh
+Yerrayyagaripalli, YSR district, Andhra Pradesh
+Yellugaripalli, YSR district, Andhra Pradesh
+Yedulavaripalli, Annamayya, Andhra Pradesh
+Yerrapalli, Annamayya, Andhra Pradesh
+Yellareddipallii, Annamayya, Andhra Pradesh
+Yenamadalavandlapalli, Annamayya, Andhra Pradesh
+Yellugaripalli, Annamayya, Andhra Pradesh
+Yeddigapalli, Annamayya, Andhra Pradesh
+Yerraballi, Nellore, Andhra Pradesh
+Yetivatalapalli, Annamayya, Andhra Pradesh
+Yeguvamukkavaripalli, Annamayya, Andhra Pradesh
+Yerraballe, Nellore, Andhra Pradesh
+Yerrapalle, Nellore, Andhra Pradesh
+Yerikelareddipalem, Nellore, Andhra Pradesh
+Yeturu, Nellore, Andhra Pradesh
+Yenuguntapalli, Nellore, Andhra Pradesh
+Yepuru, Nellore, Andhra Pradesh
+Yeddularangadipalli, Nellore, Andhra Pradesh
+Yeruvamarlapudi, Nellore, Andhra Pradesh
+Yellayapalem, Nellore, Andhra Pradesh
+Yeradipalem, Tirupati, Andhra Pradesh
+Yellamanda, Tirupati, Andhra Pradesh
+Yegurapalem, Chittoor, Andhra Pradesh
+Yenumuluvandlapalli, Tirupati, Andhra Pradesh
+Yelakaturuvandlapalli, Chittoor, Andhra Pradesh
+Yerrapalli, Chittoor, Andhra Pradesh
+Yeguvajangampalli, Chittoor, Andhra Pradesh
+Yerramreddivaripalli, Chittoor, Andhra Pradesh
+Yeguvamoravaripalli, Chittoor, Andhra Pradesh
+Yeddulavandlapalli, Tirupati, Andhra Pradesh
+Yegavur, Tirupati, Andhra Pradesh
+Yendavandlapalli, Tirupati, Andhra Pradesh
+Yeguvapalli, Chittoor, Andhra Pradesh
+Yendapallevaripalli, Chittoor, Andhra Pradesh
+Yeddulavaripalli, Chittoor, Andhra Pradesh
+Yelakamanipalli, Chittoor, Andhra Pradesh
+Yerrapalli, Tirupati, Andhra Pradesh
+Yellampalli, Tirupati, Andhra Pradesh
+Yenumulavaripalli, Tirupati, Andhra Pradesh
+Yeguvanampalli, Chittoor, Andhra Pradesh
+Yerracheruvupalli, Chittoor, Andhra Pradesh
+Yedugondavanapalli, Chittoor, Andhra Pradesh
+Yerrepalli, Chittoor, Andhra Pradesh
+Yegavapalakur, Chittoor, Andhra Pradesh
+Yenugakondayapalli, Chittoor, Andhra Pradesh
+Yetteri, Chittoor, Andhra Pradesh
+Yerramudipalli, Chittoor, Andhra Pradesh
+Yenuguntapalli, Chittoor, Andhra Pradesh
+Yerrachenupalli, Chittoor, Andhra Pradesh
+Yeguvamasapalli, Chittoor, Andhra Pradesh
+Yellamarajupalli, Chittoor, Andhra Pradesh
+Yerrabodireddikandigai, Chittoor, Andhra Pradesh
+Yellepalli, Chittoor, Andhra Pradesh
+Yerramarajupalli, Chittoor, Andhra Pradesh
+Yerramreddivuru, Chittoor, Andhra Pradesh
+Yelayanellur, Vellore, Tamil Nadu
+Yerikinjedi, Chittoor, Andhra Pradesh
+Yerikinjeri, Chittoor, Andhra Pradesh
+Yedayapalaiyam, Ranipet district, Tamil Nadu
+Yellanuru, Tirupati, Andhra Pradesh
+Yelamandiyam, Tirupati, Andhra Pradesh
+Yerikambattu, Tirupati, Andhra Pradesh
+Yenadinayudukhandigai, Chittoor, Andhra Pradesh
+Yelavadi, Chittoor, Andhra Pradesh
+Yelakatturu, Chittoor, Andhra Pradesh
+Yellasamudram, Chittoor, Andhra Pradesh
+Yedapudi, Tirupati, Andhra Pradesh
+Yerraguntakhandrika, Tirupati, Andhra Pradesh
+Yekollu, Tirupati, Andhra Pradesh
+Yellamanaidukandigai, Tirupati, Andhra Pradesh
+Yedayanpalaiyam, Thiruvallur, Tamil Nadu
+Yemalaswaminattam, Thiruvallur, Tamil Nadu
+Yerikuppam, Tiruvannamalai, Tamil Nadu
+Yerrulathur, Wayanad, Kerala
+Yelaccher, Nilgiris, Tamil Nadu
+Yellivayal, Wayanad, Kerala
+Yebakadmund, Nilgiris, Tamil Nadu
+Yemmaikaimund, Nilgiris, Tamil Nadu
+Yellanhalli, Nilgiris, Tamil Nadu
+Yedavani, Palakkad district, Kerala
+Yedappalli, Nilgiris, Tamil Nadu
+Yedavattam, Kollam, Kerala
+Yertikaranur, Salem, Tamil Nadu
+Yerukalankadu, Salem, Tamil Nadu
+Yemampalaiyam, Erode, Tamil Nadu
+Yellappudur, Namakkal, Tamil Nadu
+Yelayudampalaiyam, Erode, Tamil Nadu
+Yellappudur, Karur, Tamil Nadu
+Yettanadu, Pudukkottai, Tamil Nadu
+Yellamanur, Sivaganga, Tamil Nadu
+Yerandai Sararkudi, Tirunelveli Kattabo, Tamil Nadu
+Yerrakottai, Dharmapuri, Tamil Nadu
+Yeraiyursamudram, Perambalur, Tamil Nadu
+Yelkatur, Andhra Pradesh
+Yenglapur, Andhra Pradesh

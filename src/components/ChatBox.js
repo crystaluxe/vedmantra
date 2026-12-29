@@ -2,6 +2,8 @@
 import useRoomSignals from "./useRoomSignals";
 import { metric } from "@/lib/metrics";
 import { chatRequest } from "@/lib/chat-request";
+import "./chat-sky.css";
+import LiveClock from "./LiveClock";
 import ChatIntake from "./ChatIntake";
 import ChartMessage from "./ChartMessage";
 import LiveNotice from "./LiveNotice";
@@ -36,7 +38,7 @@ export default function ChatBox({
   const offerPopupShown = useRef(false);
   const resumeRequested = useRef(false);
   const [deductedAmount, setDeductedAmount] = useState(null);
-  const [seconds, setSeconds] = useState(0);
+  const [clock,setClock]=useState({started:0,hold:0});
   const [endingChat, setEndingChat] = useState(false);
   const [chatStatus, setChatStatus] = useState(initialStatus || "ACTIVE");
   const [chatEnded, setChatEnded] = useState(isEndedStatus(initialStatus));
@@ -74,7 +76,7 @@ export default function ChatBox({
       if(data.recharging){
         setChatStatus("RECHARGING");
         if(action==="hold"){
-          localStorage.setItem("vm-hold-"+chatSessionId,String(data.until-300000));
+          setClock(c=>({...c,hold:data.until-300000}));
           window.location.assign(`/wallet?chatSessionId=${chatSessionId}&until=${data.until}`);
         }
       }else if(data.paused)setChatPaused(true);
@@ -87,69 +89,7 @@ export default function ChatBox({
   const [offerIntake,setOfferIntake]=useState(initialStatus==="QUEUED");
   const chatQueued = String(chatStatus || "").toUpperCase() === "QUEUED";
 
-  useEffect(() => {
-    if (!chatSessionId) return;
-
-    if (isEndedStatus(chatStatus)) {
-      setChatEnded(true);
-
-      const first = messages?.[0]?.createdAt
-        ? new Date(messages[0].createdAt).getTime()
-        : null;
-
-      const last = messages?.length
-        ? new Date(messages[messages.length - 1].createdAt).getTime()
-        : null;
-
-      if (first && last && last >= first) {
-        setSeconds(Math.floor((last - first) / 1000));
-      }
-
-      return;
-    }
-
-    const holdKey="vm-hold-"+chatSessionId;
-    if (holding) {
-      if(!localStorage.getItem(holdKey))localStorage.setItem(holdKey,String(Date.now()));
-      return;
-    }
-    if (chatQueued) {
-      setOfferIntake(true);
-      setSeconds(0);
-      return;
-    }
-
-    const key = `chat-started-at-${chatSessionId}`;
-    let startedAt = localStorage.getItem(key);
-
-    if (!startedAt) {
-      startedAt = new Date().toISOString();
-      localStorage.setItem(key, startedAt);
-    }
-
-    const pausedAt=Number(localStorage.getItem(holdKey));
-    if(pausedAt>0){
-      startedAt=new Date(Math.min(Date.now(),Date.parse(startedAt)+Date.now()-pausedAt)).toISOString();
-      localStorage.setItem(key,startedAt);
-      localStorage.removeItem(holdKey);
-    }
-    const updateTimer = () => {
-      if (chatEnded) return;
-
-      const elapsed = Math.floor(
-        (Date.now() - new Date(startedAt).getTime()) / 1000
-      );
-
-      setSeconds(elapsed);
-    };
-
-    updateTimer();
-
-    if (chatEnded) return;
-
-    const interval = setInterval(updateTimer, 1000);
-    return () => clearInterval(interval);
-  }, [chatSessionId, chatEnded, chatQueued, chatStatus]);
+  useEffect(()=>{if(chatQueued)setOfferIntake(true)},[chatQueued]);
 
   useEffect(() => {
     if ("Notification" in window) Notification.requestPermission();
@@ -290,19 +230,8 @@ export default function ChatBox({
       }
 
       if(nextStatus==="ACTIVE" && chatSessionId)metric("chat_conversion",{},String(chatSessionId));
-      setChatStatus((currentStatus) => {
-        if (
-          String(currentStatus || "").toUpperCase() === "QUEUED" &&
-          String(nextStatus || "").toUpperCase() === "ACTIVE"
-        ) {
-          localStorage.setItem(
-            `chat-started-at-${chatSessionId}`,
-            new Date().toISOString()
-          );
-        }
-
-        return nextStatus;
-      });
+      setClock({started:Date.parse(data.chat.startedAt)||0,hold:Date.parse(data.chat.rechargeAt)||0});
+      setChatStatus(nextStatus);
 
       if (isEndedStatus(nextStatus)) {
         setChatEnded(true);
@@ -515,12 +444,6 @@ export default function ChatBox({
     }
   };
 
-  const formatTime = () => {
-    const mins = Math.floor(seconds / 60).toString().padStart(2, "0");
-    const secs = (seconds % 60).toString().padStart(2, "0");
-    return `${mins}:${secs}`;
-  };
-
   return (
     <>
       <section className="shrink-0 bg-[#FFFDF9]/95 border-b border-[#E9DDCF] px-3 py-2">
@@ -540,8 +463,7 @@ export default function ChatBox({
                   : chatQueued
                   ? "Waiting"
                   : "Live"}{" "}
-                ·{" "}
-                {formatTime()}
+                <LiveClock {...clock} active={!holding&&!chatEnded&&!chatPaused&&!chatQueued}/>
               </span>
             </div>
 
@@ -582,11 +504,7 @@ export default function ChatBox({
       </section>
 
       <section
-        className="relative flex-1 overflow-y-auto px-3 py-3 space-y-2.5 bg-[#FAF7F2]"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 0% 100%, rgba(133, 89, 47, 0.08), transparent 32%)",
-        }}
+        className="relative flex-1 overflow-y-auto px-3 py-3 space-y-2.5 vm-chat-sky"
       >
         <div className="flex justify-center py-1">
           <div className="px-3 py-1 rounded-full bg-[#EFE5D8] text-[#7A624D] text-[10px] font-semibold">
@@ -698,7 +616,7 @@ export default function ChatBox({
         Billing paused · <button disabled={busy} onClick={()=>changeHold("hold")} className="underline">Wallet</button> · <button disabled={busy} onClick={()=>changeHold("resume")} className="underline">Resume chat</button>
       </div>}
       {low && !warning && <button className="bg-yellow-400 py-2 text-sm font-bold text-black" disabled={busy} onClick={()=>changeHold("hold")}>₹{walletBalance} left · Recharge now</button>}
-      {liveOnly && <LiveNotice ended={chatEnded} hasMessages={!!messages.length} />}
+      {liveOnly && <LiveNotice ended={chatEnded} roomId={chatSessionId} />}
       {!chatEnded ? (
         <footer className="shrink-0 bg-[#FFFDF9] border-t border-[#E9DDCF] px-3 py-2.5">
           <div className="flex items-center gap-2">

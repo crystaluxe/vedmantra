@@ -1,4 +1,6 @@
-import {useState,useEffect,useRef} from 'react'
+import {elapsed, useClock} from './QueueClock'
+import useRoomSignals from '../useRoomSignals'
+import {useState,useEffect,useRef,useCallback} from 'react'
 import {FiGrid,FiActivity,FiMessageCircle,FiUsers,FiSun,FiCreditCard,FiRotateCcw,FiShield,FiMenu,FiSearch,FiBell,FiBellOff,FiList} from 'react-icons/fi'
 
 const links=[
@@ -19,13 +21,9 @@ export function Navigation({tab,go,count,canManage}){
   )}</nav>
  </aside>
 }
-function elapsed(ms){
- const s=Math.max(0,Math.floor(ms/1000))
- return Math.floor(s/60)+'m '+String(s%60).padStart(2,'0')+'s'
-}
 export function Live({chats,profiles,open,audio,enable}){
- const [now,tick]=useState(Date.now),[filter,choose]=useState('All')
- useEffect(()=>{const id=setInterval(()=>tick(Date.now()),1000);return ()=>clearInterval(id)},[])
+ const now=useClock(true),[filter,choose]=useState('All')
+
  const active=chats?.filter(x=>x.status==='ACTIVE')||[]
  const state=x=>x.status==='QUEUED'?'Waiting':x.incoming?'Needs reply':'Active'
  const since=x=>x.incoming?x.recent:x.started
@@ -52,6 +50,13 @@ export function Live({chats,profiles,open,audio,enable}){
 }
 export function useOperations(call,enabled){
  const [chats,set]=useState(null),[profiles,roster]=useState(null),[audio,enable]=useState(false)
+ const version=useRef(0)
+ const [revision,refresh]=useState(0)
+ const {binding}=useRoomSignals('operations',enabled,()=>refresh(n=>n+1))
+ const update=useCallback((id,status)=>{
+   version.current++
+   set(rows=>rows && (status==='ENDED'?rows.filter(x=>x.id!==id):rows.map(x=>x.id===id?{...x,status,incoming:false,started:Date.now()}:x)))
+ },[])
  const sound=useRef(null),prior=useRef(null)
  function chime(){
   const ctx=sound.current
@@ -71,8 +76,10 @@ export function useOperations(call,enabled){
   let stop=false,timer
   async function poll(){
    try{
-    const [result,staff]=await Promise.all([call('staffList',{live:true}),call('staffProfiles')])
+    const before=version.current
+    const [result,staff]=await Promise.all([call('staffList',{live:true},binding.current),call('staffProfiles')])
     if(stop)return
+    if(before!==version.current){timer=setTimeout(poll,8000);return}
     const next=result.chats.filter(x=>['ACTIVE','QUEUED'].includes(x.status))
     const ids=next.filter(x=>x.status==='QUEUED'||x.incoming).map(x=>x.id+'-'+(x.recent||x.status))
     if(audio&&prior.current&&ids.some(id=>!prior.current.has(id)))chime()
@@ -81,6 +88,6 @@ export function useOperations(call,enabled){
    if(!stop)timer=setTimeout(poll,8000)
   }
   poll();return ()=>{stop=true;clearTimeout(timer)}
- },[call,enabled,audio])
- return {chats,profiles,audio,enable:toggle}
+ },[call,enabled,audio,revision,binding])
+ return {chats,profiles,audio,enable:toggle,update}
 }

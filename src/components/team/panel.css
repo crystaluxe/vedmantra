@@ -447,3 +447,8 @@
 .vdesk .vm-birth dialog::backdrop {background:#271a0a80}
 .vdesk .vm-birth dialog .line {margin:10px 0;flex-wrap:wrap}
 .vdesk .vm-birth dialog label {display:grid;margin:10px 0}
+.vdesk .queue-clock,.vdesk .conversation small{font-variant-numeric:tabular-nums}
+.vdesk .queue-clock{display:block;font-size:12px;font-weight:600;color:#704800;white-space:nowrap}
+.vdesk .vm-wait .queue-clock{padding-left:8px;border-left:1px solid #d1ad47}
+.vdesk .vm-city-options{display:grid;gap:6px;margin:10px 0;max-height:36vh;overflow:auto}
+.vdesk .vm-city-options button{justify-content:flex-start;text-align:left}

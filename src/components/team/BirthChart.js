@@ -1,5 +1,6 @@
 import {useMemo,useRef,useState} from 'react';
-import {birthChart,birthplace} from '@/lib/consultation-chart.mjs';
+import {matches,resolveCity} from '@/lib/birth-cities.mjs';
+import {birthChart} from '@/lib/consultation-chart.mjs';
 import ChartMessage from '../ChartMessage';
 
 export default function BirthChart({intake,active,busy,messages,send}) {
@@ -8,18 +9,11 @@ export default function BirthChart({intake,active,busy,messages,send}) {
   const [custom,setCustom]=useState(null);
   const [editing,setEditing]=useState(false);
   const {date,time,place,name}=intake;
-  const location=useMemo(()=>custom||birthplace(place),[custom,place]);
+  const [query,search]=useState(place||'');
+  const location=useMemo(()=>custom||resolveCity(place),[custom,place]);
+  const options=useMemo(()=>matches(query,true),[query]);
   const chart=useMemo(()=>birthChart({date,time},location),[date,time,location]);
   const sent=chart && messages.some(m=>m.role==='advisor' && m.body===chart.body);
-  const [invalid,setInvalid]=useState(false);
-  function apply(e){
-    e.preventDefault();
-    const values=Object.fromEntries(new FormData(e.currentTarget));
-    if(!birthChart({date,time},values))return setInvalid(true);
-    setInvalid(false);
-    setCustom(values);
-    setEditing(false);
-  }
   function share(){
     if(!active||busy||!chart||sent)return;
     if(retry.current?.body!==chart.body) retry.current={body:chart.body,key:crypto.randomUUID()};
@@ -31,28 +25,30 @@ export default function BirthChart({intake,active,busy,messages,send}) {
   </button>;
   return <div className="vm-birth">
     <div className="line">
-      <button type="button" onClick={()=>dialog.current.showModal()}>{chart?'View Chart':'Set birthplace'}</button>
+      <button type="button" onClick={()=>dialog.current.showModal()}>{location?'View Chart':'Choose birth city'}</button>
       {button}
     </div>
     {!active && !sent && <span>Sending is available during the active consultation.</span>}
     <dialog ref={dialog} aria-label="Birth chart">
       <div className="line"><h2>Birth chart · D1</h2><button type="button" onClick={()=>dialog.current.close()}>Close</button></div>
       <p>{name} · {date} · {time} · {place}</p>
-      {(!chart||editing)?<form onSubmit={apply}>
-        <p>Confirm the birth coordinates and UTC offset at the time of birth.</p>
-        {['latitude','longitude','offset'].map((k,i)=><label key={k}>
-          {['Latitude (° north)','Longitude (° east)','UTC offset in hours (India +5.5)'][i]}
-          <input name={k} type="number" step="any" required min={[-90,-180,-12][i]} max={[90,180,14][i]} defaultValue={location?.[k]??''}/>
-        </label>)}
-        {invalid&&<p role="alert">Check birth details and coordinates.</p>}
-        <div className="line"><button className="gold">Calculate chart</button>
-          {chart&&<button type="button" onClick={()=>setEditing(false)}>Cancel</button>}</div>
-      </form>:<>
-        <div className="line"><span>{location.latitude}°, {location.longitude}° · UTC {Number(location.offset)>=0?'+':''}{location.offset}</span>
-          <button type="button" onClick={()=>setEditing(true)}>Adjust</button></div>
-        <ChartMessage body={chart.body} preview/>
+      {(!location||editing)?<>
+        <label>Birth city in India
+          <input type="search" value={query} placeholder="City, state" onChange={e=>search(e.target.value)}/>
+        </label>
+        <div className="vm-city-options">
+          {options.map(city=><button type="button" key={city.latitude+','+city.longitude}
+            onClick={()=>{setCustom(city);setEditing(false)}}>{city.label}</button>)}
+        </div>
+        {!options.length && <p>Check the spelling or choose the nearest known city. Confirm the location with the customer before sharing.</p>}
+        {location && <button type="button" onClick={()=>setEditing(false)}>Cancel</button>}
+      </>:<>
+        <div className="line"><span>{location.label} · IST</span>
+          <button type="button" onClick={()=>{search('');setEditing(true)}}>Change city</button></div>
+        {chart?<ChartMessage body={chart.body} preview/>:<p role="alert">Check the birth date and time with the customer.</p>}
         <div className="line"><span>Only the chart is shared.</span>{button}</div>
       </>}
+      <small>City data adapted from <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">GeoNames</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></small>
     </dialog>
   </div>;
 }

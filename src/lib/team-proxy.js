@@ -47,9 +47,13 @@ export async function forward(req, admin = false, homepageOrder) {
       const output = await homepageOrder(result.profiles, input.data);
       return json(output, output.error ? 409 : 200);
     }
+    if (response.ok && input.op === "staffList" && Array.isArray(result?.chats))
+      globalThis.vedmantraSignals?.watch(req.headers.get("x-vm-signal"),result.chats);
     if (response.ok && result?.staff === true && String(input.data?.id) === result.id) {
       if (input.op === "staffRead" && !result.ended)
         globalThis.vedmantraSignals?.bind(req.headers.get("x-vm-signal"),Number(result.id),"staff");
+      if (["staffJoin","staffEnd"].includes(input.op))
+        globalThis.vedmantraSignals?.statusChanged(Number(result.id));
       if (["staffJoin","staffSend","staffEnd"].includes(input.op))
         globalThis.vedmantraSignals?.changed(Number(result.id),"customer");
     }

@@ -48,3 +48,27 @@ test('signals only reach the verified counterpart and contain no draft or messag
   await new Promise(r=>setTimeout(r,80));
   assert.deepEqual(unexpected,['typing','refresh']);
 });
+
+test('staff status refresh is scoped to open sessions and removes old subscriptions', {timeout:6000}, async t=>{
+  const server=createServer(), hub=attachSignals(server);
+  server.listen(0,'127.0.0.1');
+  await once(server,'listening');
+  const client=io('http://127.0.0.1:'+server.address().port,{
+    path:'/vm-signals',transports:['websocket'],forceNew:true,
+    extraHeaders:{Origin:'https://vedmantra.one'}
+  });
+  t.after(()=>{client.disconnect();hub.close()});
+  const [key]=await once(client,'challenge');
+  const events=[];
+  client.on('refresh',(...args)=>events.push(args));
+  hub.watch(key,[{id:'10',status:'QUEUED'},{id:'12',status:'ENDED'}]);
+  hub.statusChanged(12);
+  hub.statusChanged(11);
+  const updated=once(client,'refresh');
+  hub.statusChanged(10);
+  await updated;
+  hub.watch(key,[]);
+  hub.statusChanged(10);
+  await new Promise(r=>setTimeout(r,80));
+  assert.deepEqual(events,[[]]);
+});

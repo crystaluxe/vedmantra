@@ -5,7 +5,9 @@ import WhatsAppAlerts from "../WhatsAppAlerts";
 import { useState, useEffect, useRef, useCallback } from "react";
 import { FiMessageCircle, FiSend, FiPower } from "react-icons/fi";
 
-function Room({ call, chat, back }) {
+import {QueueClock, elapsed, useClock} from "./QueueClock";
+
+function Room({ call, chat, back, onStatus, history }) {
   const [room, setRoom] = useState(null),
     [body, setBody] = useState(""),
     [busy, setBusy] = useState(false),
@@ -33,6 +35,12 @@ function Room({ call, chat, back }) {
           ...extra,
         }, op === "staffRead" ? binding.current : null);
         if (seq.current !== turn) return;
+        if (!history && (op === "staffEnd" || (result.ended && !result.paused))) {
+          onStatus(chat.id, "ENDED");
+          return;
+        }
+        if (!history && chat.status === "QUEUED" && !result.queued)
+          onStatus(chat.id, "ACTIVE");
         setRoom(result);
         if (writing) setError("");
         if (op === "staffSend") {
@@ -51,7 +59,7 @@ function Room({ call, chat, back }) {
         }
       }
     },
-    [call, chat.id, chat.astrologerId, binding],
+    [call, chat.id, chat.astrologerId, chat.status, binding, history, onStatus],
   );
   useEffect(() => {
     let stop = false,
@@ -83,7 +91,9 @@ function Room({ call, chat, back }) {
         <button disabled={busy} onClick={back}>
           ← Inbox
         </button>
-        <b>{chat.customer}</b>
+        <b>{chat.customer}
+          {room?.queued && <QueueClock started={room.started || chat.started}/>}
+        </b>
         {room && !room.ended && (
           <button disabled={busy} onClick={() => setEnding(!ending)}>
             {ending ? "Cancel" : "End"}
@@ -175,7 +185,7 @@ function Room({ call, chat, back }) {
     </article>
   );
 }
-export default function Inbox({ call, admin, initialChat=null, focus = "" }) {
+export default function Inbox({ call, admin, initialChat=null, focus = "", onStatus }) {
   const [profiles, setProfiles] = useState([]),
     [selected, setSelected] = useState(focus),
     [list, setList] = useState(null),
@@ -183,6 +193,17 @@ export default function Inbox({ call, admin, initialChat=null, focus = "" }) {
     [history, setHistory] = useState(false),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
+  const [revision, refresh] = useState(0);
+  const version = useRef(0);
+  const {binding} = useRoomSignals("inbox", !busy, () => refresh(n=>n+1));
+  const update = useCallback((id,status) => {
+    version.current++;
+    const change = c => c?.id === id ? {...c,status,incoming:false} : c;
+    setList(rows=>rows?.map(change) ?? null);
+    setCurrent(c=>c?.id === id && status === "ENDED" ? null : change(c));
+    onStatus?.(id,status);
+  },[onStatus]);
+  const now = useClock(!!list?.some(c=>c.status==="QUEUED"));
   const profile = profiles.find((p) => p.id === Number(selected));
   useEffect(() => {
     let stop = false,
@@ -197,12 +218,15 @@ export default function Inbox({ call, admin, initialChat=null, focus = "" }) {
           setSelected(String(profiles[0].id));
           return;
         }
+        const before = version.current;
         const { chats } = await call(
           "staffList",
           !admin && selected ? { astrologerId: Number(selected) } : {},
+          binding.current,
         );
-        if (!stop) {
+        if (!stop && before === version.current) {
           setList(chats);
+          if (!history) setCurrent(c=>c && chats.some(x=>x.id===c.id && x.status==="ENDED") ? null : c);
           setError("");
         }
       } catch (e) {
@@ -219,7 +243,7 @@ export default function Inbox({ call, admin, initialChat=null, focus = "" }) {
       stop = true;
       clearTimeout(timer);
     };
-  }, [call, selected, admin, busy]);
+  }, [call, selected, admin, busy, history, revision, binding]);
   async function toggle() {
     setBusy(true);
     try {
@@ -238,12 +262,12 @@ export default function Inbox({ call, admin, initialChat=null, focus = "" }) {
       setBusy(false);
     }
   }
-  const ranked=profiles.map(p=>({...p,q:0,m:0,first:Infinity}));
+  const ranked=profiles.map(p=>({...p,q:0,m:0,first:Infinity,oldest:Infinity}));
   const byId=new Map(ranked.map(p=>[p.id,p]));
   for(const c of list||[]){
     const p=byId.get(c.canonical||c.astrologerId);
     if(!p)continue;
-    if(c.status==="QUEUED")p.q++;
+    if(c.status==="QUEUED"){p.q++;p.oldest=Math.min(p.oldest,c.started)}
     else if(c.incoming)p.m++;
     else continue;
     p.first=Math.min(p.first,c.recent||c.started);
@@ -291,7 +315,7 @@ export default function Inbox({ call, admin, initialChat=null, focus = "" }) {
               {admin && <option value="">All astrologers</option>}
               {ranked.map((p) => (
                 <option key={p.id} value={p.id}>
-                  {p.name}{admin&&p.ad?" · AD":""}{p.q?" · "+p.q+" waiting":""}{p.m?" · "+p.m+" to reply":""}
+                  {p.name}{admin&&p.ad?" · AD":""}{p.q?" · "+p.q+" waiting · longest "+elapsed(now-p.oldest):""}{p.m?" · "+p.m+" to reply":""}
                 </option>
               ))}
             </select>
@@ -324,7 +348,7 @@ export default function Inbox({ call, admin, initialChat=null, focus = "" }) {
               <b>
                 {c.customer} · #{c.id}
               </b>
-              <small>{c.incoming?"Reply needed":c.status.replace("_", " ")}</small>
+              <small>{c.status==="QUEUED" ? "Waiting "+elapsed(now-c.started) : c.incoming?"Reply needed":c.status.replace("_", " ")}</small>
               <p>
                 {c.name} · {new Date(c.recent||c.started).toLocaleString("en-IN")}
               </p>
@@ -335,6 +359,8 @@ export default function Inbox({ call, admin, initialChat=null, focus = "" }) {
           <Room
             key={current.id}
             chat={current}
+            history={history}
+            onStatus={update}
             call={call}
             back={() => setCurrent(null)}
           />

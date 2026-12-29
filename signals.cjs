@@ -32,7 +32,7 @@ function attachSignals(server) {
   return {
     bind(key, id, side) {
       const socket = pending.get(key);
-      if (!socket || !Number.isSafeInteger(id) || id<1) return;
+      if (!socket || socket.data.list || !Number.isSafeInteger(id) || id<1) return;
       const room = "chat:"+id;
       const data = socket.data;
       if (data.room && (data.room!==room || data.side!==side)) return;
@@ -44,6 +44,21 @@ function attachSignals(server) {
       data.validUntil = Date.now()+15000;
       clearTimeout(data.expiry);
       data.expiry = setTimeout(()=>socket.disconnect(true),15000);
+    },
+    // Only subscribe to sessions returned by an authenticated staff list.
+    watch(key, chats) {
+      const socket = pending.get(key);
+      if (!socket || socket.data.room) return;
+      const next = new Set(chats.filter(c=>c.status!=="ENDED" && /^\d+$/.test(c.id))
+        .map(c=>"watch:"+c.id));
+      for (const room of socket.data.list || []) if (!next.has(room)) socket.leave(room);
+      socket.join([...next]);
+      socket.data.list = next;
+      clearTimeout(socket.data.expiry);
+      socket.data.expiry = setTimeout(()=>socket.disconnect(true),30000);
+    },
+    statusChanged(id) {
+      io.to("watch:"+id).to("chat:"+id+":staff").emit("refresh");
     },
     changed(id, side) {io.to("chat:"+id+":"+side).emit("refresh");},
     close(){io.close();}

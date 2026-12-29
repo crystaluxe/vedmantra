@@ -17,6 +17,7 @@ import { FiLogOut, FiMessageCircle, FiUsers, FiSun } from "react-icons/fi";
 import {Navigation,Live,useOperations} from './Operations'
 import Access from "./Access";
 import Insights from "./Insights";
+import {QueueClock} from "./QueueClock";
 import Inbox from "./Inbox";
 import Roster from "./Roster";
 import "./panel.css";
@@ -160,6 +161,10 @@ function Workspace({ user, admin, delegated }) {
   const [focus,setFocus]=useState(""),[conversation,open]=useState(null),[revision,bump]=useState(0);
   const navigate=(target,filters={})=>{open(null);setFocus("");setReport(filters);setTab(target);bump(x=>x+1)};
   const ops=useOperations(call,admin&&!limited&&session?.role==="admin")
+  const onStatus=useCallback((id,status)=>{
+    ops.update(id,status);
+    if(status==="ENDED")open(c=>c?.id===id?null:c);
+  },[ops.update]);
   const waiting=ops.chats?.filter(x=>x.status==="QUEUED"||x.incoming)
   async function apply(e) {
     e.preventDefault();
@@ -247,16 +252,16 @@ function Workspace({ user, admin, delegated }) {
         {!waiting?<span role="status">Queue unavailable. Reconnecting…</span>:waiting.length===0?<span>No chats waiting</span>:Object.values(waiting.reduce((groups,c)=>{
           const id=c.canonical||c.astrologerId;
           const row=groups["a"+id]??={id,name:c.name,q:0,m:0};
-          if(c.status==="QUEUED")row.q++;else row.m++;
+          if(c.status==="QUEUED"){row.q++;row.oldest=Math.min(row.oldest??Infinity,c.started)}else row.m++;
           return groups;
         },{})).map(p=><button key={p.id} onClick={()=>{open(null);setFocus(String(p.id));setTab("chat")}}>
-          {p.name} · {p.q} waiting · {p.m} to reply
+          {p.name} · {p.q} waiting · {p.m} to reply {p.q>0 && <QueueClock started={p.oldest}/>}
         </button>)}
       </div>}
       {tab==="live"?<Live {...ops} open={x=>{open(x);setFocus(String(x.canonical));setTab("chat")}}/>:tab==="access"&&canManage?<Access call={call}/>:["overview","customers","wallet","recovery","audit"].includes(tab)?<Insights key={tab+revision} call={call} tab={tab} navigate={navigate} initial={tab==="overview"?{}:report}/>:tab === "team" ? (
         <Roster call={call} />
       ) : (
-        <Inbox initialChat={conversation} key={focus} focus={focus} call={call} admin={admin} />
+        <Inbox onStatus={onStatus} initialChat={conversation} key={focus} focus={focus} call={call} admin={admin} />
       )}
     </div></div>
   );

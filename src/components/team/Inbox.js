@@ -1,3 +1,4 @@
+import {mergeStatus,messageUpdate,replyState,temporary} from "@/lib/inbox.mjs";
 import useRoomSignals from "../useRoomSignals";
 import BirthChart from "./BirthChart";
 import ChartMessage from "../ChartMessage";
@@ -12,17 +13,21 @@ function Room({ call, chat, back, onStatus, history }) {
     [body, setBody] = useState(""),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
+    [connection,setConnection] = useState(""),
     [ending, setEnding] = useState(false);
   const seq = useRef(0),
     retry = useRef(null),
     log = useRef(null),
     follow = useRef(true),
+    reading = useRef(false),
+    lastSeen = useRef(null),
     locked = useRef(false);
-  const {binding,typing,signal} = useRoomSignals(chat.id, !room?.ended && !error, () => action("staffRead"));
+  const {binding,typing,signal} = useRoomSignals(chat.id, !room?.ended, () => action("staffRead"));
   const action = useCallback(
     async (op, extra = {}, chartReply = false) => {
       const writing = op !== "staffRead";
-      if (locked.current) return;
+      if (locked.current || (!writing && reading.current)) return;
+      if (!writing) reading.current=true;
       const turn = ++seq.current;
       if (writing) {
         locked.current = true;
@@ -39,8 +44,14 @@ function Room({ call, chat, back, onStatus, history }) {
           onStatus(chat.id, "ENDED");
           return;
         }
-        if (!history && chat.status === "QUEUED" && !result.queued)
-          onStatus(chat.id, "ACTIVE");
+        setConnection("");
+        if (!history && !result.queued && !result.recharging && !result.paused) {
+          const message=messageUpdate(result);
+          const key=result.messages.at(-1)?.id;
+          if (chat.status==="QUEUED" || (message && key!==lastSeen.current))
+            onStatus(chat.id,"ACTIVE",message);
+          lastSeen.current=key;
+        }
         setRoom(result);
         if (writing) setError("");
         if (op === "staffSend") {
@@ -49,10 +60,13 @@ function Room({ call, chat, back, onStatus, history }) {
         }
       } catch (e) {
         if (seq.current === turn) {
-          setError(e.message);
-          if (!writing) setRoom(null);
+          if (writing) setError(e.message);
+          else if (temporary(e)) setConnection("Messages may be outdated. Reconnecting…");
+          else { setRoom(null); setConnection(e.message); }
+          if (e.status===401 || e.status===403) setRoom(null);
         }
       } finally {
+        if (!writing) reading.current=false;
         if (writing) {
           locked.current = false;
           setBusy(false);
@@ -93,6 +107,7 @@ function Room({ call, chat, back, onStatus, history }) {
         </button>
         <b>{chat.customer}
           {room?.queued && <QueueClock started={room.started || chat.started}/>}
+          {active && <span className="reply-state" data-state={replyState({status:"ACTIVE",...messageUpdate(room)})}>{replyState({status:"ACTIVE",...messageUpdate(room)})}</span>}
         </b>
         {room && !room.ended && (
           <button disabled={busy} onClick={() => setEnding(!ending)}>
@@ -127,6 +142,7 @@ function Room({ call, chat, back, onStatus, history }) {
       <div ref={log} onScroll={({currentTarget:t})=>{follow.current=t.scrollHeight-t.scrollTop-t.clientHeight<48}} className="thread" role="log">
         {room?.messages.map((m) => (
           <div key={m.id} className={m.role === "advisor" ? "mine" : ""}>
+            <strong className="message-source">{m.role==="advisor"?"Advisor":chat.customer}</strong>
             {m.role==="advisor"?<ChartMessage body={m.body}/>:m.body}
             <time>
               {new Date(m.at).toLocaleTimeString("en-IN", {
@@ -137,11 +153,14 @@ function Room({ call, chat, back, onStatus, history }) {
           </div>
         ))}
         {active && typing && <p role="status" className="vm-writing">Customer is typing</p>}
-        {!room && !error && "Opening chat…"}
+        {!room && !error && !connection && "Opening chat…"}
         {room && !room.messages.length && (
           <p>{room.ended ? "No retained messages." : "No messages yet."}</p>
         )}
       </div>
+      {connection && <div className="sync-note" role="status">{connection}
+        <button onClick={()=>action("staffRead")}>Retry</button>
+      </div>}
       {error && (
         <p role="alert">
           {error}
@@ -185,30 +204,39 @@ function Room({ call, chat, back, onStatus, history }) {
     </article>
   );
 }
-export default function Inbox({ call, admin, initialChat=null, focus = "", onStatus }) {
-  const [profiles, setProfiles] = useState([]),
+export default function Inbox({ call, admin, feed, initialChat=null, focus = "", onStatus }) {
+  const [localProfiles, setProfiles] = useState([]),
     [selected, setSelected] = useState(focus),
-    [list, setList] = useState(null),
+    [localList, setList] = useState(null),
     [current, setCurrent] = useState(initialChat),
     [history, setHistory] = useState(false),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
+  const [filter,filterBy]=useState("All");
+  const profiles=feed ? feed.profiles||[] : localProfiles;
+  const list=feed ? feed.rows : localList;
+  const problem=feed ? feed.problem : error;
+  const shared=!!feed;
   const [revision, refresh] = useState(0);
   const version = useRef(0);
-  const {binding} = useRoomSignals("inbox", !busy, () => refresh(n=>n+1));
-  const update = useCallback((id,status) => {
+  const {binding} = useRoomSignals("inbox", !busy && !shared, () => refresh(n=>n+1));
+  const update = useCallback((id,status,message) => {
     version.current++;
-    const change = c => c?.id === id ? {...c,status,incoming:false} : c;
+    const change = c => mergeStatus(c,id,status,message);
     setList(rows=>rows?.map(change) ?? null);
     setCurrent(c=>c?.id === id && status === "ENDED" ? null : change(c));
-    onStatus?.(id,status);
+    onStatus?.(id,status,...(message?[message]:[]));
   },[onStatus]);
-  const now = useClock(!!list?.some(c=>c.status==="QUEUED"));
+  const now = useClock(!!list?.some(c=>c.status==="QUEUED"||c.incoming));
+  useEffect(()=>{
+    if (shared && !list && problem) setCurrent(null);
+    if (!history && list) setCurrent(c=>c && list.some(x=>x.id===c.id && x.status==="ENDED") ? null : c);
+  },[shared,list,history,problem]);
   const profile = profiles.find((p) => p.id === Number(selected));
   useEffect(() => {
     let stop = false,
       timer;
-    if (busy) return;
+    if (busy || shared) return;
     async function poll() {
       try {
         const { profiles } = await call("staffProfiles");
@@ -226,14 +254,13 @@ export default function Inbox({ call, admin, initialChat=null, focus = "", onSta
         );
         if (!stop && before === version.current) {
           setList(chats);
-          if (!history) setCurrent(c=>c && chats.some(x=>x.id===c.id && x.status==="ENDED") ? null : c);
+
           setError("");
         }
       } catch (e) {
         if (!stop) {
-          setError(e.message);
-          setList(null);
-          setCurrent(null);
+          setError(temporary(e)?"Connection interrupted. Retrying automatically…":e.message);
+          if(!temporary(e)){setList(null);setCurrent(null);}
         }
       }
       if (!stop) timer = setTimeout(poll, 7000);
@@ -243,7 +270,7 @@ export default function Inbox({ call, admin, initialChat=null, focus = "", onSta
       stop = true;
       clearTimeout(timer);
     };
-  }, [call, selected, admin, busy, history, revision, binding]);
+  }, [call, selected, admin, busy, shared, revision, binding]);
   async function toggle() {
     setBusy(true);
     try {
@@ -273,7 +300,13 @@ export default function Inbox({ call, admin, initialChat=null, focus = "", onSta
     p.first=Math.min(p.first,c.recent||c.started);
   }
   ranked.sort((a,b)=>Number(b.q>0)-Number(a.q>0)||a.first-b.first||a.name.localeCompare(b.name));
-  const chats = list?.filter(c=>(!selected||!admin||Number(selected)===(c.canonical||c.astrologerId))&&(c.status==="ENDED")===history);
+  const scoped = list?.filter(c=>(!selected||!admin||Number(selected)===(c.canonical||c.astrologerId))&&(c.status==="ENDED")===history);
+  const chats = scoped?.filter(c=>history || filter==="All" || replyState(c)===filter);
+  const counts = scoped?.reduce((totals,c)=>{
+    const state=replyState(c);
+    totals[state]=(totals[state]||0)+1;
+    return totals;
+  },{});
   return (
     <>
       <div className="line intro">
@@ -299,7 +332,8 @@ export default function Inbox({ call, admin, initialChat=null, focus = "", onSta
         </p>
       )}
       {!admin && <WhatsAppAlerts call={call} partner/>}
-      {error && <p role="alert">{error}</p>}
+      {problem && <div className="sync-note" role="status">{problem}
+        <button onClick={()=>shared?feed.retry():refresh(n=>n+1)}>Retry</button></div>}
       <div className={"inbox " + (current ? "opened" : "")}>
         <aside className="desk-card">
           {(admin || profiles.length > 1) && (
@@ -307,6 +341,7 @@ export default function Inbox({ call, admin, initialChat=null, focus = "", onSta
               aria-label="Astrologer"
               value={selected}
               onChange={(e) => {
+                filterBy("All");
                 setList(null);
                 setCurrent(null);
                 setSelected(e.target.value);
@@ -326,6 +361,7 @@ export default function Inbox({ call, admin, initialChat=null, focus = "", onSta
                 key={t}
                 aria-pressed={history === !!i}
                 onClick={() => {
+                  filterBy("All");
                   setHistory(!!i);
                   setCurrent(null);
                 }}
@@ -334,13 +370,20 @@ export default function Inbox({ call, admin, initialChat=null, focus = "", onSta
               </button>
             ))}
           </nav>
-          {!list && !error && <p>Checking inbox…</p>}
+          {!history && list && <div className="reply-filters" role="group" aria-label="Filter conversations">
+            {["All","Needs reply","Replied","Waiting","No messages"].map(label=>
+              <button key={label} aria-pressed={filter===label} onClick={()=>filterBy(label)}>
+                {label} <b>{label==="All"?scoped.length:counts[label]||0}</b>
+              </button>)}
+          </div>}
+          {!list && !problem && <p>Checking inbox…</p>}
           {chats?.length === 0 && (
-            <p>{history ? "No previous chats." : "No open consultations."}</p>
+            <p>{history ? "No previous chats." : filter==="All"?"No open consultations.":"No chats in this filter."}</p>
           )}
           {chats?.map((c) => (
             <button
-              className={"conversation"+(c.incoming||c.status==="QUEUED"?" urgent":"")}
+              className="conversation"
+              data-state={replyState(c)}
               key={c.id}
               aria-pressed={current?.id === c.id}
               onClick={() => setCurrent(c)}
@@ -348,9 +391,11 @@ export default function Inbox({ call, admin, initialChat=null, focus = "", onSta
               <b>
                 {c.customer} · #{c.id}
               </b>
-              <small>{c.status==="QUEUED" ? "Waiting "+elapsed(now-c.started) : c.incoming?"Reply needed":c.status.replace("_", " ")}</small>
+              <span className="reply-state" data-state={replyState(c)}>
+                {replyState(c)}{c.status==="QUEUED" ? " "+elapsed(now-c.started) : c.incoming && c.recent ? " · "+elapsed(now-c.recent) : ""}
+              </span>
               <p>
-                {c.name} · {new Date(c.recent||c.started).toLocaleString("en-IN")}
+                {c.name} · {c.recent ? (c.incoming?"Customer":"Advisor")+" · " : ""}{new Date(c.recent||c.started).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}
               </p>
             </button>
           ))}

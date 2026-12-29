@@ -1,3 +1,4 @@
+import {mergeStatus, replyState, temporary} from '@/lib/inbox.mjs'
 import {elapsed, useClock} from './QueueClock'
 import useRoomSignals from '../useRoomSignals'
 import {useState,useEffect,useRef,useCallback} from 'react'
@@ -25,16 +26,16 @@ export function Live({chats,profiles,open,audio,enable}){
  const now=useClock(true),[filter,choose]=useState('All')
 
  const active=chats?.filter(x=>x.status==='ACTIVE')||[]
- const state=x=>x.status==='QUEUED'?'Waiting':x.incoming?'Needs reply':'Active'
+ const state=replyState
  const since=x=>x.incoming?x.recent:x.started
- const list=(chats||[]).filter(x=>filter==='All'||state(x)===filter).sort((a,b)=>Number(state(a)==='Active')-Number(state(b)==='Active')||since(a)-since(b))
+ const list=(chats||[]).filter(x=>filter==='All'||state(x)===filter).sort((a,b)=>Number(state(a)==='Replied')-Number(state(b)==='Replied')||since(a)-since(b))
  const online=profiles?.filter(x=>x.online)
  return <div className="vm-insights">
   <div className="line"><div><small>Updates every 8 seconds</small><h1>Live operations</h1></div>
    <button aria-pressed={audio} onClick={enable}>{audio?<FiBell/>:<FiBellOff/>} Sound {audio?'on':'off'}</button></div>
   {!chats&&<p role="alert">Queue unavailable. Reconnecting…</p>}
-  <div className="vm-kpis">{['All','Waiting','Needs reply','Active'].map(k=><button key={k} aria-pressed={k===filter} onClick={()=>choose(k)}>
-   <span>{k==='All'?'Open chats':k==='Active'?'Active · replied':k}</span><b>{chats?chats.filter(x=>k==='All'||state(x)===k).length:'—'}</b></button>)}</div>
+  <div className="vm-kpis">{['All','Waiting','Needs reply','Replied','No messages'].map(k=><button key={k} aria-pressed={k===filter} onClick={()=>choose(k)}>
+   <span>{k==='All'?'Open chats':k}</span><b>{chats?chats.filter(x=>k==='All'||state(x)===k).length:'—'}</b></button>)}</div>
   <div className="ops-live">
    <div className="desk-card"><h2>Consultations</h2>
     {list.map(x=><button className="ops-case" key={x.id} onClick={()=>open(x)}>
@@ -48,14 +49,18 @@ export function Live({chats,profiles,open,audio,enable}){
   </div>
  </div>
 }
-export function useOperations(call,enabled){
+export function useOperations(call,enabled,inbox=false){
+ const [rows,setRows]=useState(null),[problem,report]=useState('')
+ const retry=useCallback(()=>refresh(n=>n+1),[])
  const [chats,set]=useState(null),[profiles,roster]=useState(null),[audio,enable]=useState(false)
  const version=useRef(0)
  const [revision,refresh]=useState(0)
  const {binding}=useRoomSignals('operations',enabled,()=>refresh(n=>n+1))
- const update=useCallback((id,status)=>{
+ const update=useCallback((id,status,message)=>{
    version.current++
-   set(rows=>rows && (status==='ENDED'?rows.filter(x=>x.id!==id):rows.map(x=>x.id===id?{...x,status,incoming:false,started:Date.now()}:x)))
+   const change=x=>mergeStatus(x,id,status,message)
+   setRows(items=>items?.map(change)??null)
+   set(items=>items?.map(change).filter(x=>x.status!=='ENDED')??null)
  },[])
  const sound=useRef(null),prior=useRef(null)
  function chime(){
@@ -77,17 +82,24 @@ export function useOperations(call,enabled){
   async function poll(){
    try{
     const before=version.current
-    const [result,staff]=await Promise.all([call('staffList',{live:true},binding.current),call('staffProfiles')])
+    const [result,staff]=await Promise.all([call('staffList',inbox?{}:{live:true},binding.current),call('staffProfiles')])
     if(stop)return
     if(before!==version.current){timer=setTimeout(poll,8000);return}
+    report('')
+    setRows(inbox?result.chats:null)
     const next=result.chats.filter(x=>['ACTIVE','QUEUED'].includes(x.status))
     const ids=next.filter(x=>x.status==='QUEUED'||x.incoming).map(x=>x.id+'-'+(x.recent||x.status))
     if(audio&&prior.current&&ids.some(id=>!prior.current.has(id)))chime()
     prior.current=new Set(ids);set(next);roster(staff.profiles)
-   }catch{if(!stop){set(null);roster(null)}}
+   }catch(error){
+     if(stop)return
+     if(!temporary(error)){set(null);setRows(null);roster(null)}
+     report(temporary(error)?'Connection interrupted. Retrying automatically…':error.message)
+     if(error.status===429){timer=setTimeout(poll,30000);return}
+   }
    if(!stop)timer=setTimeout(poll,8000)
   }
   poll();return ()=>{stop=true;clearTimeout(timer)}
- },[call,enabled,audio,revision,binding])
- return {chats,profiles,audio,enable:toggle,update}
+ },[call,enabled,audio,revision,binding,inbox])
+ return {chats,profiles,audio,enable:toggle,update,rows,problem,retry}
 }

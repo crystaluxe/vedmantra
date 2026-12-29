@@ -452,3 +452,15 @@
 .vdesk .vm-wait .queue-clock{padding-left:8px;border-left:1px solid #d1ad47}
 .vdesk .vm-city-options{display:grid;gap:6px;margin:10px 0;max-height:36vh;overflow:auto}
 .vdesk .vm-city-options button{justify-content:flex-start;text-align:left}
+.vdesk .reply-filters{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 14px}
+.vdesk .reply-filters button,.vdesk .sync-note button{padding:5px 9px;min-height:32px;font-size:12px;gap:5px}
+.vdesk .reply-filters button[aria-pressed=true]{background:#ffe371;border-color:#d8ad25}
+.vdesk .reply-state{display:block;width:fit-content;border-radius:8px;background:#f3f0e9;color:#554b37;font-weight:650;padding:3px 8px;font-size:12px;font-variant-numeric:tabular-nums}
+.vdesk .reply-state[data-state="Needs reply"]{background:#ffe3d9;color:#972a0b}
+.vdesk .reply-state[data-state="Replied"]{background:#dff6e9;color:#146441}
+.vdesk .reply-state[data-state="Waiting"]{background:#fff2bd;color:#775000}
+.vdesk .conversation[data-state="Needs reply"]{border-left:4px solid #d44918}
+.vdesk .conversation[data-state="Replied"]{border-left:4px solid #239360}
+.vdesk .conversation[data-state="Waiting"]{border-left:4px solid #eca80d}
+.vdesk .message-source{display:block;font-size:11px;color:#725215;margin-bottom:3px}
+.vdesk .sync-note{display:flex;align-items:center;gap:8px;color:#844316;font-size:13px}

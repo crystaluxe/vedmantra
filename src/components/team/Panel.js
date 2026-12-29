@@ -18,6 +18,7 @@ import {Navigation,Live,useOperations} from './Operations'
 import Access from "./Access";
 import Insights from "./Insights";
 import {QueueClock} from "./QueueClock";
+import {deskRequest} from "@/lib/inbox.mjs";
 import Inbox from "./Inbox";
 import Roster from "./Roster";
 import "./panel.css";
@@ -127,21 +128,9 @@ function Workspace({ user, admin, delegated }) {
     [tab, setTab] = useState(admin ? "overview" : "chat"),
     [busy, setBusy] = useState(false);
   const call = useCallback(
-    async (op, data, signalKey) => {
-      const response = await fetch(delegated ? "/api/desk" : admin ? "/admin/api/team" : "/api/team", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-team-token": await user.getIdToken(),
-          ...(signalKey ? {"x-vm-signal":signalKey} : {}),
-        },
-        body: JSON.stringify({ op, data }),
-      });
-      const result = await response.json().catch(() => null);
-      if (!response.ok || !result)
-        throw Error(result?.error || "Unable to connect. Please retry.");
-      return result;
-    },
+    (op, data, signalKey) => deskRequest(
+      delegated ? "/api/desk" : admin ? "/admin/api/team" : "/api/team", user, op, data, signalKey,
+    ),
     [admin, user, delegated],
   );
   const reload = useCallback(() => {
@@ -160,9 +149,9 @@ function Workspace({ user, admin, delegated }) {
   const canManage=["admin","owner"].includes(session?.permission);
   const [focus,setFocus]=useState(""),[conversation,open]=useState(null),[revision,bump]=useState(0);
   const navigate=(target,filters={})=>{open(null);setFocus("");setReport(filters);setTab(target);bump(x=>x+1)};
-  const ops=useOperations(call,admin&&!limited&&session?.role==="admin")
-  const onStatus=useCallback((id,status)=>{
-    ops.update(id,status);
+  const ops=useOperations(call,admin&&!limited&&session?.role==="admin", tab==="chat")
+  const onStatus=useCallback((id,status,message)=>{
+    ops.update(id,status,message);
     if(status==="ENDED")open(c=>c?.id===id?null:c);
   },[ops.update]);
   const waiting=ops.chats?.filter(x=>x.status==="QUEUED"||x.incoming)
@@ -261,7 +250,7 @@ function Workspace({ user, admin, delegated }) {
       {tab==="live"?<Live {...ops} open={x=>{open(x);setFocus(String(x.canonical));setTab("chat")}}/>:tab==="access"&&canManage?<Access call={call}/>:["overview","customers","wallet","recovery","audit"].includes(tab)?<Insights key={tab+revision} call={call} tab={tab} navigate={navigate} initial={tab==="overview"?{}:report}/>:tab === "team" ? (
         <Roster call={call} />
       ) : (
-        <Inbox onStatus={onStatus} initialChat={conversation} key={focus} focus={focus} call={call} admin={admin} />
+        <Inbox feed={admin?ops:null} onStatus={onStatus} initialChat={conversation} key={focus} focus={focus} call={call} admin={admin} />
       )}
     </div></div>
   );

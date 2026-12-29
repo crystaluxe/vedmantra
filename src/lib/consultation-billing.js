@@ -36,7 +36,7 @@ export async function beginConsultation(db, { userId, astrologerId, rate }, now 
       const claimed = await tx.user.updateMany({ where: { id: userId, freeChatUsed: false, chatSessions: { none: {} } }, data: { freeChatUsed: true } });
       if (claimed.count !== 1) throw Object.assign(new Error("Offer claim changed; retry"), { code: "P2034" });
     }
-    const chat = await tx.chatSession.create({ data: { userId, astrologerId, status: "QUEUED", startedAt: now, walletBalanceAtStart: wallet.balance, freeMinutesRemaining: freeOfferApplied ? FREE_MINUTES : 0 } });
+    const chat = await tx.chatSession.create({ data: { userId, astrologerId, originChannel: "Website", status: "QUEUED", startedAt: now, walletBalanceAtStart: wallet.balance, freeMinutesRemaining: freeOfferApplied ? FREE_MINUTES : 0 } });
     return { success: true, chatSessionId: chat.id, freeOfferApplied, freeMinutesRemaining: chat.freeMinutesRemaining, walletBalanceAtStart: wallet.balance, astrologerPrice: astrologer.price };
   });
 }

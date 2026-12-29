@@ -105,7 +105,7 @@ function Room({ call, chat, back, onStatus, history }) {
         <button disabled={busy} onClick={back}>
           ← Inbox
         </button>
-        <b>{chat.customer}
+        <b>{chat.customer}<small style={{display:"block"}}>{chat.name}{chat.channel && " · "+chat.channel}</small>
           {room?.queued && <QueueClock started={room.started || chat.started}/>}
           {active && <span className="reply-state" data-state={replyState({status:"ACTIVE",...messageUpdate(room)})}>{replyState({status:"ACTIVE",...messageUpdate(room)})}</span>}
         </b>
@@ -204,7 +204,7 @@ function Room({ call, chat, back, onStatus, history }) {
     </article>
   );
 }
-export default function Inbox({ call, admin, feed, initialChat=null, focus = "", onStatus }) {
+export default function Inbox({ call, admin, feed, mobile=false, initialChat=null, focus = "", onStatus }) {
   const [localProfiles, setProfiles] = useState([]),
     [selected, setSelected] = useState(focus),
     [localList, setList] = useState(null),
@@ -230,8 +230,8 @@ export default function Inbox({ call, admin, feed, initialChat=null, focus = "",
   const now = useClock(!!list?.some(c=>c.status==="QUEUED"||c.incoming));
   useEffect(()=>{
     if (shared && !list && problem) setCurrent(null);
-    if (!history && list) setCurrent(c=>c && list.some(x=>x.id===c.id && x.status==="ENDED") ? null : c);
-  },[shared,list,history,problem]);
+    if (!history && list) setCurrent(c=>c && (list.some(x=>x.id===c.id && x.status==="ENDED") || (mobile && !list.some(x=>x.id===c.id))) ? null : c);
+  },[shared,list,history,problem,mobile]);
   const profile = profiles.find((p) => p.id === Number(selected));
   useEffect(() => {
     let stop = false,
@@ -249,7 +249,7 @@ export default function Inbox({ call, admin, feed, initialChat=null, focus = "",
         const before = version.current;
         const { chats } = await call(
           "staffList",
-          !admin && selected ? { astrologerId: Number(selected) } : {},
+          {...(!admin && selected ? { astrologerId: Number(selected) } : {}), ...(mobile ? {openOnly:!history} : {})},
           binding.current,
         );
         if (!stop && before === version.current) {
@@ -270,7 +270,7 @@ export default function Inbox({ call, admin, feed, initialChat=null, focus = "",
       stop = true;
       clearTimeout(timer);
     };
-  }, [call, selected, admin, busy, shared, revision, binding]);
+  }, [call, selected, admin, busy, shared, revision, binding, mobile, history]);
   async function toggle() {
     setBusy(true);
     try {
@@ -311,7 +311,7 @@ export default function Inbox({ call, admin, feed, initialChat=null, focus = "",
     <>
       <div className="line intro">
         <div>
-          <small>Website · Android · iOS</small>
+          <small>{mobile && admin ? "AD team · " : ""}Website · Android · iOS</small>
           <h1>{profile?.name || "Consultation inbox"}</h1>
         </div>
         {profile && !admin && (
@@ -331,7 +331,7 @@ export default function Inbox({ call, admin, feed, initialChat=null, focus = "",
           out.
         </p>
       )}
-      {!admin && <WhatsAppAlerts call={call} partner/>}
+      {!mobile && !admin && <WhatsAppAlerts call={call} partner/>}
       {problem && <div className="sync-note" role="status">{problem}
         <button onClick={()=>shared?feed.retry():refresh(n=>n+1)}>Retry</button></div>}
       <div className={"inbox " + (current ? "opened" : "")}>
@@ -347,7 +347,7 @@ export default function Inbox({ call, admin, feed, initialChat=null, focus = "",
                 setSelected(e.target.value);
               }}
             >
-              {admin && <option value="">All astrologers</option>}
+              {admin && <option value="">All {mobile?"AD ":""}astrologers</option>}
               {ranked.map((p) => (
                 <option key={p.id} value={p.id}>
                   {p.name}{admin&&p.ad?" · AD":""}{p.q?" · "+p.q+" waiting · longest "+elapsed(now-p.oldest):""}{p.m?" · "+p.m+" to reply":""}
@@ -362,6 +362,7 @@ export default function Inbox({ call, admin, feed, initialChat=null, focus = "",
                 aria-pressed={history === !!i}
                 onClick={() => {
                   filterBy("All");
+                  if(mobile && history!==!!i)setList(null);
                   setHistory(!!i);
                   setCurrent(null);
                 }}
@@ -395,7 +396,7 @@ export default function Inbox({ call, admin, feed, initialChat=null, focus = "",
                 {replyState(c)}{c.status==="QUEUED" ? " "+elapsed(now-c.started) : c.incoming && c.recent ? " · "+elapsed(now-c.recent) : ""}
               </span>
               <p>
-                {c.name} · {c.recent ? (c.incoming?"Customer":"Advisor")+" · " : ""}{new Date(c.recent||c.started).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}
+                {c.name}{c.channel && " · "+c.channel} · {c.recent ? (c.incoming?"Customer":"Advisor")+" · " : ""}{new Date(c.recent||c.started).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}
               </p>
             </button>
           ))}

@@ -88,6 +88,11 @@ export default function ChatBox({
 
   const [offerIntake,setOfferIntake]=useState(initialStatus==="QUEUED");
   const chatQueued = String(chatStatus || "").toUpperCase() === "QUEUED";
+  useEffect(()=>{
+    if(chatQueued||chatPaused||chatEnded||freeSeconds<=0)return;
+    const timer=setTimeout(()=>setFreeSeconds(n=>Math.max(0,n-1)),1000);
+    return ()=>clearTimeout(timer);
+  },[freeSeconds,chatQueued,chatPaused,chatEnded]);
 
   useEffect(()=>{if(chatQueued)setOfferIntake(true)},[chatQueued]);
 

@@ -19,7 +19,7 @@ export async function serializable(db, operation) {
   }
 }
 
-export async function beginConsultation(db, { userId, astrologerId, rate }, now = new Date()) {
+export async function beginConsultation(db, { userId, astrologerId, rate, freeOnly }, now = new Date()) {
   return serializable(db, async (tx) => {
     await tx.$queryRaw`SELECT id FROM "Astrologer" WHERE id=${astrologerId} FOR SHARE`;
     const astrologer = await tx.astrologer.findUnique({ where: { id: astrologerId } });
@@ -28,6 +28,8 @@ export async function beginConsultation(db, { userId, astrologerId, rate }, now 
     const user = await tx.user.findUnique({ where: { id: userId }, include: { wallet: true, _count: { select: { chatSessions: true } } } });
     if (!user) return { success: false, error: "User not found", httpStatus: 404 };
     const existing = await tx.chatSession.findFirst({ where: { userId, astrologerId, status: { in: ["ACTIVE", "QUEUED", "PAUSED_FREE", "RECHARGING"] } } });
+    if(freeOnly && !eligibleForFreeChat(user) && !existing?.freeMinutesRemaining)
+      return {success:false,code:"OFFER_USED",error:"Free minutes already claimed. Please check the paid rate.",httpStatus:409};
     if (existing) return { success: true, chatSessionId: existing.id, freeMinutesRemaining: existing.freeMinutesRemaining, resumed: true };
     const wallet = user.wallet || await tx.wallet.upsert({ where: { userId }, create: { userId, balance: 0 }, update: {} });
     const freeOfferApplied = eligibleForFreeChat(user);

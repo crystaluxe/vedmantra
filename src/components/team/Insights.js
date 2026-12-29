@@ -91,6 +91,15 @@ export default function Insights({call,tab,navigate,initial={},limited=false}){
         <p>Includes cancellations, failures and attempts inactive for 30 minutes. Pending payments stay separate. Older builds may record only successful payments.</p>
       </div>
     </div>
+    {data?.failures && <section className="desk-card">
+      <small>Chat starts · Last 90 days available</small>
+      <h2>{data.failures.reduce((n,f)=>n+Number(f.attempts),0)} failed attempts</h2>
+      <p>Requests that reached the chat service during the selected dates. Repeat attempts count separately.</p>
+      {data.failures.map(f=><div className="line" key={f.channel+":"+f.reason}>
+        <p><strong>{f.channel}</strong> · {f.reason}</p>
+        <span>{f.attempts} attempts · {f.customers} identified customers</span>
+      </div>)}
+    </section>}
     <Analysis data={data}/>
     </>}
     {!overview&&<div className="desk-card vm-records">

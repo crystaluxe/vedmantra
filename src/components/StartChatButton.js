@@ -2,7 +2,7 @@
 import { chatRequest } from "@/lib/chat-request";
 import { useSiteDialog } from "@/components/DialogProvider";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 export default function StartChatButton({ astrologerId, rate }) {
@@ -12,12 +12,36 @@ export default function StartChatButton({ astrologerId, rate }) {
 
   const returnPath = `/astrologer/${astrologerId}`;
 
+  const [offer,setOffer]=useState(false);
+  const key="vm:chat-intent";
+  useEffect(()=>{
+    let live=true;
+    async function check(){
+      let user;
+      try{user=JSON.parse(localStorage.getItem("astro-user"));}catch{return}
+      if(!user?.id)return;
+      let free=false;
+      try{
+        const response=await fetch("/api/offer/status?userId="+encodeURIComponent(user.id),{cache:"no-store"});
+        free=(await response.json()).freeOfferAvailable===true;
+      }catch{return}
+      if(!live)return;
+      setOffer(free);
+      if(Number(sessionStorage.getItem(key+returnPath))>Date.now()){
+        sessionStorage.removeItem(key+returnPath);
+        const ok=await confirmDialog(free?"Your first five minutes are free. The chat pauses before paid time begins.":"Active chat costs ₹"+rate+"/min. Waiting is free.",{title:"Join this astrologer’s queue?",confirmLabel:free?"Start free chat":"Join queue",cancelLabel:"Cancel"});
+        if(ok&&live)startChat(free);
+      }
+    }
+    check();
+    return ()=>{live=false};
+  },[astrologerId,rate]);
   const promptLogin = async () => {
     const proceed = await confirmDialog("Sign in with your mobile number to start your consultation. We will bring you right back to this astrologer.", { tone: "info", title: "A moment to connect", confirmLabel: "Sign in & continue", cancelLabel: "Keep exploring" });
-    if (proceed) router.push(`/login?next=${encodeURIComponent(returnPath)}`);
+    if (proceed) {sessionStorage.setItem(key+returnPath,String(Date.now()+600000));router.push(`/login?next=${encodeURIComponent(returnPath)}`);}
   };
 
-  const startChat = async () => {
+  const startChat = async (freeOnly) => {
     try {
       setLoading(true);
 
@@ -49,7 +73,7 @@ export default function StartChatButton({ astrologerId, rate }) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          astrologerId, rate,
+          astrologerId, rate, freeOnly,
           userId: user.id,
         }),
       });
@@ -57,6 +81,7 @@ export default function StartChatButton({ astrologerId, rate }) {
       const data = await res.json();
 
       if (!data.success) {
+        if(data.code==="OFFER_USED")setOffer(false);
         if (data.code === "INSUFFICIENT_BALANCE") {
           await notify(data.error);
           router.push("/wallet");
@@ -79,11 +104,11 @@ export default function StartChatButton({ astrologerId, rate }) {
   return (
     <>
     <button
-      onClick={startChat}
+      onClick={()=>startChat(offer)}
       disabled={loading}
       className="w-full py-4 rounded-2xl bg-[#ffdb32] text-[#251b09]! text-white font-semibold shadow-xl hover:bg-[#ffcd16] disabled:opacity-60 text-lg active:scale-[0.98] transition"
     >
-      {loading ? "Starting..." : "Start Chat"}
+      {loading ? "Starting..." : offer ? "Start FREE Chat — 5 Minutes" : "Start Chat"}
     </button>
 
     </>
